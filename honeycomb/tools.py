@@ -36,6 +36,7 @@ def china_ok(tool: dict[str, Any]) -> bool:
 
 
 def _usable(tool: dict[str, Any], region: str) -> bool:
+    """Can a table in `region` use this tool (mainland: a passing probe; elsewhere: `world`)."""
     return china_ok(tool) if region == "cn" else bool(tool.get("world"))
 
 
@@ -91,6 +92,7 @@ def menu(cfg: dict[str, Any], job: str, region: str = "cn") -> list[dict[str, An
 
 
 def _china_cell(t: dict[str, Any]) -> str:
+    """The probe as a short label: ✅ 8/8, ⛔ 0/8 or ❓ inconclusive."""
     c = t.get("china") or {}
     if "ok" in c:
         return f"{'✅' if china_ok(t) else '⛔'} {c['ok']}/{c['total']}"

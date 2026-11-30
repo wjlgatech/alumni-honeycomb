@@ -20,7 +20,7 @@ from .data import load
 
 TIERS = ("cell", "hive", "federation")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-PHONE = re.compile(r"(?<![\d-])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?![\d-])|(?<!\d)1[3-9]\d{9}(?!\d)")  # US-style or China mobile
+PHONE = re.compile(r"(?<![\d-])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?![\d-])|(?<!\d)1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}(?!\d)")  # US-style or China mobile (also 138 0013 8000)
 # Topics that never leave a meeting (release.yml never_release). Kept short and explicit; extend by PR.
 SENSITIVE = re.compile(r"\b(hospital\w*|mental health|depress\w*|anxiety|therap\w*|diagnos\w*|medication|suicid\w*|"
                        r"divorce|custody|lawsuit|salary|debt|pregnan\w*)\b|住院|抑郁|焦虑|离婚|自杀|诊断", re.IGNORECASE)

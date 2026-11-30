@@ -1,4 +1,4 @@
-"""data/*.yml -> web/data.json, the only data the website reads. `--check` fails on drift."""
+"""data/*.yml -> web/data.json (the site) and the data inlined in web/gather.html. `--check` fails on drift."""
 
 from __future__ import annotations
 
@@ -34,14 +34,16 @@ def render() -> str:
 
 def main(check: bool = False) -> int:
     """Write web/data.json, or with check=True return 1 if it differs from data/."""
+    from . import gather
     text = render()
     if check:
         current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current != text:
-            print("drift: web/data.json is stale; run `make build` and commit it", file=sys.stderr)
+        if current != text or not gather.sync(check_only=True):
+            print("drift: web/data.json or web/gather.html is stale; run `make build` and commit it", file=sys.stderr)
             return 1
-        print("ok: web/data.json matches data/")
+        print("ok: web/data.json and web/gather.html match data/")
         return 0
     OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    gather.sync()
+    print(f"wrote {OUT.relative_to(ROOT)} and web/gather.html")
     return 0
