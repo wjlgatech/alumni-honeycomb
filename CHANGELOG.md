@@ -4,6 +4,18 @@ All notable changes to this project are recorded here (Keep a Changelog).
 
 ## [Unreleased]
 
+### Added
+- The connection menu (`data/tools.yml`, `honeycomb/tools.py`, `python -m honeycomb tools check|menu|table`, docs/CONNECT.md): 19 credible tools for text, video, AI-assisted notes, shared docs and keeping the record, each run by a vendor, a community, the member's own device, or a beehive that chooses to — never by us (M1). Every job keeps ≥ 2 ready-now options reachable from mainland China and ≥ 2 elsewhere (M2); open source must show a license, upstream and a push within 365 days (M3); every tool names its path into the one record (M4); China reach is a dated probe count or labelled inconclusive (M5). A meeting's `via:` must name a menu tool (`summary.check`) and never leaves the beehive. _Why:_ Paul (2026-11-30): "how alum in the same school and among different schools connect … track record every group activity, protecting privacy while max collaborations … minimize our core build"; then "provide many credible tech options without owning the responsibilities of maintaining them".
+
+### Changed
+- docs/TOOLKIT.md no longer recommends Matrix/Element for chat: measured 0/8 from mainland China (200 from the US). Talk tools now come from docs/CONNECT.md.
+
+### Investigated / Rejected
+- **Matrix/Element as the default chat** — app.element.io and matrix.org's client API 0/8 mainland probes (2026-11-30). Kept for circles outside China only.
+- **Google Meet for meetings with mainland members** — meet.google.com 0/8 mainland, 200 from the US (2026-11-30).
+- **Self-hosting Jitsi, BigBlueButton, Synapse or Vexa ourselves** — rejected by the rule "no maintenance owned"; a beehive may self-host (`hosting: hive`). BigBlueButton also needs about 16 GB RAM.
+- **LiveKit** — a toolkit to build a meeting app, not an app; building one is the core growth this menu avoids.
+
 ### Fixed
 - `make signin` opens the room signed in in this Mac's default browser AND shows the phone QR in one step; passphrase from agentic-portfolio `.env.local` first (`honeycomb/owner.py`), no keychain prompt; no tooltip leak. _Why:_ Paul (2026-11-27): laptop didn't open, "a roadblock instead of a stepping stone".
 

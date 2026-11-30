@@ -26,6 +26,8 @@ check:        ## the finish line: drift + charter + federation + tests + quality
 	python3 -m honeycomb federation pull --check
 	python3 -m honeycomb discovery card --check
 	python3 -m honeycomb member check hives/example/members/lin.yml
+	python3 -m honeycomb tools check
+	python3 -m honeycomb tools table --check
 	$(MAKE) test score
 
 demo:         ## open the site locally at http://127.0.0.1:8799

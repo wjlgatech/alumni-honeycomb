@@ -110,7 +110,7 @@ Anyone can withdraw approval later; the summary then drops back to the honeycomb
 | Publish and sign | Signed feed | **built** | `python -m honeycomb publish <hive.yml>` |
 | Discover | Digest by tags; lessons for a honeycomb; recruit shortlist | **built** | `summary digest`, `learn`, `recruit` |
 | Introduce | Double opt-in introductions | **planned** | — |
-| Talk (chat, video) | Matrix/Element (chat, open source, federated) and Jitsi Meet (video, open source). WeChat and Zoom are fine too | use existing, don't build | — |
+| Talk (chat, video), AI notes, shared docs | A measured menu of tools other people run: Tencent Meeting / VooV and Jitsi for video, WeChat or Zulip for chat, Meetily or whisper.cpp for notes on the CEO's laptop. Matrix/Element and Google Meet are blocked in mainland China (0/8). See [CONNECT.md](CONNECT.md) | use existing, don't build; menu **built** | `python -m honeycomb tools menu --job video --region cn` |
 | Decide together | Proposals and 2/3 votes | **built** | `data/federation.yml`, `federation check` |
 | Move to or from another system | Plain formats: YAML/Markdown, JSON feeds, RSS/ActivityPub for summaries, iCal for meetings, W3C Verifiable Credentials for membership | JSON/YAML **built**; the rest **planned** | — |
 

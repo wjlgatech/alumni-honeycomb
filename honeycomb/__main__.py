@@ -13,6 +13,7 @@
   discovery card  [--check]          data/discovery.yml -> docs/DISCOVERY-CARD.md (the question card)
   summary check  <hive.yml>                 each meeting summary: may it be released? (Release Agreement)
   summary digest <hive.yml> --tags a,b      what a member following those tags sees (hive tier, newest first)
+  tools   check | menu --job J [--region cn|world] | table [--check]   the connection menu (data/tools.yml)
   member  check|card <card.yml>      a member card: school proof levels, roles it supports, personal loop
   discovery push  [--dir D] [--base URL]   private files -> the owner-only room at futuremake.io/honeycomb/room.html
   discovery pull  [--dir D] [--base URL]   phone notes from the room -> D/interviews.yml (then push again)
@@ -24,7 +25,7 @@ import argparse
 import json
 import sys
 
-from . import build, check, compass, discovery, member, summary, federation, feed, learn, pulse, recruit
+from . import build, check, compass, discovery, member, summary, tools, federation, feed, learn, pulse, recruit
 from pathlib import Path
 
 import yaml
@@ -250,6 +251,25 @@ def _member(a: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _tools(a: argparse.Namespace) -> int:
+    """tools check | menu | table: many tools run by others, one record kept by us."""
+    if a.action == "table":
+        current = tools.sync_doc(check_only=a.check)
+        print("✓ docs/CONNECT.md table is current" if current else
+              ("✗ docs/CONNECT.md table drifted: run `python -m honeycomb tools table`" if a.check else "wrote docs/CONNECT.md table"))
+        return 1 if a.check and not current else 0
+    cfg = load("tools")
+    if a.action == "menu":
+        for t in tools.menu(cfg, a.job, a.region):
+            print(f"{t['id']:<20} {t['hosting']:<9} {t['name']}  · {t['caveat']}")
+        return 0
+    problems = tools.check(cfg)
+    for p in problems:
+        print(f"✗ {p}")
+    print(f"✓ menu keeps M1–M5 ({len(cfg['tools'])} tools, maintained by others)" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse argv and run one command; return its exit code."""
     parser = argparse.ArgumentParser(prog="honeycomb", description=__doc__,
@@ -272,6 +292,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true"); p.add_argument("--json", action="store_true"); p.set_defaults(fn=_discovery)
     p = sub.add_parser("summary"); p.add_argument("action", choices=["check", "digest"]); p.add_argument("hive")
     p.add_argument("--tags", default=""); p.add_argument("--limit", type=int, default=5); p.set_defaults(fn=_summary)
+    p = sub.add_parser("tools"); p.add_argument("action", choices=["check", "menu", "table"])
+    p.add_argument("--job", default="video"); p.add_argument("--region", choices=tools.REGIONS, default="cn")
+    p.add_argument("--check", action="store_true"); p.set_defaults(fn=_tools)
     p = sub.add_parser("member"); p.add_argument("action", choices=["check", "card"]); p.add_argument("card")
     p.set_defaults(fn=_member)
     p = sub.add_parser("build"); p.add_argument("--check", action="store_true")
