@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一桌一桌聚起来 · Gather by Tables</title>
+<meta name="description" content="开始一场 10、100、1000……人的活动：每桌最多 10 人，同一时刻开始，结尾写一份记录，并说好下一次谁来主持一桌。Start an event of 10, 100, 1,000… people: tables of at most 10, one clock, a record at the end, and who hosts a table next time.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#d97757">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--muted:#5e5d59;--line:#e3e0d6;--accent:#d97757;--green:#788c5d;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1b;--card:#2a2925;--soft:#33312c;--ink:#f0eee6;--muted:#b0aea5;--line:#45433d;--bad:#f2b8b5}}
+:root[data-theme="dark"]{--bg:#1f1e1b;--card:#2a2925;--soft:#33312c;--ink:#f0eee6;--muted:#b0aea5;--line:#45433d;--bad:#f2b8b5}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:760px;margin:0 auto;padding:12px 16px}
+header a.home{flex:1;font-weight:700;color:var(--ink);text-decoration:none;min-width:8em}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+button,a.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,a.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:14px 0 6px}
+h2{font-size:20px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.step{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;width:1.7em;height:1.7em;text-align:center;line-height:1.7em;margin-right:6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:10px 0}
+.stats div{background:var(--soft);border-radius:10px;padding:8px 10px}.stats b{display:block;font-size:22px}
+label{display:block;margin:8px 0 2px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:60px}
+label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400}label.check input{width:auto;margin-top:5px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:10px;border-radius:10px;font-size:13px;line-height:1.45;margin:8px 0}
+.muted{color:var(--muted);font-size:14px}
+.bad{color:var(--bad);font-weight:600}
+.ok{color:var(--green);font-weight:600}
+.timer{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+ol.agenda{padding-left:1.3em;margin:6px 0}ol.agenda li.now{font-weight:700;color:var(--accent)}ol.agenda li.done{color:var(--muted);text-decoration:line-through}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#intro{position:relative}#intro button{position:absolute;top:8px;right:8px;padding:2px 10px}
+footer{max-width:760px;margin:0 auto;padding:20px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+@media print{header .row,button,a.btn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="./" data-t="home"></a>
+  <button id="install" style="display:none" data-t="install"></button>
+  <a class="btn" id="dlPage" href="gather.html" download="honeycomb-gather.html" data-t="download"></a>
+  <button id="lang">EN</button>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="subtitle"></p>
+  <div class="card" id="intro"><button id="introClose" aria-label="close">×</button><p data-t="intro" style="margin:0 28px 0 0"></p></div>
+
+  <section class="card" id="s1">
+    <h2><span class="step">1</span><span data-t="s1"></span></h2>
+    <p class="muted" data-t="s1sub"></p>
+    <div class="chips" id="nChips"></div>
+    <div class="stats">
+      <div><span data-t="people"></span><b id="people"></b></div>
+      <div><span data-t="tables"></span><b id="tables"></b></div>
+      <div><span data-t="organisers"></span><b id="organisers"></b></div>
+    </div>
+    <p id="layers" class="muted"></p>
+    <p id="plenary"></p>
+    <p id="grow" class="muted"></p>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="step">2</span><span data-t="s2"></span></h2>
+    <label for="q" data-t="question"></label><input id="q">
+    <label for="when" data-t="when"></label><input id="when" type="datetime-local">
+    <label data-t="where"></label>
+    <div class="chips" id="regions"></div>
+    <label for="tool" data-t="tool"></label><select id="tool"></select>
+    <p id="toolNote" class="muted"></p>
+    <label for="link" data-t="link"></label><input id="link" placeholder="https://…">
+    <p class="muted" data-t="linkNote"></p>
+    <pre id="invite"></pre>
+    <div class="row"><button class="primary" id="copyInvite" data-t="copy"></button><span id="copied" class="ok"></span></div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="step">3</span><span data-t="s3"></span></h2>
+    <div class="timer" id="clock">40:00</div>
+    <p id="nowStep"></p>
+    <div class="row"><button class="primary" id="tStart" data-t="start"></button><button id="tNext" data-t="next"></button><button id="tReset" data-t="reset"></button></div>
+    <ol class="agenda" id="agenda"></ol>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="step">4</span><span data-t="s4"></span></h2>
+    <p class="muted" data-t="s4sub"></p>
+    <label for="r_decisions" data-t="decisions"></label><textarea id="r_decisions"></textarea>
+    <label for="r_next_steps" data-t="nextSteps"></label><textarea id="r_next_steps"></textarea>
+    <label for="r_learned" data-t="learned"></label><textarea id="r_learned"></textarea>
+    <label for="r_tags" data-t="tags"></label><input id="r_tags" placeholder="career, ai-study">
+    <label for="r_asks" data-t="asks"></label><textarea id="r_asks"></textarea>
+    <label for="r_offers" data-t="offers"></label><textarea id="r_offers"></textarea>
+    <div class="stats">
+      <div><label for="r_people" data-t="atTable"></label><input id="r_people" type="number" min="1" max="10" value="10"></div>
+      <div><label for="r_hosts" data-t="hostsNext"></label><input id="r_hosts" type="number" min="0" max="10" value="0"></div>
+    </div>
+    <p id="nextSize" class="muted"></p>
+    <label class="check"><input type="checkbox" id="r_ok"><span data-t="approved"></span></label>
+    <div id="problems"></div>
+    <pre id="yaml"></pre>
+    <div class="row"><button class="primary" id="dlRecord" data-t="dlRecord" disabled></button><button id="copyRecord" data-t="copyRecord" disabled></button><span id="recCopied" class="ok"></span></div>
+    <p class="muted" data-t="loop"></p>
+  </section>
+</main>
+<footer><span data-t="foot"></span> · <a href="https://github.com/wjlgatech/alumni-honeycomb/blob/main/docs/GATHER.md">GATHER.md</a> · MIT</footer>
+<script id="D" type="application/json">{"gather": {"agenda": [{"en": "Open: the host reads the one question (or plays the opening video)", "id": "open", "min": 3, "zh": "开场：主持人读出这次的一个问题（或播放开场视频）"}, {"en": "1 · Everyone writes their own answer, alone", "id": "one", "min": 2, "zh": "1 · 每人独自写下自己的想法"}, {"en": "2 · In pairs: swap, and build on each other's", "id": "two", "min": 4, "zh": "2 · 两人一组交换，取长补短"}, {"en": "4 · In fours: keep the one best idea", "id": "four", "min": 6, "zh": "4 · 四人一组：留下一个最好的想法"}, {"en": "All: each group shares one idea; the table settles one decision and one checkable next step", "id": "all", "min": 12, "zh": "全桌：每组说出一个想法，全桌定下一个决定和一个可检验的下一步"}, {"en": "Write the record together: the work, never the people; everyone approves the exact text", "id": "record", "min": 8, "zh": "一起写记录：只写这件事，不写人；每个人都同意这段文字"}, {"en": "Next round: who will host a table next time (and bring 9 people)?", "id": "next", "min": 5, "zh": "下一轮：谁愿意下一次主持一桌（带 9 个人来）？"}], "atom": {"en": "A table of at most 10 people, each table in its own call on a tool everyone at it can reach, all starting at the same moment.", "max_people": 10, "min_people": 4, "minutes": 40, "zh": "一桌最多 10 人，各用自己能连上的会议工具，同一时刻开始。"}, "plenary": [{"en": "No plenary: the one table is the whole event.", "from_n": 1, "id": "none", "zh": "不需要全体环节：这一桌就是整个活动。"}, {"en": "Open and close for 5 minutes each in one call of at most 100 people; the tables talk on their own in between.", "from_n": 2, "id": "one_call", "zh": "开头和结尾各 5 分钟在一个 ≤100 人的会议里，中间各桌分开。"}, {"en": "No shared call: every table starts at the same moment and plays the same 3-minute opening video. The close is the records the tables send back.", "from_n": 3, "id": "clock", "zh": "没有全体会议：所有桌在同一时刻开始，每桌先播放同一段 3 分钟开场视频。结尾就是各桌交回的记录。"}], "record": {"counts": ["people", "hosts_next"], "fields": ["date", "event", "via", "purpose", "decisions", "next_steps", "learned", "tags", "asks", "offers"], "never": ["names", "phone numbers", "emails", "WeChat ids", "health", "faith practice", "family", "money", "a minor's details"]}, "regions": {"cn": {"en": "Someone at the table is in mainland China", "zh": "有人在中国大陆"}, "world": {"en": "Everyone is outside mainland China", "zh": "都在中国大陆以外"}}, "span": 10}, "lint": {"email": "[\\w.+-]+@[\\w-]+\\.[\\w.-]+", "phone": "(?<![\\d-])(?:\\+?1[\\s.-]?)?\\(?\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}(?![\\d-])|(?<!\\d)1[3-9]\\d[\\s-]?\\d{4}[\\s-]?\\d{4}(?!\\d)", "sensitive": "\\b(hospital\\w*|mental health|depress\\w*|anxiety|therap\\w*|diagnos\\w*|medication|suicid\\w*|divorce|custody|lawsuit|salary|debt|pregnan\\w*)\\b|住院|抑郁|焦虑|离婚|自杀|诊断"}, "measured": "2026-11-30", "next_event": {"en": "Alumni Honeycomb: first online meeting (cameras on, face to face)", "id": "2026-12-05-kickoff", "start_utc": "2026-12-06 01:00:00+00:00", "zh": "校友蜂巢第一次线上见面（开摄像头，面对面）"}, "video": {"cn": [{"caveat": "The page loads from China; whether audio/video connects is untested. Starting a room asks the host to sign in (GitHub works in China; Google does not)", "china": "✅ 8/8", "hosting": "vendor", "id": "jitsi-meet", "name": "Jitsi Meet (meet.jit.si)", "open_source": true}, {"caveat": "No sign-in needed; volunteer-run, so keep a second option ready", "china": "✅ 8/8", "hosting": "community", "id": "jitsi-ffmuc", "name": "Jitsi Meet (meet.ffmuc.net, Freifunk München)", "open_source": true}, {"caveat": "The default mainland video tool; VooV is its international app. A cross-border call is not yet tested", "china": "✅ 8/8", "hosting": "vendor", "id": "tencent-meeting", "name": "Tencent Meeting · 腾讯会议 / VooV Meeting", "open_source": false}], "world": [{"caveat": "The page loads from China; whether audio/video connects is untested. Starting a room asks the host to sign in (GitHub works in China; Google does not)", "china": "✅ 8/8", "hosting": "vendor", "id": "jitsi-meet", "name": "Jitsi Meet (meet.jit.si)", "open_source": true}, {"caveat": "No sign-in needed; volunteer-run, so keep a second option ready", "china": "✅ 8/8", "hosting": "community", "id": "jitsi-ffmuc", "name": "Jitsi Meet (meet.ffmuc.net, Freifunk München)", "open_source": true}, {"caveat": "The default mainland video tool; VooV is its international app. A cross-border call is not yet tested", "china": "✅ 8/8", "hosting": "vendor", "id": "tencent-meeting", "name": "Tencent Meeting · 腾讯会议 / VooV Meeting", "open_source": false}, {"caveat": "Blocked in mainland China (0/8 while 200 from the US). Not for any meeting a mainland member must join", "china": "⛔ 0/8", "hosting": "vendor", "id": "google-meet", "name": "Google Meet", "open_source": false}, {"caveat": "Inconclusive from China; treat it as outside-China only until a probe or a real call says otherwise", "china": "❓ inconclusive", "hosting": "vendor", "id": "zoom", "name": "Zoom", "open_source": false}, {"caveat": "Built for classes (polls, breakout rooms) but heavy (about 16 GB RAM); use only if a school already hosts it", "china": "❓ inconclusive", "hosting": "hive", "id": "bigbluebutton", "name": "BigBlueButton", "open_source": true}]}}</script><!-- /D -->
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("D").textContent), G = D.gather;
+  var lang = "zh";
+  try { lang = localStorage.getItem("ah-lang") || (/^zh/i.test(navigator.language || "zh") ? "zh" : "en"); } catch (e) {}
+  if (/[?&]lang=en/.test(location.search)) lang = "en";
+  if (/[?&]lang=zh/.test(location.search)) lang = "zh";
+  var T = {
+    zh: { home: "← 校友蜂巢", install: "安装", download: "下载本页", title: "一桌一桌聚起来：10、100、1000……人的活动",
+      subtitle: "每桌最多 10 人，同一时刻开始，结尾写一份记录，再说好下一次谁来主持一桌。",
+      intro: "这一页帮你开始一场任意规模的活动：不管是 10 人还是 10 万人，都由 10 人以内的小桌组成。一桌就是一次真实的对话；一万桌就是同一时刻开始的一万次对话。每桌结尾交回一份不写名字的记录，并数一数谁愿意下次主持一桌：大家都愿意，下一场就大 10 倍。",
+      s1: "选规模：10ⁿ 人", s1sub: "n=1 是一桌；每加 1，桌数乘 10。", people: "人数", tables: "桌数", organisers: "组织者（含桌长）",
+      layers: "分层：", layerNames: ["桌长", "圈长", "区长", "大区长", "总协调", "总协调"], lead: "1 位召集人",
+      grow: function (p) { return "如果这 " + p + " 人每人下次都主持一桌，下一场就是 " + p * 10 + " 人。实际会少一些：看第 4 步交回的“下次主持”人数。"; },
+      s2: "做一张主持卡", question: "这一次的一个问题", qDefault: "这一季，你想当哪件事的 CEO？需要谁？", when: "开始时间（你的当地时间）",
+      where: "这一桌的人在哪里？", tool: "会议工具（只列这一桌都能连上的）", link: "会议链接（可选）",
+      linkNote: "链接只留在你的手机里，用来生成邀请文字；本页不发送任何东西。",
+      copy: "复制邀请", copied: "已复制", s3: "开 40 分钟", start: "开始", pause: "暂停", next: "下一步", reset: "重来", done: "结束了。去第 4 步写记录。",
+      s4: "写记录，说好下一次", s4sub: "只写这件事，不写人。字段和会议纪要一样（发布协议）。",
+      decisions: "定下了什么（一行一条）", nextSteps: "可检验的下一步（写角色，不写名字，一行一条）", learned: "别人能学到什么", tags: "标签（逗号分开）",
+      asks: "需要别人帮什么（可选）", offers: "能帮别人什么（可选）", atTable: "这一桌几个人", hostsNext: "下次愿意主持一桌的人数",
+      nextSize: function (h) { return "下一轮这一桌能带来约 " + h * 10 + " 人（" + h + " 桌 × 10）。"; },
+      approved: "这一桌每个人都看过并同意这段文字（未成年人由监护人同意）。", dlRecord: "下载记录 .yml", copyRecord: "复制记录",
+      pEmail: "有邮箱或电话号码：删掉。", pSens: "碰到了不出会议室的话题：", pEmpty: "还缺：", pOk: "页面检查通过。名字要由圈长用 summary check 再查一遍（页面没有名单）。",
+      pNeedOk: "勾选“每个人都同意”后才能下载。",
+      loop: "把记录交给你的圈长（微信发文件或粘贴文字）。圈长运行 python -m honeycomb summary check，通过的记录进入每周摘要，摘要里的问题就是下一场的问题。这就是闭环。",
+      invite: function (o) { return "【校友蜂巢 · 一桌对话】\n问题：" + o.q + "\n时间：" + o.times + "\n工具：" + o.tool + (o.link ? "\n链接：" + o.link : "") + "\n40 分钟：独自想 → 两人 → 四人 → 全桌 → 一起写记录 → 下次谁来主持一桌。\n只谈事，不记名字。录音前会先问每个人。"; },
+      foot: "不收费、不追踪、不上传。可离线使用（下载本页后直接打开）。", tz: ["北京", "太平洋", "美东"] },
+    en: { home: "← Alumni Honeycomb", install: "Install", download: "Download this page", title: "Gather by tables: events of 10, 100, 1,000… people",
+      subtitle: "Tables of at most 10, one clock, a record at the end, and who hosts a table next time.",
+      intro: "This page starts an event of any size: 10 people or 100,000, it is made of tables of at most 10. One table is one real conversation; ten thousand tables are ten thousand conversations that start at the same moment. Each table sends back a record with no names in it and counts who will host a table next time: if everyone will, the next event is ten times bigger.",
+      s1: "Pick the size: 10ⁿ people", s1sub: "n=1 is one table; each +1 multiplies the tables by 10.", people: "People", tables: "Tables", organisers: "Organisers (incl. hosts)",
+      layers: "Layers: ", layerNames: ["table hosts", "circle stewards", "area leads", "region leads", "coordinators", "coordinators"], lead: "1 convener",
+      grow: function (p) { return "If each of these " + p.toLocaleString() + " people hosts a table next time, the next event is " + (p * 10).toLocaleString() + ". Real numbers will be lower: use the hosts-next counts from step 4."; },
+      s2: "Make a host card", question: "The one question for this event", qDefault: "This season, what would you be the CEO of, and whom do you need?", when: "Start time (your local time)",
+      where: "Where are the people at this table?", tool: "Video tool (only ones everyone at this table can reach)", link: "Meeting link (optional)",
+      linkNote: "The link stays on your phone, to build the invitation; this page sends nothing.",
+      copy: "Copy invitation", copied: "Copied", s3: "Run the 40 minutes", start: "Start", pause: "Pause", next: "Next step", reset: "Reset", done: "Time. Go to step 4 and write the record.",
+      s4: "Write the record, agree the next round", s4sub: "The work, never the people. Same fields as a meeting summary (the Release Agreement).",
+      decisions: "What was decided (one per line)", nextSteps: "Checkable next steps (roles, not names; one per line)", learned: "What others could learn", tags: "Tags (comma separated)",
+      asks: "Help wanted (optional)", offers: "Help offered (optional)", atTable: "People at this table", hostsNext: "Will host a table next time",
+      nextSize: function (h) { return "Next round this table can bring about " + h * 10 + " people (" + h + " tables × 10)."; },
+      approved: "Everyone at this table has read and approved this exact text (a guardian for anyone under 18).", dlRecord: "Download record .yml", copyRecord: "Copy record",
+      pEmail: "Contains an email or phone number: remove it.", pSens: "Touches a topic that never leaves the meeting: ", pEmpty: "Still missing: ", pOk: "Page check passed. Names are checked by the steward with summary check (the page has no roster).",
+      pNeedOk: "Tick \"everyone approved\" to download.",
+      loop: "Give the record to your circle steward (send the file or paste the text). The steward runs python -m honeycomb summary check; records that pass go into the weekly digest, and the digest's open question becomes the next event's question. That closes the loop.",
+      invite: function (o) { return "[Alumni Honeycomb · one table]\nQuestion: " + o.q + "\nTime: " + o.times + "\nTool: " + o.tool + (o.link ? "\nLink: " + o.link : "") + "\n40 minutes: alone → pairs → fours → whole table → write the record together → who hosts a table next time.\nWe talk about the work; no names are recorded. Nobody is recorded without being asked first."; },
+      foot: "No fees, no tracking, nothing uploaded. Works offline once downloaded.", tz: ["Beijing", "Pacific", "Eastern"] }
+  };
+  function t(k) { return T[lang][k]; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function L(o) { return o[lang]; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* Step 1: the ladder. Same arithmetic as honeycomb/gather.py plan(). */
+  var n = 2;
+  function plan(n) {
+    var span = G.span, layers = [];
+    for (var k = n - 1; k >= 0; k--) layers.push(Math.pow(span, k));
+    var shared = G.plenary.filter(function (p) { return p.from_n <= n; }).pop();
+    return { people: Math.pow(span, n), tables: layers[0], layers: layers, organisers: layers.reduce(function (a, b) { return a + b; }, 0), plenary: shared };
+  }
+  function renderLadder() {
+    var p = plan(n);
+    $("people").textContent = p.people.toLocaleString(); $("tables").textContent = p.tables.toLocaleString(); $("organisers").textContent = p.organisers.toLocaleString();
+    var names = t("layerNames");
+    $("layers").textContent = t("layers") + p.layers.map(function (c, i) { return i === p.layers.length - 1 && i > 0 ? t("lead") : c.toLocaleString() + " " + names[Math.min(i, names.length - 1)]; }).join(" · ");
+    $("plenary").textContent = L(p.plenary);
+    $("grow").textContent = t("grow")(p.people);
+    Array.prototype.forEach.call($("nChips").children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.n === n)); });
+  }
+  for (var i = 1; i <= 6; i++) (function (k) {
+    var b = document.createElement("button"); b.dataset.n = k; b.textContent = Math.pow(10, k).toLocaleString();
+    b.onclick = function () { n = k; renderLadder(); }; $("nChips").appendChild(b);
+  })(i);
+
+  /* Step 2: the host card. */
+  var region = "cn";
+  function renderRegions() {
+    $("regions").innerHTML = "";
+    Object.keys(G.regions).forEach(function (r) {
+      var b = document.createElement("button"); b.dataset.region = r; b.textContent = L(G.regions[r]); b.setAttribute("aria-pressed", String(r === region));
+      b.onclick = function () { region = r; renderRegions(); renderTools(); renderInvite(); }; $("regions").appendChild(b);
+    });
+  }
+  function renderTools() {
+    var sel = $("tool"), keep = sel.value; sel.innerHTML = "";
+    D.video[region].forEach(function (x) { var o = document.createElement("option"); o.value = x.id; o.textContent = x.name; sel.appendChild(o); });
+    if (D.video[region].some(function (x) { return x.id === keep; })) sel.value = keep;
+    renderToolNote();
+  }
+  function tool() { var id = $("tool").value; return D.video[region].filter(function (x) { return x.id === id; })[0]; }
+  function renderToolNote() { var x = tool(); $("toolNote").textContent = x ? x.caveat + " · " + (lang === "zh" ? "中国大陆实测 " : "mainland China probe ") + x.china + " (" + D.measured + ")" : ""; }
+  function times() {
+    var v = $("when").value; if (!v) return "";
+    var d = new Date(v); if (isNaN(d)) return "";
+    var zones = ["Asia/Shanghai", "America/Los_Angeles", "America/New_York"], names = t("tz");
+    return zones.map(function (z, i) {
+      try { return names[i] + " " + d.toLocaleString(lang === "zh" ? "zh-CN" : "en-US", { timeZone: z, month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; }
+    }).filter(Boolean).join(" / ");
+  }
+  function renderInvite() {
+    var x = tool();
+    $("invite").textContent = t("invite")({ q: $("q").value || t("qDefault"), times: times() || "—", tool: x ? x.name : "—", link: $("link").value.trim() });
+  }
+  function copy(text, okEl) {
+    var done = function () { $(okEl).textContent = t("copied"); setTimeout(function () { $(okEl).textContent = ""; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function () { fallback(); }); } else fallback();
+    function fallback() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); }
+  }
+
+  /* Step 3: the 40-minute run-sheet. */
+  var idx = 0, left = G.agenda[0].min * 60, running = null;
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+  function totalLeft() { var s = left; for (var k = idx + 1; k < G.agenda.length; k++) s += G.agenda[k].min * 60; return s; }
+  function renderTimer() {
+    $("clock").textContent = idx >= G.agenda.length ? "00:00" : fmt(totalLeft());
+    $("nowStep").innerHTML = idx >= G.agenda.length ? "<b>" + esc(t("done")) + "</b>" : "<b>" + esc(L(G.agenda[idx])) + "</b> · " + fmt(left);
+    $("agenda").innerHTML = G.agenda.map(function (a, k) { return "<li class='" + (k < idx ? "done" : k === idx ? "now" : "") + "'>" + a.min + "′ " + esc(L(a)) + "</li>"; }).join("");
+    $("tStart").textContent = running ? t("pause") : t("start");
+  }
+  function advance() { idx++; left = idx < G.agenda.length ? G.agenda[idx].min * 60 : 0; if (idx >= G.agenda.length) stop(); if (navigator.vibrate) try { navigator.vibrate(200); } catch (e) {} }
+  function tick() { left--; if (left <= 0) advance(); renderTimer(); }
+  function stop() { clearInterval(running); running = null; }
+  $("tStart").onclick = function () { if (running) stop(); else if (idx < G.agenda.length) running = setInterval(tick, 1000); renderTimer(); };
+  $("tNext").onclick = function () { if (idx < G.agenda.length) advance(); renderTimer(); };
+  $("tReset").onclick = function () { stop(); idx = 0; left = G.agenda[0].min * 60; renderTimer(); };
+
+  /* Step 4: the record. Lint patterns come from honeycomb/summary.py (EMAIL, PHONE, SENSITIVE). */
+  var RE = { email: new RegExp(D.lint.email), phone: new RegExp(D.lint.phone), sensitive: new RegExp(D.lint.sensitive, "i") };
+  var FIELDS = ["decisions", "next_steps", "learned", "tags", "asks", "offers"];
+  function lines(id) { return $(id).value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function record() {
+    var x = tool(), d = $("when").value ? $("when").value.slice(0, 10) : new Date().toISOString().slice(0, 10);
+    return { id: "t-" + d + "-" + (x ? x.id : "table"), date: d, event: D.next_event.id, via: x ? x.id : "", release: "cell",
+      purpose: $("q").value || t("qDefault"), decisions: lines("r_decisions"), next_steps: lines("r_next_steps"), learned: $("r_learned").value.trim(),
+      tags: $("r_tags").value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean), asks: lines("r_asks"), offers: lines("r_offers"),
+      people: +$("r_people").value || 0, hosts_next: +$("r_hosts").value || 0 };
+  }
+  function yaml(r) {
+    var out = ["# Alumni Honeycomb table record: give it to your circle steward, who adds attendees/approved_by (pseudonyms) and runs summary check.", "meetings:"];
+    var first = true;
+    Object.keys(r).forEach(function (k) {
+      var v = r[k], pre = first ? "  - " : "    "; first = false;
+      if (Array.isArray(v)) { out.push(pre + k + ":" + (v.length ? "" : " []")); v.forEach(function (s) { out.push("      - " + JSON.stringify(s)); }); }
+      else out.push(pre + k + ": " + (typeof v === "number" ? v : JSON.stringify(v)));
+    });
+    return out.join("\n") + "\n";
+  }
+  function problems(r) {
+    var text = JSON.stringify([r.purpose, r.decisions, r.next_steps, r.learned, r.tags, r.asks, r.offers]), out = [];
+    if (RE.email.test(text) || RE.phone.test(text)) out.push(t("pEmail"));
+    var m = text.match(RE.sensitive); if (m) out.push(t("pSens") + "“" + m[0] + "”");
+    var missing = ["decisions", "next_steps", "learned", "tags"].filter(function (k) { return !r[k].length; });
+    if (missing.length) out.push(t("pEmpty") + missing.join(", "));
+    return out;
+  }
+  function renderRecord() {
+    var r = record(), ps = problems(r), ok = $("r_ok").checked;
+    $("yaml").textContent = yaml(r);
+    $("nextSize").textContent = t("nextSize")(r.hosts_next);
+    $("problems").innerHTML = ps.length ? ps.map(function (p) { return "<p class='bad'>" + esc(p) + "</p>"; }).join("") : "<p class='ok'>" + esc(t("pOk")) + "</p>" + (ok ? "" : "<p class='muted'>" + esc(t("pNeedOk")) + "</p>");
+    $("dlRecord").disabled = $("copyRecord").disabled = !!ps.length || !ok;
+    FIELDS.concat(["people", "hosts"]).forEach(function (k) { var el = $("r_" + k) || $("r_" + k); if (el) store("ah-g-" + k, el.value); });
+  }
+  $("dlRecord").onclick = function () {
+    var r = record(), blob = new Blob([yaml(r)], { type: "text/yaml" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = r.id + ".yml"; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $("copyRecord").onclick = function () { copy(yaml(record()), "recCopied"); };
+
+  /* Language, install, wiring. */
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { var v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
+    $("lang").textContent = lang === "zh" ? "EN" : "中文";
+    if (!$("q").value) $("q").placeholder = t("qDefault");
+    renderLadder(); renderRegions(); renderTools(); renderInvite(); renderTimer(); renderRecord();
+  }
+  $("lang").onclick = function () { lang = lang === "zh" ? "en" : "zh"; store("ah-lang", lang); applyLang(); };
+  $("introClose").onclick = function () { $("intro").style.display = "none"; store("ah-g-intro", "hidden"); };
+  if (store("ah-g-intro") === "hidden") $("intro").style.display = "none";
+  ["q", "when", "link"].forEach(function (id) { $(id).addEventListener("input", function () { renderInvite(); renderRecord(); }); });
+  $("tool").addEventListener("change", function () { renderToolNote(); renderInvite(); renderRecord(); });
+  $("copyInvite").onclick = function () { copy($("invite").textContent, "copied"); };
+  FIELDS.concat(["people", "hosts"]).forEach(function (k) { var el = $("r_" + k); var v = store("ah-g-" + k); if (v !== null && v !== undefined) el.value = v; el.addEventListener("input", renderRecord); });
+  $("r_ok").addEventListener("change", renderRecord);
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; $("install").style.display = ""; });
+  $("install").onclick = function () { if (deferred) { deferred.prompt(); deferred = null; $("install").style.display = "none"; } };
+  if (location.protocol === "file:") $("dlPage").style.display = "none";
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+  window.__gather = { plan: plan, problems: problems, record: record };
+  applyLang();
+})();
+</script>
+</body>
+</html>

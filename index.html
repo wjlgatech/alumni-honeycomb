@@ -82,6 +82,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
     <div class="chips" id="starters"></div>
     <p><button class="primary" id="goCompass" data-t="takeCompass"></button></p>
     <div class="card" id="meet"></div>
+    <p class="card"><a href="gather.html" id="toGather"><b data-t="gatherLink"></b></a><br><span class="muted" data-t="gatherSub"></span></p>
     <div id="eco"></div>
   </section>
 
@@ -139,6 +140,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
   var T = {
     zh: {
       brand: "校友蜂巢", install: "安装到桌面", ecoTitle: "同一个生态里的伙伴：",
+      gatherLink: "自己开一场：一桌一桌聚起来（10、100、1000……人）→", gatherSub: "每桌最多 10 人，同一时刻开始，40 分钟，结尾写一份不写名字的记录，并说好下次谁来主持一桌。可下载、可离线。",
       meetKicker: "报名 · 线上见面", meetBeijing: "北京", meetPacific: "美西", meetEastern: "美东", meetYours: "你的时间", meetAgenda: "流程（75 分钟）",
       fName: "称呼", fRole: "我是", fSchool: "学校（选填）", fContact: "邮箱或微信号（用来提醒你）", fNote: "想说的话（选填）",
       fAdult: "我已满 18 岁，或我是家长、替孩子报名。", fConsent: "我同意：这些报名信息（称呼、身份、学校、联系方式）保存在美国的服务器上（futuremake.io），只用来提醒这次会议，不公开、不出售，回复提醒即可要求删除。请不要填写宗教信仰或孩子的信息。", fSubmit: "报名，拿到会议链接", roles: { student: "学生", alumnus: "校友", parent: "家长", other: "其他" },
@@ -180,6 +182,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
     },
     en: {
       brand: "Alumni Honeycomb", install: "Install", ecoTitle: "Part of the same ecosystem:",
+      gatherLink: "Host one yourself: gather by tables (10, 100, 1,000… people) →", gatherSub: "Tables of at most 10, one clock, 40 minutes, a record with no names, and who hosts a table next time. Downloadable; works offline.",
       meetKicker: "Sign up · online meeting", meetBeijing: "Beijing", meetPacific: "Pacific", meetEastern: "Eastern", meetYours: "Your time", meetAgenda: "Agenda (75 minutes)",
       fName: "Your name", fRole: "I am a", fSchool: "School (optional)", fContact: "Email or WeChat ID (for the reminder)", fNote: "Anything you'd like to say (optional)",
       fAdult: "I am 18 or older, or I am a parent signing up for my child.", fConsent: "I agree: these details (name, role, school, contact) are stored on a server in the United States (futuremake.io), used only to remind me of this meeting, never published or sold; reply to the reminder to have them deleted. Please don't enter religious beliefs or a child's details.", fSubmit: "Sign up and get the meeting link", roles: { student: "student", alumnus: "alumnus", parent: "parent", other: "other" },
