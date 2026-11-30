@@ -22,6 +22,7 @@ All notable changes to this project are recorded here (Keep a Changelog).
 - **LiveKit** — a toolkit to build a meeting app, not an app; building one is the core growth this menu avoids.
 
 ### Fixed
+- Gather's *Download this page* saves as `honeycomb-gather.html` on futuremake.io too: the proxy's `Content-Disposition: inline` header overrode `<a download>`, so the page now fetches itself and saves a blob. The e2e server sends the same header, so the gate reproduces it.
 - `make signin` opens the room signed in in this Mac's default browser AND shows the phone QR in one step; passphrase from agentic-portfolio `.env.local` first (`honeycomb/owner.py`), no keychain prompt; no tooltip leak. _Why:_ Paul (2026-11-27): laptop didn't open, "a roadblock instead of a stepping stone".
 
 ### Added

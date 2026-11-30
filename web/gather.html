@@ -312,6 +312,16 @@ a{color:var(--accent)}
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; $("install").style.display = ""; });
   $("install").onclick = function () { if (deferred) { deferred.prompt(); deferred = null; $("install").style.display = "none"; } };
   if (location.protocol === "file:") $("dlPage").style.display = "none";
+  /* Save the page under one name on every host: some proxies send Content-Disposition, which overrides <a download>. */
+  $("dlPage").addEventListener("click", function (e) {
+    if (!window.fetch || !window.URL) return;
+    e.preventDefault();
+    var href = this.href, name = this.getAttribute("download");
+    fetch(href, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([b], { type: "text/html" })); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    }).catch(function () { location.href = href; });
+  });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
   window.__gather = { plan: plan, problems: problems, record: record };
   applyLang();
