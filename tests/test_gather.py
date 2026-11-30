@@ -77,3 +77,38 @@ def test_browser_lint_matches_the_python_release_check():
           "console.log(JSON.stringify(G.map(([t])=>[e.test(t)||p.test(t),s.test(t)])))")
     out = subprocess.run(["node", "-e", js, json.dumps(lint), json.dumps(GOLDEN)], capture_output=True, text=True, check=True)
     assert json.loads(out.stdout) == [[c, s] for _, c, s in GOLDEN]
+
+
+@pytest.mark.parametrize("p,seeds,lo,hi", [(0.05, 10, 0.0, 0.001), (0.15, 1, 0.62, 0.64), (0.15, 5, 0.99, 0.995), (0.2, 3, 0.99, 1.0)])
+def test_compounding_odds_follow_the_branching_process(p, seeds, lo, hi):
+    """Below R=1 every chain dies however many seeds; at p=0.15 five seed tables survive 99.3% of the time."""
+    assert lo <= gather.odds(p, seeds)["survive"] <= hi
+
+
+def test_the_design_meets_its_own_survival_bar_and_a_weak_target_fails():
+    cfg = copy.deepcopy(load("gather"))
+    cfg["compounding"]["target_p"] = 0.11
+    assert any("survival bar" in p for p in gather.check(cfg))
+
+
+def test_returned_records_say_growing_at_risk_or_dying():
+    rec = lambda people, hosts: {"people": people, "hosts_next": hosts}
+    assert gather.observed([rec(10, 2), rec(8, 1)])["verdict"] == "growing"
+    assert gather.observed([rec(10, 1), rec(10, 1), rec(10, 0)])["verdict"] == "dying"
+    assert gather.observed([rec(10, 1), rec(10, 1), rec(10, 2)])["verdict"] == "at risk"  # 4/30 = 13%
+    assert gather.observed([])["verdict"] == "dying"
+
+
+def test_the_odds_table_in_the_doc_matches_the_code():
+    """docs/GATHER.md quotes survival odds; recompute every cell so prose cannot drift from the math."""
+    doc = (ROOT / "docs" / "GATHER.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| \**(0\.\d+)\** \| \**[\d.]+\** \| (.+) \|$", doc, re.M)
+    assert len(rows) == 5
+    for p, cells in rows:
+        quoted = [c.strip(" *") for c in cells.split("|")]
+        for seeds, cell in zip((1, 3, 5, 10), quoted):
+            got = gather.odds(float(p), seeds)["survive"] * 100
+            if cell.startswith("≈"):
+                assert abs(got - float(cell.strip("≈%"))) < 1, (p, seeds, cell, got)
+            else:
+                assert abs(got - float(cell.rstrip("%"))) < 0.6, (p, seeds, cell, got)

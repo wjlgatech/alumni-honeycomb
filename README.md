@@ -177,10 +177,12 @@ yes). Other honeycombs and beehives follow tags and see at most 5 items a week. 
 ### Gathering: an event of 10ⁿ people, one table at a time
 
 https://futuremake.io/honeycomb/gather.html: any event, 10 people or 100,000, is made of tables of ≤10 that start on
-one clock, like a dumpling night that sets ten tables instead of crowding one pot. Four steps on one page: pick 10ⁿ ·
-host card (only tools the table can reach) · a 40-minute 1-2-4-All timer · a no-names record plus *who hosts a table
-next time* (`hosts_next` × 10 = the next event). One file: download it and it works offline. `python -m honeycomb
-gather plan 4` · `make e2e` (real-browser gate) · [GATHER.md](docs/GATHER.md).
+one clock, like a dumpling night that sets ten tables instead of crowding one pot. A 10-year-old or an 85-year-old can
+use it without reading anything: three doors (plan · start now · save what we learned), one question per screen, big
+buttons, no jargon (gated). It ends by asking *who will host a table next time*, and that is what makes it grow: if 15%
+say yes and you start with 5 separate tables, the chain keeps growing 99.3% of the time; below 10% it always dies out
+(`python -m honeycomb gather odds --p 0.15 --seeds 5`, `gather pulse <notes.yml>`). One file: save it to a phone and
+it works offline. `make e2e` (real-browser gate) · [GATHER.md](docs/GATHER.md).
 
 ### Talking: many tools, run by others; one record, kept by us
 

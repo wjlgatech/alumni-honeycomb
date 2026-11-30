@@ -39,6 +39,8 @@ if (!base) {
 const url = base.replace(/\/$/, "") + "/gather.html";
 const browser = await chromium.launch(process.env.CHROME_CHANNEL === "none" ? {} : { channel: process.env.CHROME_CHANNEL || "chrome" });
 
+const JARGON = ["10ⁿ", "YAML", ".yml", "summary check", "plenary", "hosts_next", "lint", "Galton", "steward", "圈长", "协议"];
+
 async function journey(label, viewport, lang) {
   const ctx = await browser.newContext({ viewport, acceptDownloads: true, locale: lang === "zh" ? "zh-CN" : "en-US",
     timezoneId: "America/Los_Angeles", permissions: ["clipboard-read", "clipboard-write"] });
@@ -50,59 +52,74 @@ async function journey(label, viewport, lang) {
   await page.goto(`${url}?lang=${lang}`);
   console.log(`— ${label}`);
 
+  // Home: a promise and three doors, no manual needed.
+  expect(await page.isVisible("#home") && (await page.$$("#home .door")).length === 3, `${label}: home shows three doors`);
+  const words = await page.$eval("main", m => m.textContent);
+  const jargon = JARGON.filter(j => words.includes(j));
+  expect(jargon.length === 0, `${label}: no jargon on the page ${jargon.join(",")}`);
+  const small = await page.$$eval("#home button, header button:not([hidden]), header a", bs => bs.filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.textContent.trim()));
+  expect(small.length === 0, `${label}: every tap target on home is big enough ${small.join(",")}`);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(wide <= 0, `${label}: no sideways scroll (overflow ${wide}px)`);
-  expect((await page.textContent("h1")).length > 5, `${label}: title rendered in ${lang}`);
 
-  // Step 1: the ladder.
-  await page.click("#nChips button[data-n='4']");
-  expect((await page.textContent("#people")).replace(/\D/g, "") === "10000", `${label}: 10^4 → 10,000 people`);
-  expect((await page.textContent("#tables")).replace(/\D/g, "") === "1000", `${label}: 1,000 tables`);
-  expect((await page.textContent("#organisers")).replace(/\D/g, "") === "1111", `${label}: 1,111 organisers`);
-  await page.click("#nChips button[data-n='1']");
-  expect((await page.textContent("#tables")).trim() === "1", `${label}: 10^1 is one table`);
+  // Plan 1: size, in plain words.
+  await page.click("[data-go='size']");
+  await page.click("#sizes [data-n='4']");
+  expect((await page.textContent("#sizeSay")).includes("1,000"), `${label}: 10,000 people means 1,000 tables, said plainly`);
+  await page.click("#back");
+  expect(await page.isVisible("#home"), `${label}: Back returns home`);
+  await page.click("[data-go='size']");
+  await page.click("#sizes [data-n='2']");
+  await page.click("#size .cta");
 
-  // Step 2: the host card. Mainland tables never see Google Meet.
-  const cnTools = await page.$$eval("#tool option", os => os.map(o => o.value));
-  expect(cnTools.includes("tencent-meeting") && !cnTools.includes("google-meet"), `${label}: China menu = ${cnTools.join(",")}`);
-  await page.click("#regions button[data-region='world']");
-  const worldTools = await page.$$eval("#tool option", os => os.map(o => o.value));
-  expect(worldTools.includes("google-meet"), `${label}: world menu includes Google Meet`);
-  await page.click("#regions button[data-region='cn']");
-  await page.selectOption("#tool", "tencent-meeting");
-  await page.fill("#q", "What would you lead this season?");
-  await page.fill("#when", "2026-12-05T17:00");
+  // Plan 2: when, plus a one-tap starter question.
+  await page.fill("#whenAt", "2026-12-05T17:00");
+  const times = await page.textContent("#times");
+  expect(/(北京|Beijing)[\s\S]{0,30}9:00/.test(times), `${label}: shows Beijing 9:00 for Sat 5 PM California`);
+  await page.click("#starters button >> nth=0");
+  expect((await page.inputValue("#q")).length > 5, `${label}: a starter question fills in with one tap`);
+  await page.click("#when .cta");
+
+  // Plan 3: where. A table with someone in China never sees Google Meet.
+  const cn = await page.$$eval("#tools [data-tool]", bs => bs.map(b => b.dataset.tool));
+  expect(cn.includes("tencent-meeting") && !cn.includes("google-meet"), `${label}: China choices = ${cn.join(",")}`);
+  await page.click("[data-cn='no']");
+  expect((await page.$$eval("#tools [data-tool]", bs => bs.map(b => b.dataset.tool))).includes("google-meet"), `${label}: outside China includes Google Meet`);
+  await page.click("[data-cn='yes']");
+  await page.click("[data-tool='tencent-meeting']");
   await page.fill("#link", "https://meeting.tencent.com/dm/EXAMPLE");
-  const invite = await page.textContent("#invite");
-  expect(invite.includes("EXAMPLE") && /Tencent/.test(invite), `${label}: invitation carries tool and link`);
-  expect(/(北京|Beijing)\D{0,12}12\D6\D{0,16}0?9[:：]00/.test(invite), `${label}: invitation shows Beijing Sun 12/6 09:00 for Sat 5 PM Pacific`);
+  await page.click("#where .cta");
+
+  // Plan 4: the invitation.
+  const invite = await page.textContent("#inviteText");
+  expect(invite.includes("EXAMPLE") && /Tencent|腾讯/.test(invite) && /9:00/.test(invite), `${label}: invitation has app, link and time`);
   await page.click("#copyInvite");
   expect(await page.waitForFunction(() => document.getElementById("copied").textContent.length > 0, null, { timeout: 3000 }).then(() => true, () => false), `${label}: copy confirms`);
 
-  // Step 3: the 40-minute run-sheet on a fake clock.
+  // The 40 minutes on a fake clock.
+  await page.click("#invite [data-go='run']");
   await page.click("#tStart");
   await page.clock.runFor(3 * 60 * 1000 + 500);
-  expect(await page.$eval("#agenda li.now", li => li.textContent.startsWith("2′")), `${label}: after 3 min the timer is on step 2`);
+  expect(await page.$eval("#runDots i:nth-child(2)", i => i.classList.contains("now")), `${label}: after 3 minutes it moves to step 2 by itself`);
   await page.clock.runFor(37 * 60 * 1000 + 2000);
-  expect((await page.textContent("#clock")).trim() === "00:00", `${label}: 40 minutes end at 00:00`);
-  expect((await page.$$("#agenda li.done")).length === 7, `${label}: all 7 steps done`);
+  expect(await page.isVisible("#runDone"), `${label}: after 40 minutes it says time's up`);
 
-  // Step 4: the record. A phone number blocks it; a clean, approved record downloads.
+  // Notes: a phone number blocks saving; a clean, agreed note saves and passes the Python release check.
+  await page.click("#runDone [data-go='notes']");
   await page.fill("#r_decisions", "Meet on Tuesdays\ncall 138 0013 8000");
-  await page.fill("#r_next_steps", "CEO: post the Tuesday slot by 12-08");
+  await page.fill("#r_next_steps", "The host posts the Tuesday slot by 12-08");
   await page.fill("#r_learned", "A fixed weeknight kept people coming");
-  await page.fill("#r_tags", "career, retention");
-  await page.fill("#r_hosts", "3");
+  for (let i = 0; i < 3; i++) await page.click("[data-step='hosts:1']");
   await page.check("#r_ok");
-  expect(await page.isDisabled("#dlRecord"), `${label}: a phone number blocks the download`);
-  expect((await page.textContent("#problems")).length > 0, `${label}: and says why`);
+  expect(await page.isDisabled("#saveNotes"), `${label}: a phone number blocks saving`);
+  expect((await page.textContent("#problems")).length > 0, `${label}: and says why, kindly`);
   await page.fill("#r_decisions", "Meet on Tuesdays");
-  expect(!(await page.isDisabled("#dlRecord")), `${label}: clean + approved → download enabled`);
+  expect(!(await page.isDisabled("#saveNotes")), `${label}: clean and everyone agrees, so Save works`);
   await page.uncheck("#r_ok");
-  expect(await page.isDisabled("#dlRecord"), `${label}: no approval → no download`);
+  expect(await page.isDisabled("#saveNotes"), `${label}: no agreement, no save`);
   await page.check("#r_ok");
-  expect((await page.textContent("#nextSize")).includes("30"), `${label}: 3 hosts → about 30 people next round`);
-  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#dlRecord")]);
+  expect((await page.textContent("#growSay")).includes("30"), `${label}: 3 future hosts means up to 30 people next time`);
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#saveNotes")]);
   const recPath = path.join(OUT, `${label}-record.yml`);
   await dl.saveAs(recPath);
   const verdict = execFileSync("python3", ["-c", `
@@ -111,30 +128,39 @@ from honeycomb import summary
 from honeycomb.data import load_hive
 rec = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))["meetings"][0]
 hive = load_hive("hives/example/hive.yml"); rec["cell"] = "c-ai-tutor"
-print(rec["via"], rec["hosts_next"], rec["people"], "|".join(summary.check(rec, hive)) or "PASS")
+print(rec["via"], rec["hosts_next"], "|".join(summary.check(rec, hive)) or "PASS")
 `, recPath], { cwd: ROOT, encoding: "utf8" }).trim();
-  expect(verdict === "tencent-meeting 3 10 PASS", `${label}: the downloaded record passes the Python release check (${verdict})`);
+  expect(verdict === "tencent-meeting 3 PASS", `${label}: the saved note passes the Python release check (${verdict})`);
+  expect(await page.isVisible("#celebrate") && await page.isVisible("#hostToo"), `${label}: saving celebrates and invites them to host next`);
+  await page.screenshot({ path: path.join(OUT, `${label}-notes.png`), fullPage: true });
 
-  // Language switch keeps the page whole.
+  // Language switch keeps the choice; "host too" goes straight to planning.
   await page.click("#lang");
-  expect(/via: "tencent-meeting"/.test(await page.textContent("#yaml")), `${label}: language switch keeps the chosen tool in the record`);
-  expect((await page.textContent("#lang")).length > 0 && errors.length === 0, `${label}: language switch, no errors`);
-  await page.screenshot({ path: path.join(OUT, `${label}.png`), fullPage: true });
+  expect(await page.evaluate(() => window.__gather.record().via) === "tencent-meeting", `${label}: language switch keeps the chosen app`);
+  await page.click("#hostToo");
+  expect(await page.isVisible("#size"), `${label}: "host a table too" opens planning`);
 
-  // One-click download of the page itself, then open it offline from the file.
+  // A deep link opens the right screen.
+  await page.goto(`${url}?lang=${lang}#run`);
+  expect(await page.isVisible("#run"), `${label}: a link to #run opens the timer`);
+  await page.goto(`${url}?lang=${lang}`);
+  await page.screenshot({ path: path.join(OUT, `${label}-home.png`), fullPage: true });
+
+  // One-click save of the page itself, then open it offline from the file.
   if (lang === "zh") {
     const [pdl] = await Promise.all([page.waitForEvent("download"), page.click("#dlPage")]);
     const file = path.join(OUT, `${label}-honeycomb-gather.html`);
     await pdl.saveAs(file);
-    expect(pdl.suggestedFilename() === "honeycomb-gather.html", `${label}: page downloads as honeycomb-gather.html`);
+    expect(pdl.suggestedFilename() === "honeycomb-gather.html", `${label}: page saves as honeycomb-gather.html`);
     const off = await browser.newContext({ viewport, offline: true });
     const op = await off.newPage();
     const offErr = [];
     op.on("pageerror", e => offErr.push(String(e)));
     await op.goto("file://" + file);
-    await op.click("#nChips button[data-n='3']");
-    expect((await op.textContent("#people")).replace(/\D/g, "") === "1000" && offErr.length === 0, `${label}: downloaded file works offline`);
-    expect(!(await op.isVisible("#dlPage")), `${label}: offline copy hides its own download button`);
+    await op.click("[data-go='size']");
+    await op.click("#sizes [data-n='3']");
+    expect((await op.textContent("#sizeSay")).includes("100") && offErr.length === 0, `${label}: the saved page works offline`);
+    expect(!(await op.isVisible("#dlPage")), `${label}: the offline copy hides its own save button`);
     await off.close();
   }
   expect(errors.length === 0, `${label}: zero console errors ${errors.join(" | ")}`);

@@ -15,6 +15,8 @@
   summary digest <hive.yml> --tags a,b      what a member following those tags sees (hive tier, newest first)
   tools   check | menu --job J [--region cn|world] | table [--check]   the connection menu (data/tools.yml)
   gather  plan <n> | check           an event of 10^n people from tables of <=10 (data/gather.yml, web/gather.html)
+  gather  odds --p 0.15 --seeds 5     will the chain of tables keep growing? (Galton–Watson)
+  gather  pulse <records.yml>...      p, R and growing / at risk / dying from returned table records
   member  check|card <card.yml>      a member card: school proof levels, roles it supports, personal loop
   discovery push  [--dir D] [--base URL]   private files -> the owner-only room at futuremake.io/honeycomb/room.html
   discovery pull  [--dir D] [--base URL]   phone notes from the room -> D/interviews.yml (then push again)
@@ -274,7 +276,14 @@ def _tools(a: argparse.Namespace) -> int:
 def _gather(a: argparse.Namespace) -> int:
     """gather plan <n> | check."""
     if a.action == "plan":
-        print(json.dumps(gather.plan(a.n), indent=1))
+        print(json.dumps(gather.plan(int(a.args[0]) if a.args else 2), indent=1))
+        return 0
+    if a.action == "odds":
+        print(json.dumps(gather.odds(a.p, a.seeds), indent=1))
+        return 0
+    if a.action == "pulse":
+        recs = [m for f in a.args for m in (yaml.safe_load(Path(f).read_text(encoding="utf-8")) or {}).get("meetings", [])]
+        print(json.dumps(gather.observed(recs), indent=1))
         return 0
     problems = gather.check()
     for p in problems:
@@ -308,7 +317,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("tools"); p.add_argument("action", choices=["check", "menu", "table"])
     p.add_argument("--job", default="video"); p.add_argument("--region", choices=tools.REGIONS, default="cn")
     p.add_argument("--check", action="store_true"); p.set_defaults(fn=_tools)
-    p = sub.add_parser("gather"); p.add_argument("action", choices=["plan", "check"]); p.add_argument("n", nargs="?", type=int, default=2)
+    p = sub.add_parser("gather"); p.add_argument("action", choices=["plan", "check", "odds", "pulse"]); p.add_argument("args", nargs="*")
+    p.add_argument("--p", type=float, default=0.15); p.add_argument("--seeds", type=int, default=5)
     p.set_defaults(fn=_gather)
     p = sub.add_parser("member"); p.add_argument("action", choices=["check", "card"]); p.add_argument("card")
     p.set_defaults(fn=_member)
