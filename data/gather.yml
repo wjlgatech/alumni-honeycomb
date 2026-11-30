@@ -1,0 +1,47 @@
+# Gather: one page that starts a social event of 10^n people (n = 1, 2, 3, 4, 5, …) and closes its loop.
+# Read by honeycomb/gather.py (plan + checks) and inlined into web/gather.html by `make build` (drift-gated).
+# Design and research: docs/GATHER.md.
+#
+# The one idea: every size is built from ONE atom, a table of at most 10 people in their own call on a tool they
+# can all reach (data/tools.yml). No free tool holds 10^4 people in one room (Tencent Meeting's free tier: 100 people,
+# 40 minutes), and no room of 10^4 lets anyone speak. So a 10^n event is 10^(n-1) tables starting on one clock.
+# The loop compounds because each table ends by asking who will host a table next time: if every person hosts,
+# the next event is 10x bigger.
+
+atom:
+  max_people: 10
+  min_people: 4
+  minutes: 40          # fits Tencent Meeting's free 40-minute limit
+  zh: 一桌最多 10 人，各用自己能连上的会议工具，同一时刻开始。
+  en: "A table of at most 10 people, each table in its own call on a tool everyone at it can reach, all starting at the same moment."
+
+# Coordination: each coordinator looks after at most this many people one level down (a table host per 10 guests,
+# a circle steward per 10 hosts, …). Same rule as the honeycomb's circles (docs/SCALE.md).
+span: 10
+
+# What everyone shares at each size. n is the exponent: people = 10^n.
+plenary:
+  - {from_n: 1, id: none, zh: 不需要全体环节：这一桌就是整个活动。, en: "No plenary: the one table is the whole event."}
+  - {from_n: 2, id: one_call, zh: "开头和结尾各 5 分钟在一个 ≤100 人的会议里，中间各桌分开。", en: "Open and close for 5 minutes each in one call of at most 100 people; the tables talk on their own in between."}
+  - {from_n: 3, id: clock, zh: 没有全体会议：所有桌在同一时刻开始，每桌先播放同一段 3 分钟开场视频。结尾就是各桌交回的记录。, en: "No shared call: every table starts at the same moment and plays the same 3-minute opening video. The close is the records the tables send back."}
+
+# The table's 40 minutes: 1-2-4-All (Liberating Structures), then the record, then who hosts next.
+agenda:
+  - {id: open, min: 3, zh: 开场：主持人读出这次的一个问题（或播放开场视频）, en: "Open: the host reads the one question (or plays the opening video)"}
+  - {id: one, min: 2, zh: "1 · 每人独自写下自己的想法", en: "1 · Everyone writes their own answer, alone"}
+  - {id: two, min: 4, zh: "2 · 两人一组交换，取长补短", en: "2 · In pairs: swap, and build on each other's"}
+  - {id: four, min: 6, zh: "4 · 四人一组：留下一个最好的想法", en: "4 · In fours: keep the one best idea"}
+  - {id: all, min: 12, zh: 全桌：每组说出一个想法，全桌定下一个决定和一个可检验的下一步, en: "All: each group shares one idea; the table settles one decision and one checkable next step"}
+  - {id: record, min: 8, zh: 一起写记录：只写这件事，不写人；每个人都同意这段文字, en: "Write the record together: the work, never the people; everyone approves the exact text"}
+  - {id: next, min: 5, zh: 下一轮：谁愿意下一次主持一桌（带 9 个人来）？, en: "Next round: who will host a table next time (and bring 9 people)?"}
+
+# The record a table sends back: the same shape as a meeting summary (data/release.yml), plus two counts.
+record:
+  fields: [date, event, via, purpose, decisions, next_steps, learned, tags, asks, offers]
+  counts: [people, hosts_next]
+  never: [names, phone numbers, emails, WeChat ids, health, faith practice, family, money, a minor's details]
+
+# Which tools a table may pick, by where its members are (ids from data/tools.yml; checked by gather.check).
+regions:
+  cn:    {zh: 有人在中国大陆, en: "Someone at the table is in mainland China"}
+  world: {zh: 都在中国大陆以外, en: "Everyone is outside mainland China"}

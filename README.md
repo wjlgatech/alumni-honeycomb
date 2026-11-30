@@ -174,6 +174,14 @@ and the checker refuses names, contacts, sensitive topics and unapproved quotes 
 yes). Other honeycombs and beehives follow tags and see at most 5 items a week. `python -m honeycomb summary check|digest`
 · rules in `data/release.yml` · design and the CEO's open-source toolkit in [TOOLKIT.md](docs/TOOLKIT.md).
 
+### Gathering: an event of 10ⁿ people, one table at a time
+
+https://futuremake.io/honeycomb/gather.html: any event, 10 people or 100,000, is made of tables of ≤10 that start on
+one clock, like a dumpling night that sets ten tables instead of crowding one pot. Four steps on one page: pick 10ⁿ ·
+host card (only tools the table can reach) · a 40-minute 1-2-4-All timer · a no-names record plus *who hosts a table
+next time* (`hosts_next` × 10 = the next event). One file: download it and it works offline. `python -m honeycomb
+gather plan 4` · `make e2e` (real-browser gate) · [GATHER.md](docs/GATHER.md).
+
 ### Talking: many tools, run by others; one record, kept by us
 
 Alumni talk wherever they already are, like guests in a food court choosing any stall. The network runs no stove: it
@@ -202,12 +210,12 @@ Fork → write `hives-private/<school>.yml` → `check` until green → put `fed
 | Path | What |
 |---|---|
 | `data/` | the single source of truth: charter, honeycomb model, federation, strategy, compass, arc, dimensions, boundaries, site |
-| `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `tools` (the connection menu), `build`, CLI (`__main__`) |
+| `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `tools` (the connection menu), `gather` (10ⁿ events), `build`, CLI (`__main__`) |
 | `hives/example/`, `hives/example-b/` | two simulated hives (and their public `feed.json`); real hives live in `hives-private/` (gitignored) |
 | `federation/index.json` | every feed merged: sync status, learning cards, open seats, ripe drafts (generated, drift-gated) |
 | `web/` | the static site; `data.json` is generated from `data/` and drift-gated |
 | `scripts/` | `icons.py` (pure-Python PNGs), `live_check.py`, `publish_mirror.sh`, `china_probe.py`, `score.py` (quality ratchet; floor in `data/quality-floor.json`) |
-| `docs/` | [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [GOVERNANCE](docs/GOVERNANCE.md) · [CHINA-ACCESS](docs/CHINA-ACCESS.md) · [FEDERATION](docs/FEDERATION.md) · [DISCOVERY](docs/DISCOVERY.md) · [MEMBERSHIP](docs/MEMBERSHIP.md) · [SCALE](docs/SCALE.md) · [TOOLKIT](docs/TOOLKIT.md) · [CONNECT](docs/CONNECT.md) · [STATUS](docs/STATUS.md) |
+| `docs/` | [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [GOVERNANCE](docs/GOVERNANCE.md) · [CHINA-ACCESS](docs/CHINA-ACCESS.md) · [FEDERATION](docs/FEDERATION.md) · [DISCOVERY](docs/DISCOVERY.md) · [MEMBERSHIP](docs/MEMBERSHIP.md) · [SCALE](docs/SCALE.md) · [TOOLKIT](docs/TOOLKIT.md) · [CONNECT](docs/CONNECT.md) · [GATHER](docs/GATHER.md) · [STATUS](docs/STATUS.md) |
 
 ### Honest edges
 

@@ -14,6 +14,7 @@
   summary check  <hive.yml>                 each meeting summary: may it be released? (Release Agreement)
   summary digest <hive.yml> --tags a,b      what a member following those tags sees (hive tier, newest first)
   tools   check | menu --job J [--region cn|world] | table [--check]   the connection menu (data/tools.yml)
+  gather  plan <n> | check           an event of 10^n people from tables of <=10 (data/gather.yml, web/gather.html)
   member  check|card <card.yml>      a member card: school proof levels, roles it supports, personal loop
   discovery push  [--dir D] [--base URL]   private files -> the owner-only room at futuremake.io/honeycomb/room.html
   discovery pull  [--dir D] [--base URL]   phone notes from the room -> D/interviews.yml (then push again)
@@ -25,7 +26,7 @@ import argparse
 import json
 import sys
 
-from . import build, check, compass, discovery, member, summary, tools, federation, feed, learn, pulse, recruit
+from . import build, check, compass, discovery, gather, member, summary, tools, federation, feed, learn, pulse, recruit
 from pathlib import Path
 
 import yaml
@@ -270,6 +271,18 @@ def _tools(a: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _gather(a: argparse.Namespace) -> int:
+    """gather plan <n> | check."""
+    if a.action == "plan":
+        print(json.dumps(gather.plan(a.n), indent=1))
+        return 0
+    problems = gather.check()
+    for p in problems:
+        print(f"✗ {p}")
+    print("✓ gather design keeps its rules" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse argv and run one command; return its exit code."""
     parser = argparse.ArgumentParser(prog="honeycomb", description=__doc__,
@@ -295,6 +308,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("tools"); p.add_argument("action", choices=["check", "menu", "table"])
     p.add_argument("--job", default="video"); p.add_argument("--region", choices=tools.REGIONS, default="cn")
     p.add_argument("--check", action="store_true"); p.set_defaults(fn=_tools)
+    p = sub.add_parser("gather"); p.add_argument("action", choices=["plan", "check"]); p.add_argument("n", nargs="?", type=int, default=2)
+    p.set_defaults(fn=_gather)
     p = sub.add_parser("member"); p.add_argument("action", choices=["check", "card"]); p.add_argument("card")
     p.set_defaults(fn=_member)
     p = sub.add_parser("build"); p.add_argument("--check", action="store_true")

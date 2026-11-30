@@ -5,12 +5,17 @@ All notable changes to this project are recorded here (Keep a Changelog).
 ## [Unreleased]
 
 ### Added
+- **Gather by tables** (`web/gather.html`, `data/gather.yml`, `honeycomb/gather.py`, `python -m honeycomb gather plan <n>|check`, docs/GATHER.md): one self-contained page that starts an event of 10ⁿ people from tables of ≤10 on one clock. Its four steps: pick the size (people, tables, one coordinator per 10, what is shared), a host card (only video tools the whole table can reach; the link stays on the phone), a 40-minute 1-2-4-All run-sheet, and a no-names record plus `hosts_next` that a steward checks with `summary check`. The loop: hosts_next × 10 is the next event's size, and the digest's open question is its question. It downloads in one click and works offline; it is linked from futuremake.io/honeycomb. Real-browser gate `make e2e` (Chrome, desktop and two phone widths, 中文/English, fake clock; the downloaded record passes `summary.check`). _Why:_ Paul (2026-11-30): "minimum-style UI … to start the 10^n social events and allow people collaborate in closed compounding loop globally"; "1-click downloadable, thoroughly test it before release".
 - The connection menu (`data/tools.yml`, `honeycomb/tools.py`, `python -m honeycomb tools check|menu|table`, docs/CONNECT.md): 19 credible tools for text, video, AI-assisted notes, shared docs and keeping the record, each run by a vendor, a community, the member's own device, or a beehive that chooses to — never by us (M1). Every job keeps ≥ 2 ready-now options reachable from mainland China and ≥ 2 elsewhere (M2); open source must show a license, upstream and a push within 365 days (M3); every tool names its path into the one record (M4); China reach is a dated probe count or labelled inconclusive (M5). A meeting's `via:` must name a menu tool (`summary.check`) and never leaves the beehive. _Why:_ Paul (2026-11-30): "how alum in the same school and among different schools connect … track record every group activity, protecting privacy while max collaborations … minimize our core build"; then "provide many credible tech options without owning the responsibilities of maintaining them".
 
 ### Changed
+- `summary.PHONE` also catches China mobile numbers written with spaces or dashes (`138 0013 8000`); found by the new Python/JS golden parity test.
+- `make build` also inlines the data into `web/gather.html`; `build --check` fails if it drifts.
 - docs/TOOLKIT.md no longer recommends Matrix/Element for chat: measured 0/8 from mainland China (200 from the US). Talk tools now come from docs/CONNECT.md.
 
 ### Investigated / Rejected
+- **One big room for 10³+ people** (a webinar or livestream as the plenary): no free tool holds it (Tencent Meeting free: 100 people, 40 minutes), and nobody can speak in it. Tables on one clock + a shared 3-minute opening video instead.
+- **A server to collect table records**: it would be the first thing we host (CONNECT M1). Records travel as a file or pasted text to a steward; build a store when stewards say the file is the bottleneck.
 - **Matrix/Element as the default chat** — app.element.io and matrix.org's client API 0/8 mainland probes (2026-11-30). Kept for circles outside China only.
 - **Google Meet for meetings with mainland members** — meet.google.com 0/8 mainland, 200 from the US (2026-11-30).
 - **Self-hosting Jitsi, BigBlueButton, Synapse or Vexa ourselves** — rejected by the rule "no maintenance owned"; a beehive may self-host (`hosting: hive`). BigBlueButton also needs about 16 GB RAM.

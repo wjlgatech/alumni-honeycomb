@@ -1,4 +1,4 @@
-.PHONY: build check test score score-bump demo deploy live-check discover
+.PHONY: build check test score score-bump demo deploy live-check discover e2e
 
 build:        ## feeds -> federation/index.json -> web/data.json, and the icons
 	python3 -m honeycomb publish hives/example/hive.yml
@@ -27,6 +27,7 @@ check:        ## the finish line: drift + charter + federation + tests + quality
 	python3 -m honeycomb discovery card --check
 	python3 -m honeycomb member check hives/example/members/lin.yml
 	python3 -m honeycomb tools check
+	python3 -m honeycomb gather check
 	python3 -m honeycomb tools table --check
 	$(MAKE) test score
 
@@ -37,6 +38,9 @@ deploy: check ## publish web/ to Vercel production, then check the live site
 	vercel --prod --yes
 	python3 scripts/live_check.py https://alumni-honeycomb.vercel.app
 	$(MAKE) live-check
+
+e2e:          ## real-browser release gate for web/gather.html (needs Playwright + Chrome; PLAYWRIGHT=<node_modules/playwright>)
+	node tests/e2e/gather.e2e.mjs
 
 live-check:   ## every asset the page needs returns 200 at the public address (futuremake.io/honeycomb)
 	python3 scripts/live_check.py
