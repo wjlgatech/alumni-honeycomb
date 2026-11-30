@@ -2,6 +2,9 @@
 
   plan(n, cfg)        people, tables, the coordination layers (hosts, stewards, …) and what everyone shares
   next_size(r)        how many people the next event can hold, from the table records' hosts_next counts
+  extinction(p, m)    chance one table's chain of tables dies out when each of its m people hosts next with odds p
+  odds(p, seeds)      growth factor R and the chance at least one of `seeds` independent chains keeps growing
+  observed(records)   p, R and a verdict (growing / at risk / dying) from the table records that came back
   check(cfg)          why the design breaks its own rules (agenda ≠ atom minutes, a tool off the menu, …)
   payload()           everything web/gather.html needs, inlined so the page works as ONE downloaded file
   sync(check_only)    write payload() into web/gather.html between its markers, or report drift
@@ -39,6 +42,34 @@ def next_size(hosts_next: int, span: int = 10) -> int:
     return max(0, hosts_next) * span
 
 
+def extinction(p: float, m: int = 10) -> float:
+    """Smallest q with q = (1 - p + p*q)^m: the Galton–Watson extinction chance for Binomial(m, p) children."""
+    q = 0.0
+    for _ in range(100_000):
+        nxt = (1 - p + p * q) ** m
+        if abs(nxt - q) < 1e-12:
+            return nxt
+        q = nxt
+    return q
+
+
+def odds(p: float, seeds: int, m: int = 10) -> dict[str, float]:
+    """R = m*p; survive = 1 - extinction^seeds (independent seed tables)."""
+    q = extinction(p, m)
+    return {"p": p, "R": round(m * p, 3), "extinct_one": round(q, 4), "survive": round(1 - q ** seeds, 4)}
+
+
+def observed(records: list[dict[str, Any]], cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+    """From returned table records: p = Σ hosts_next / Σ people, R, and the verdict against the tripwire."""
+    c = (cfg or load("gather"))["compounding"]
+    people = sum(int(r.get("people") or 0) for r in records)
+    hosts = sum(int(r.get("hosts_next") or 0) for r in records)
+    p = hosts / people if people else 0.0
+    verdict = "growing" if p >= c["target_p"] else "at risk" if p > c["tripwire_p"] else "dying"
+    return {"tables": len(records), "people": people, "hosts_next": hosts, "p": round(p, 3),
+            "next_tables": hosts, "verdict": verdict, **{k: v for k, v in odds(p, max(len(records), 1)).items() if k != "p"}}
+
+
 def check(cfg: dict[str, Any] | None = None) -> list[str]:
     """Every way gather.yml breaks its own rules."""
     cfg = cfg or load("gather")
@@ -54,6 +85,11 @@ def check(cfg: dict[str, Any] | None = None) -> list[str]:
     for region in cfg["regions"]:
         if len(tools.menu(menu, "video", region)) < 2:
             out.append(f"fewer than 2 video tools for {region}")
+    c = cfg["compounding"]
+    if odds(c["target_p"], c["seeds"], cfg["atom"]["max_people"])["survive"] < c["survive"]:
+        out.append("target_p and seeds do not reach the survival bar")
+    if c["tripwire_p"] * cfg["atom"]["max_people"] > 1:
+        out.append("the tripwire must sit at or below R = 1")
     if [p["from_n"] for p in cfg["plenary"]] != sorted(p["from_n"] for p in cfg["plenary"]) or cfg["plenary"][0]["from_n"] != 1:
         out.append("plenary rows must start at n=1 and rise")
     return out

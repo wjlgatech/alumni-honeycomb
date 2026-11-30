@@ -5,7 +5,7 @@
 
 ## Today: **99/100**
 
-23 files · 142 functions · 2 classes · 105 tests.
+23 files · 145 functions · 2 classes · 109 tests.
 _Second opinion not run — it is opt-in because it is slow: `make score ARGS=--second-opinion`._
 
 | Metric | Now | Weight | Floor | What it means |
@@ -22,7 +22,7 @@ _Second opinion not run — it is opt-in because it is slow: `make score ARGS=--
 it, so quality cannot quietly regress. After a real improvement, `make score-bump` raises the floor
 to the new number — the loop only tightens.
 
-Floor today: `documented` ≥ 97, `score` ≥ 99, `shallow` ≥ 100, `sized` ≥ 100, `tested` ≥ 100, `tests` ≥ 105, `typed` ≥ 99.
+Floor today: `documented` ≥ 97, `score` ≥ 99, `shallow` ≥ 100, `sized` ≥ 100, `tested` ≥ 100, `tests` ≥ 109, `typed` ≥ 99.
 
 ## Trend
 
@@ -33,5 +33,6 @@ Floor today: `documented` ≥ 97, `score` ≥ 99, `shallow` ≥ 100, `sized` ≥
 | 2026-11-19 | 98 | 30 | — |
 | 2026-11-23 | 99 | 47 | — |
 | 2026-11-30 | 99 | 105 | — |
+| 2026-11-30 | 99 | 109 | — |
 
 No function is over 50 lines or nested deeper than 3.

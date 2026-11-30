@@ -26,20 +26,31 @@ plenary:
   - {from_n: 3, id: clock, zh: 没有全体会议：所有桌在同一时刻开始，每桌先播放同一段 3 分钟开场视频。结尾就是各桌交回的记录。, en: "No shared call: every table starts at the same moment and plays the same 3-minute opening video. The close is the records the tables send back."}
 
 # The table's 40 minutes: 1-2-4-All (Liberating Structures), then the record, then who hosts next.
+# Read aloud by the host, so the words are plain.
 agenda:
-  - {id: open, min: 3, zh: 开场：主持人读出这次的一个问题（或播放开场视频）, en: "Open: the host reads the one question (or plays the opening video)"}
-  - {id: one, min: 2, zh: "1 · 每人独自写下自己的想法", en: "1 · Everyone writes their own answer, alone"}
-  - {id: two, min: 4, zh: "2 · 两人一组交换，取长补短", en: "2 · In pairs: swap, and build on each other's"}
-  - {id: four, min: 6, zh: "4 · 四人一组：留下一个最好的想法", en: "4 · In fours: keep the one best idea"}
-  - {id: all, min: 12, zh: 全桌：每组说出一个想法，全桌定下一个决定和一个可检验的下一步, en: "All: each group shares one idea; the table settles one decision and one checkable next step"}
-  - {id: record, min: 8, zh: 一起写记录：只写这件事，不写人；每个人都同意这段文字, en: "Write the record together: the work, never the people; everyone approves the exact text"}
-  - {id: next, min: 5, zh: 下一轮：谁愿意下一次主持一桌（带 9 个人来）？, en: "Next round: who will host a table next time (and bring 9 people)?"}
+  - {id: open, min: 3, emoji: "👋", zh: 打个招呼，主持人读出今天的问题, en: "Say hello. The host reads today's question"}
+  - {id: one, min: 2, emoji: "🤔", zh: 每人自己安静想一想，写下来, en: "Everyone thinks quietly and jots it down"}
+  - {id: two, min: 4, emoji: "👫", zh: 两人一组，聊聊各自的想法, en: "Pair up and share your ideas"}
+  - {id: four, min: 6, emoji: "🙌", zh: 四人一组，选出最好的一个想法, en: "In fours, pick the best idea"}
+  - {id: all, min: 12, emoji: "🗣️", zh: 全桌分享，一起定下一件要做的事, en: "The whole table shares and agrees on one thing to do"}
+  - {id: record, min: 8, emoji: "📝", zh: 一起写下今天的收获（不写名字）, en: "Write down what you learned together (no names)"}
+  - {id: next, min: 5, emoji: "🌱", zh: 下次谁愿意自己办一桌？, en: "Who would like to host their own table next time?"}
 
 # The record a table sends back: the same shape as a meeting summary (data/release.yml), plus two counts.
 record:
   fields: [date, event, via, purpose, decisions, next_steps, learned, tags, asks, offers]
   counts: [people, hosts_next]
   never: [names, phone numbers, emails, WeChat ids, health, faith practice, family, money, a minor's details]
+
+# Compounding by odds (docs/GATHER.md §Compounding). Each table is a parent; each person who says "I'll host a table
+# next time" is a child table. Hosts per table ~ Binomial(table size, p), so the growth factor is R = size × p and the
+# chance a chain dies out is the smallest fixed point of q = (1 − p + p·q)^size (Galton–Watson). Independent seed tables
+# all die only with probability q^seeds. At p = 0.15 and 5 seeds that is 0.7%; at p ≤ 0.10 it is ~100% at any scale.
+compounding:
+  target_p: 0.15      # at least 15% of people say yes to hosting → R ≥ 1.5
+  tripwire_p: 0.10    # below this every chain dies: stop scaling, ask the hosts what stopped them
+  seeds: 5            # start with at least 5 independent tables, not one big event
+  survive: 0.99       # the bar: chance that at least one chain keeps growing
 
 # Which tools a table may pick, by where its members are (ids from data/tools.yml; checked by gather.check).
 regions:
