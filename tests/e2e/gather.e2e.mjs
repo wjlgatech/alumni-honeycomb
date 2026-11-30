@@ -3,7 +3,7 @@
 // With no base-url it serves web/ itself. Exit 1 on the first failed expectation. Writes screenshots to
 // tests/e2e/out/ (gitignored). Run by `make e2e` before every release of the page.
 import { createRequire } from "node:module";
-import { spawn, execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,10 +19,22 @@ function expect(cond, what) { console.log(`${cond ? "✓" : "✗"} ${what}`); if
 
 let server = null, base = process.argv[2];
 if (!base) {
-  const port = 8790 + Math.floor(Math.random() * 100);
-  server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(ROOT, "web"), stdio: "ignore" });
-  base = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 50; i++) { try { await fetch(base + "/gather.html"); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
+  // Serve web/ the way futuremake.io does, including its `Content-Disposition: inline` header on HTML, which would
+  // otherwise override <a download>'s filename (found live on 2026-11-30).
+  const http = await import("node:http");
+  const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
+  server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
+    const file = path.join(ROOT, "web", path.normalize(rel));
+    try {
+      const body = readFileSync(file), ext = path.extname(file);
+      const head = { "content-type": types[ext] || "application/octet-stream" };
+      if (ext === ".html") head["content-disposition"] = `inline; filename="${path.basename(file)}"`;
+      res.writeHead(200, head); res.end(body);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise(r => server.listen(0, "127.0.0.1", r));
+  base = `http://127.0.0.1:${server.address().port}`;
 }
 const url = base.replace(/\/$/, "") + "/gather.html";
 const browser = await chromium.launch(process.env.CHROME_CHANNEL === "none" ? {} : { channel: process.env.CHROME_CHANNEL || "chrome" });
@@ -143,7 +155,7 @@ try {
   await ctx.close();
 } finally {
   await browser.close();
-  if (server) server.kill();
+  if (server) server.close();
 }
 writeFileSync(path.join(OUT, "result.txt"), failures ? `FAIL ${failures}\n` : "PASS\n");
 console.log(failures ? `\n${failures} failure(s)` : "\nall checks passed");
