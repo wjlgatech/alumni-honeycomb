@@ -81,6 +81,7 @@ checkins:
 meetings:
   - id: m-2026-10-14
     cell: c-ai-tutor
+    via: tencent-meeting
     date: 2026-10-14
     attendees: [s-ying, a-lin, s-mei, s-jun]
     approved_by: [s-ying, a-lin, s-mei, s-jun]
@@ -94,6 +95,7 @@ meetings:
     quotes: [{text: "I come back because my wrong answer becomes the lesson", quote_ok: true}]
   - id: m-2026-11-02
     cell: c-physics-ai
+    via: jitsi-ffmuc
     date: 2026-11-02
     attendees: [s-mei, a-chen]
     approved_by: [s-mei]

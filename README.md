@@ -174,6 +174,15 @@ and the checker refuses names, contacts, sensitive topics and unapproved quotes 
 yes). Other honeycombs and beehives follow tags and see at most 5 items a week. `python -m honeycomb summary check|digest`
 · rules in `data/release.yml` · design and the CEO's open-source toolkit in [TOOLKIT.md](docs/TOOLKIT.md).
 
+### Talking: many tools, run by others; one record, kept by us
+
+Alumni talk wherever they already are, like guests in a food court choosing any stall. The network runs no stove: it
+keeps a measured **menu** of tools others run (`data/tools.yml`), and every meeting, on any tool, becomes one entry in
+the hive file (`meetings[]`, `via: <tool>`) that `summary.check` gates. Measured from mainland China (2026-11-30): Tencent
+Meeting, Jitsi, WeChat, Zulip, Discourse, CryptPad reachable; **Google Meet and Matrix/Element blocked (0/8)**. A
+meeting with mainland members goes on a tool they can reach. `python -m honeycomb tools menu --job video --region cn`
+· rules M1–M5 in `honeycomb/tools.py` · full menu and research in [CONNECT.md](docs/CONNECT.md).
+
 ### Your member card
 
 Trust grows with the role's risk. Each school claim earns a level (stated · supported · confirmed) from several small proofs:
@@ -193,12 +202,12 @@ Fork → write `hives-private/<school>.yml` → `check` until green → put `fed
 | Path | What |
 |---|---|
 | `data/` | the single source of truth: charter, honeycomb model, federation, strategy, compass, arc, dimensions, boundaries, site |
-| `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `build`, CLI (`__main__`) |
+| `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `tools` (the connection menu), `build`, CLI (`__main__`) |
 | `hives/example/`, `hives/example-b/` | two simulated hives (and their public `feed.json`); real hives live in `hives-private/` (gitignored) |
 | `federation/index.json` | every feed merged: sync status, learning cards, open seats, ripe drafts (generated, drift-gated) |
 | `web/` | the static site; `data.json` is generated from `data/` and drift-gated |
 | `scripts/` | `icons.py` (pure-Python PNGs), `live_check.py`, `publish_mirror.sh`, `china_probe.py`, `score.py` (quality ratchet; floor in `data/quality-floor.json`) |
-| `docs/` | [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [GOVERNANCE](docs/GOVERNANCE.md) · [CHINA-ACCESS](docs/CHINA-ACCESS.md) · [FEDERATION](docs/FEDERATION.md) · [DISCOVERY](docs/DISCOVERY.md) · [MEMBERSHIP](docs/MEMBERSHIP.md) · [SCALE](docs/SCALE.md) · [TOOLKIT](docs/TOOLKIT.md) · [STATUS](docs/STATUS.md) |
+| `docs/` | [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [GOVERNANCE](docs/GOVERNANCE.md) · [CHINA-ACCESS](docs/CHINA-ACCESS.md) · [FEDERATION](docs/FEDERATION.md) · [DISCOVERY](docs/DISCOVERY.md) · [MEMBERSHIP](docs/MEMBERSHIP.md) · [SCALE](docs/SCALE.md) · [TOOLKIT](docs/TOOLKIT.md) · [CONNECT](docs/CONNECT.md) · [STATUS](docs/STATUS.md) |
 
 ### Honest edges
 

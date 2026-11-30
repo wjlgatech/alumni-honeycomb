@@ -1,0 +1,291 @@
+# The connection menu: credible tools other people build and run, so the network maintains none of them.
+# Read by honeycomb/tools.py (`python -m honeycomb tools check|menu|table`); docs/CONNECT.md's table is generated from it.
+#
+# The rule (Paul, 2026-11-30): "provide many credible tech options without owning the responsibilities of
+# maintaining them". So:
+#   - no tool here is hosted by us (`hosted_by: honeycomb` fails the gate);
+#   - every job has >= 2 options that load from mainland China and >= 2 that load elsewhere;
+#   - whatever tool a honeycomb uses, its activity lands in ONE record: a `meetings[]` entry in the hive file
+#     (`via: <tool id>`), checked by summary.check before anything leaves (data/release.yml).
+#
+# china: a Globalping HTTP probe from mainland China (scripts/china_probe.py, 8 probes), with the same URL checked
+#   from the US so "blocked" is told apart from "redirects / down everywhere" (= inconclusive).
+#   A page that loads is not a call that connects: `call_tested: false` until a real call is made (eval).
+# health: from the GitHub API on `measured` (stars, last push). A project with no push in 365 days fails the gate.
+
+measured: 2026-11-30
+
+we_maintain:   # the whole of our core; everything below is someone else's job
+  - {id: record, what: "The activity record: meetings[] in a hive file", handle: "hives/<school>/hive.yml"}
+  - {id: release, what: "The Release Agreement check before anything leaves a meeting", handle: "honeycomb/summary.py"}
+  - {id: feed, what: "The signed public feed between beehives", handle: "honeycomb/feed.py, honeycomb/sign.py"}
+  - {id: menu, what: "This menu and its gate", handle: "data/tools.yml, honeycomb/tools.py"}
+
+jobs:
+  text:   {en: "Group text chat", zh: "群聊"}
+  video:  {en: "Video call", zh: "视频会议"}
+  notes:  {en: "AI-assisted meeting notes (drafts only)", zh: "AI 辅助会议纪要（只是草稿）"}
+  write:  {en: "Write together (shared docs)", zh: "协作文档"}
+  keep:   {en: "Keep the record (the hive file)", zh: "保存记录（蜂巢文件）"}
+
+# hosting: who carries the server
+#   vendor    - a company runs it (free tier or paid)
+#   community - a non-profit or volunteer community runs a public instance
+#   device    - it runs on the member's own computer; no server at all
+#   hive      - a beehive that wants it may self-host it; the network never does
+tools:
+  - id: wechat
+    name: WeChat groups · 微信群
+    jobs: [text]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: Tencent
+    china: {url: "https://weixin.qq.com/", ok: 8, total: 8}
+    world: true
+    record: "The CEO writes the meeting summary by hand or pastes the chat into the room recorder for a draft"
+    caveat: "Where mainland members already are. Chats are on Tencent servers; nothing sensitive goes in a group"
+
+  - id: zulip
+    name: Zulip
+    jobs: [text]
+    open_source: true
+    license: Apache-2.0
+    upstream: https://github.com/zulip/zulip
+    health: {stars: 26342, pushed: 2026-11-30}
+    hosting: vendor
+    hosted_by: "Kandra Labs (Zulip Cloud; education and non-profit communities can apply for a sponsored plan); or a hive self-hosts"
+    china: {url: "https://chat.zulip.org/", ok: 8, total: 8}
+    china_note: "Zulip's own self-hosted server loads; Zulip Cloud addresses (*.zulipchat.com) redirect, inconclusive"
+    world: true
+    record: "Topic threads export as JSON; one topic per meeting maps to one meetings[] entry"
+    caveat: "Topics keep many conversations apart, which suits a beehive with many honeycombs"
+
+  - id: discourse
+    name: Discourse
+    jobs: [text, keep]
+    open_source: true
+    license: GPL-2.0
+    upstream: https://github.com/discourse/discourse
+    health: {stars: 48139, pushed: 2026-11-30}
+    hosting: vendor
+    hosted_by: "Civilized Discourse Construction Kit (paid hosting); or a hive self-hosts"
+    china: {url: "https://try.discourse.org/", ok: 8, total: 8}
+    world: true
+    record: "One forum topic per released summary; the hive file stays the source"
+    caveat: "Slow and searchable, good for a beehive's long memory; hosting costs money (a founders' decision)"
+
+  - id: mattermost
+    name: Mattermost
+    jobs: [text]
+    open_source: true
+    license: "AGPL-3.0 (server) + Apache-2.0 (parts)"
+    upstream: https://github.com/mattermost/mattermost
+    health: {stars: 39745, pushed: 2026-11-30}
+    hosting: hive
+    hosted_by: "a hive that self-hosts it"
+    china: {url: "https://community.mattermost.com/", ok: 8, total: 8}
+    world: true
+    record: "Channel export (JSON/CSV) -> one meetings[] entry per meeting"
+    caveat: "Only if a hive already runs servers; the network never hosts it"
+
+  - id: matrix
+    name: Matrix / Element
+    jobs: [text]
+    open_source: true
+    license: AGPL-3.0
+    upstream: https://github.com/element-hq/synapse
+    health: {stars: 4833, pushed: 2026-11-30}
+    hosting: community
+    hosted_by: "matrix.org Foundation (matrix.org) and many public servers"
+    china: {url: "https://app.element.io/", ok: 0, total: 8, blocked: true}
+    world: true
+    record: "Room export (JSON) -> meetings[]"
+    caveat: "Blocked in mainland China (0/8 while 200 from the US; matrix.org's API is also 0/8). Fine for circles outside China"
+
+  - id: github-discussions
+    name: GitHub Discussions (a private repo per hive)
+    jobs: [text, keep]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: GitHub (Microsoft)
+    china: {url: "https://github.com/", ok: 7, total: 8}
+    world: true
+    record: "The hive file itself lives in the private repo; discussions link to meetings[] ids"
+    caveat: "Free; GitHub has been disrupted in China before, so Gitee is the mainland twin"
+
+  - id: tencent-meeting
+    name: Tencent Meeting · 腾讯会议 / VooV Meeting
+    jobs: [video, notes]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: Tencent
+    china: {url: "https://meeting.tencent.com/", ok: 8, total: 8}
+    world_url: "https://voovmeeting.com/"
+    world: true
+    call_tested: false
+    record: "Its AI minutes (智能纪要) are a DRAFT: the CEO copies the work into meetings[], everyone approves, summary.check gates it"
+    caveat: "The default mainland video tool; VooV is its international app. A cross-border call is not yet tested"
+
+  - id: jitsi-meet
+    name: Jitsi Meet (meet.jit.si)
+    jobs: [video]
+    open_source: true
+    license: Apache-2.0
+    upstream: https://github.com/jitsi/jitsi-meet
+    health: {stars: 30329, pushed: 2026-11-30}
+    hosting: vendor
+    hosted_by: 8x8 (free public instance)
+    china: {url: "https://meet.jit.si/", ok: 8, total: 8}
+    world: true
+    call_tested: false
+    record: "No built-in notes; record locally with Meetily or the room recorder, then write meetings[]"
+    caveat: "The page loads from China; whether audio/video connects is untested. Starting a room asks the host to sign in (GitHub works in China; Google does not)"
+
+  - id: jitsi-ffmuc
+    name: Jitsi Meet (meet.ffmuc.net, Freifunk München)
+    jobs: [video]
+    open_source: true
+    license: Apache-2.0
+    upstream: https://github.com/jitsi/jitsi-meet
+    health: {stars: 30329, pushed: 2026-11-30}
+    hosting: community
+    hosted_by: Freifunk München e.V. (volunteer non-profit)
+    china: {url: "https://meet.ffmuc.net/", ok: 8, total: 8}
+    world: true
+    call_tested: false
+    record: "Same as meet.jit.si"
+    caveat: "No sign-in needed; volunteer-run, so keep a second option ready"
+
+  - id: google-meet
+    name: Google Meet
+    jobs: [video, notes]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: Google
+    china: {url: "https://meet.google.com", ok: 0, total: 8, blocked: true}
+    world: true
+    record: "Gemini notes are a draft, same rule as above"
+    caveat: "Blocked in mainland China (0/8 while 200 from the US). Not for any meeting a mainland member must join"
+
+  - id: zoom
+    name: Zoom
+    jobs: [video, notes]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: Zoom
+    china: {url: "https://zoom.us/", status: inconclusive, note: "0/8, but the URL redirects (301) from the US too"}
+    world: true
+    record: "AI Companion notes are a draft, same rule as above"
+    caveat: "Inconclusive from China; treat it as outside-China only until a probe or a real call says otherwise"
+
+  - id: bigbluebutton
+    name: BigBlueButton
+    jobs: [video]
+    open_source: true
+    license: LGPL-3.0
+    upstream: https://github.com/bigbluebutton/bigbluebutton
+    health: {stars: 9295, pushed: 2026-11-30}
+    hosting: hive
+    hosted_by: "a hive or school that already runs it (often in a university LMS)"
+    china: {url: "https://demo.bigbluebutton.org/", status: inconclusive, note: "demo server did not answer from the US either"}
+    world: true
+    call_tested: false
+    record: "Built-in recordings stay on the hive's server; the summary goes to meetings[]"
+    caveat: "Built for classes (polls, breakout rooms) but heavy (about 16 GB RAM); use only if a school already hosts it"
+
+  - id: meetily
+    name: Meetily
+    jobs: [notes]
+    open_source: true
+    license: MIT
+    upstream: https://github.com/Zackriya-Solutions/meetily
+    health: {stars: 33155, pushed: 2026-11-14}
+    hosting: device
+    hosted_by: "the CEO's own laptop (macOS / Windows); transcription with Whisper or Parakeet, summary with a local model"
+    china: {url: "https://github.com/", ok: 7, total: 8, note: "downloaded from GitHub releases"}
+    world: true
+    record: "Its local summary is a draft for meetings[]; audio and transcript never leave the laptop"
+    caveat: "Works with any video tool because it listens on the laptop. Everyone agrees before recording (Release Agreement)"
+
+  - id: whisper-cpp
+    name: whisper.cpp
+    jobs: [notes]
+    open_source: true
+    license: MIT
+    upstream: https://github.com/ggml-org/whisper.cpp
+    health: {stars: 55698, pushed: 2026-11-30}
+    hosting: device
+    hosted_by: "the CEO's own computer, offline"
+    china: {url: "https://github.com/", ok: 7, total: 8, note: "or the Gitee mirror"}
+    world: true
+    record: "Transcript stays local; the CEO drafts meetings[] from it"
+    caveat: "Only a transcriber; for a summary pair it with Meetily or the room recorder"
+
+  - id: feishu
+    name: Feishu Minutes · 飞书妙记
+    jobs: [notes, write]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: ByteDance
+    china: {url: "https://www.feishu.cn/", ok: 8, total: 8}
+    world: false
+    record: "Its minutes are a draft, same rule as above"
+    caveat: "Mainland teams already use it; Lark is the separate international product"
+
+  - id: vexa
+    name: Vexa (meeting bot + transcription API)
+    jobs: [notes]
+    open_source: true
+    license: Apache-2.0
+    upstream: https://github.com/Vexa-ai/vexa
+    health: {stars: 3027, pushed: 2026-11-29}
+    hosting: hive
+    hosted_by: "a hive that wants a bot in its calls"
+    china: {status: inconclusive, note: "self-hosted only; depends on where the hive runs it"}
+    world: true
+    record: "Speaker-labelled transcript -> draft meetings[]"
+    caveat: "Joins Meet, Teams, Zoom; its Jitsi support is marked not yet validated live. Later, not now"
+
+  - id: cryptpad
+    name: CryptPad (cryptpad.fr)
+    jobs: [write]
+    open_source: true
+    license: AGPL-3.0
+    upstream: https://github.com/cryptpad/cryptpad
+    health: {stars: 8116, pushed: 2026-11-30}
+    hosting: community
+    hosted_by: "the CryptPad team (cryptpad.fr, free tier)"
+    china: {url: "https://cryptpad.fr/", ok: 8, total: 8}
+    world: true
+    record: "End-to-end encrypted drafts; the final summary is copied into meetings[]"
+    caveat: "The server cannot read the documents; a lost link means a lost document"
+
+  - id: tencent-docs
+    name: Tencent Docs · 腾讯文档
+    jobs: [write]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: Tencent
+    china: {url: "https://docs.qq.com/", ok: 8, total: 8}
+    world: true
+    record: "Drafts only; the final summary is copied into meetings[]"
+    caveat: "Where mainland members already write together"
+
+  - id: gitee
+    name: Gitee (a private repo per hive)
+    jobs: [keep]
+    open_source: false
+    license: proprietary
+    hosting: vendor
+    hosted_by: OSChina
+    china: {url: "https://gitee.com/", ok: 8, total: 8}
+    world: true
+    record: "Holds a mainland hive's file, so its roster never leaves the mainland (docs/SCALE.md)"
+    caveat: "The mainland twin of the GitHub option"

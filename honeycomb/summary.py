@@ -60,6 +60,8 @@ def check(m: dict[str, Any], hive: dict[str, Any], cfg: dict[str, Any] | None = 
     for q in m.get("quotes") or []:
         if not q.get("quote_ok") or len(str(q.get("text", "")).split()) > 25:
             out.append(f"{sid}: a quote needs its speaker's yes and at most 25 words")
+    if m.get("via") and m["via"] not in {t["id"] for t in load("tools")["tools"]}:
+        out.append(f"{sid}: via '{m['via']}' is not in data/tools.yml (the record names the tool it came from)")
     return out
 
 
