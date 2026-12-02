@@ -18,7 +18,7 @@ At the end each table writes what it learned, with no cook's name on it, and ask
 
 | Dumpling night | On the page (what the person sees) | Under it (never shown) |
 |---|---|---|
-| "Come over, it's easy" | Home: 把人聚在一起, ✓免费 ✓不用注册 ✓不收集你的信息, three doors | `#home`, 3 `.door` buttons |
+| "Come over, it's easy" | Home: 把人聚在一起, ✓免费 ✓不用注册 ✓不留你的名字、邮箱或 cookie，只匿名计数, three doors | `#home`, 3 `.door` buttons |
 | How many tables | 一桌朋友 · 一个大厅 · 一所学校 · 一座城市 · 一个国家 · 全世界 | `gather.plan(n)`: 10ⁿ people, 10ⁿ⁻¹ tables |
 | Everyone's own kitchen | "有人在中国大陆吗？" then only apps that open for all | `D.video[cn|world]` from `data/tools.yml` probes |
 | The same bell | Beijing · California · New York times, worked out for you | `Intl` time zones in the invite |
@@ -35,7 +35,7 @@ with difficulty; mainland members cannot open Google services.
 | # | The worry, in their words | What the page does | Principle or best practice | Assumption it rests on |
 |---|---|---|---|---|
 | 1 | "Is this for me? Can I do this?" | One promise in 7 characters, one line of benefit, three big doors that say what you get | Recognition over recall (Nielsen #6); Hick's law: 3 choices, not 12; benefit before mechanism | People decide in seconds and won't read instructions |
-| 2 | "Will it cost money or ask me to sign up?" | ✓免费 ✓不用注册 ✓不收集你的信息, above the doors | Remove perceived risk before asking for effort | True by design: no server, no account (P7) |
+| 2 | "Will it cost money or ask me to sign up?" | ✓免费 ✓不用注册 ✓不留你的名字、邮箱或 cookie，只匿名计数, above the doors | Remove perceived risk before asking for effort | True by design: no server, no account (P7); the only thing sent is the anonymous visit count of futuremake.io's sister.js (no name, email or cookie) |
 | 3 | "Will they record me? Is my privacy safe?" | Notes ask about ideas, not people; phone numbers and emails block saving; nothing is saved until everyone agrees; nothing is uploaded | Privacy by default and data minimisation (PIPL Art. 6); Chatham House Rule; error *prevention* over error messages (Nielsen #5) | The note leaves only as a file the host chooses to send |
 | 4 | "Can my friends in China join?" | Asks one yes/no question, then shows only apps that open there (Google Meet is never offered) | Design for the weakest link; measure, don't assume (8 mainland probes per app) | The 2026-11-30 probes still hold; re-probed before big events |
 | 5 | "What time is that for them?" | Converts to Beijing, California and New York automatically | Do the arithmetic for the user | Most members are in those three zones |
