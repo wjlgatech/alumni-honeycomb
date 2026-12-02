@@ -27,11 +27,12 @@ def status(url: str) -> int:
 def main(base: str) -> int:
     """Check the page and its assets; print one row each."""
     base = base.rstrip("/")
-    html = urllib.request.urlopen(base + "/", timeout=20).read().decode("utf-8")
+    # The page itself is fetched at `base` exactly: futuremake.io serves /honeycomb and 308-redirects /honeycomb/ to it.
+    html = urllib.request.urlopen(base, timeout=20).read().decode("utf-8")
     paths = sorted(set({"/" + u for u in re.findall(r'(?:src|href)="([^"#:/][^"#:]*)"', html)}) | {"/data.json", "/sw.js", "/icon-192.png",
                                                                           "/icon-512.png", "/icon-512-maskable.png"})
     bad = 0
-    for p in ["/"] + paths:
+    for p in [""] + paths:
         code = status(base + p)
         bad += code != 200
         print(f"{'✓' if code == 200 else '✗'} {code} {base}{p}")
