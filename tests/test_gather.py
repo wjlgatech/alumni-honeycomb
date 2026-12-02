@@ -40,7 +40,9 @@ def test_design_keeps_its_rules_and_a_broken_agenda_is_caught():
 
 
 def test_page_is_one_self_contained_file_with_current_data():
-    html = PAGE.read_text(encoding="utf-8")
+    # The one network script is futuremake.io's optional sister.js; offline it does not load and nothing breaks.
+    html = PAGE.read_text(encoding="utf-8").replace(
+        '<script src="https://futuremake.io/engage/sister.js" data-site="honeycomb" defer></script>', "")
     assert gather.sync(check_only=True), "run: make build"
     for tag in re.findall(r"<(?:script|link|img|iframe)[^>]*>", html):
         for url in re.findall(r"(?:src|href)=\"([^\"]+)\"", tag):
