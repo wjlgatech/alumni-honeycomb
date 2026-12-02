@@ -235,6 +235,8 @@ deeper level raises the level for you.
   hint, one sentence, both languages per key, exactly three level tabs) runs in `make check`. The real-browser count is
   `node scripts/icon-hint-audit.mjs <url>…` in the agentic-portfolio clone (icons · described · one-sentence · levels).
 
+**Feedback from readers.** Every page also loads `https://futuremake.io/engage/sister.js` with `data-site="honeycomb"`: it counts visits without cookies or identity (Do-Not-Track honoured) and adds a "💬 Something off?" button in the footer (`<div data-page-notes-slot>`) whose notes only the owner reads, at futuremake.io; `tests/test_sister.py` fails if a page drops it.
+
 ### Repo map
 
 | Path | What |

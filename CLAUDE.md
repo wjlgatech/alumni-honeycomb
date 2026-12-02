@@ -12,6 +12,9 @@ Public, MIT-licensed repo: never commit a real roster, name, contact detail or a
    checkable principle gets a `checked:` key in the charter, a function, and a failing-case test.
 4. **Privacy.** Real hives live in `hives-private/` (gitignored). Only `pulse` numbers are ever published. Minors need a guardian.
 5. **No tokens, no fees, no foreign assets on the page.** P7; `test_site_loads_nothing_from_other_domains` keeps the page China-safe.
+   One named exception: `https://futuremake.io/engage/sister.js` (`data-site="honeycomb"`, CN-reachable host).
+11. **sister.js joins futuremake.io's beacon + notes; notes are owner-only at futuremake.io.** Every page in `web/` loads it
+   once (`tests/test_sister.py`); a page with a footer holds an empty `<div data-page-notes-slot></div>` for the button.
 6. **Compass parity.** `web/compass.js` and `honeycomb/compass.py` must agree on every golden case in `data/compass.yml`.
 7. **Federation steward drafts, never decides.** `federation pull` may draft proposals (`status: draft`); only hives ratify (2/3), or founders while fewer than 3 voting hives exist (`status: founding`, `decided_by`). A feed never names a person (`feed.leaks`); regenerate feeds and the index with `make build` (drift-gated).
 8. **People relationship >> business; tech magnifies both** (Paul, 2026-11-26). A 1:1 gives first and is scored first on `felt_heard`; tools tally, never replace the meeting. Discovery rules R1–R5 are code (`discovery.RULES`), one per data row.
