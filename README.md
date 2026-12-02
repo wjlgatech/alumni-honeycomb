@@ -207,6 +207,34 @@ No passwords: a member signs in with a one-time code to one confirmed contact. E
 Fork → write `hives-private/<school>.yml` → `check` until green → put `federation hash` in your file → PR one row into
 `data/federation.yml`. Full steps: [docs/GOVERNANCE.md](docs/GOVERNANCE.md#how-a-hive-joins).
 
+### Every icon explains itself; the main page opens in three levels
+
+**The idea.** A picture with no words makes a reader guess. So every icon on every page tells you what it is when you
+rest the cursor on it, tab to it with the keyboard, or long-press it on a phone: **one short sentence**, in 中文 or
+English to match the page. And the main page opens like a menu with three sizes: **1 · Glance** (what this is and how
+to start), **2 · Explain** (how it works), **3 · Everything** (every detail that is there today). Nothing was deleted;
+each part is only labelled with the level it belongs to. A starter chip or an old `#details` link that points into a
+deeper level raises the level for you.
+
+**The handles.**
+- `web/hint-kit.js` shows the hints and runs the levels. It is a **byte-for-byte pinned copy** of agentic-portfolio
+  `public/hint-kit.js` (v1.2); never edit it here. Pages load it with `<script src="hint-kit.js" defer></script>`;
+  `web/gather.html` inlines it between `<script id="hint-kit">` and `</script><!-- /hint-kit -->` (`make build` writes it,
+  `build --check` fails on drift) because that page must work as one downloaded file offline.
+- A hint is `data-hint="One sentence."` plus `data-hint-zh="一句话。"` on the element the cursor lands on (the link or
+  button, else the icon itself). Pages that switch language keep both sentences in a `<script id="hints"
+  type="application/json">` island (`{key: {en, zh}}`) and mark static elements with `data-hint-key="<key>"`;
+  `web/index.html` wraps every known emoji in rendered text with its hint (`ic()` + the `EMO` map).
+- Levels: one `<div data-levels>` in `web/index.html` with three `<button data-level-tab="1|2|3">`; content marked
+  `data-level-min="2"` or `"3"` shows from that level on. Level 1: headline, the honeycomb picture, the starter chips,
+  the meeting sign-up and the "host a table" link. Level 2 adds the Calling Compass and the architecture. Level 3 adds
+  implementer details and the partner communities. The chosen level is kept in `?level=` / `#L2` and for the visit.
+- `web/gather.html` and `web/room.html` carry hints but no level switch: gather already shows one question per screen,
+  and the room has its own Glance / Room / Detail zoom.
+- Gates: `tests/test_hints.py` (kit hash, kit loaded on every page, 4–30 English words or 8–60 Chinese characters per
+  hint, one sentence, both languages per key, exactly three level tabs) runs in `make check`. The real-browser count is
+  `node scripts/icon-hint-audit.mjs <url>…` in the agentic-portfolio clone (icons · described · one-sentence · levels).
+
 ### Repo map
 
 | Path | What |
@@ -215,7 +243,7 @@ Fork → write `hives-private/<school>.yml` → `check` until green → put `fed
 | `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `tools` (the connection menu), `gather` (10ⁿ events), `build`, CLI (`__main__`) |
 | `hives/example/`, `hives/example-b/` | two simulated hives (and their public `feed.json`); real hives live in `hives-private/` (gitignored) |
 | `federation/index.json` | every feed merged: sync status, learning cards, open seats, ripe drafts (generated, drift-gated) |
-| `web/` | the static site; `data.json` is generated from `data/` and drift-gated |
+| `web/` | the static site; `data.json` is generated from `data/` and drift-gated; `hint-kit.js` is the pinned hover-hint + levels kit |
 | `scripts/` | `icons.py` (pure-Python PNGs), `live_check.py`, `publish_mirror.sh`, `china_probe.py`, `score.py` (quality ratchet; floor in `data/quality-floor.json`) |
 | `docs/` | [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [GOVERNANCE](docs/GOVERNANCE.md) · [CHINA-ACCESS](docs/CHINA-ACCESS.md) · [FEDERATION](docs/FEDERATION.md) · [DISCOVERY](docs/DISCOVERY.md) · [MEMBERSHIP](docs/MEMBERSHIP.md) · [SCALE](docs/SCALE.md) · [TOOLKIT](docs/TOOLKIT.md) · [CONNECT](docs/CONNECT.md) · [GATHER](docs/GATHER.md) · [STATUS](docs/STATUS.md) |
 
