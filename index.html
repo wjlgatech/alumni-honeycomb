@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script>/* Base path for relative assets: lets one page run at "/", "/alumni-honeycomb/" and "/honeycomb" (no trailing slash, as on futuremake.io). */
 (function () { var p = location.pathname; if (!/\/$/.test(p) && !/\.[a-z0-9]+$/i.test(p)) { var b = document.createElement("base"); b.href = p + "/"; document.head.appendChild(b); } })();</script>
+<script src="hint-kit.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>校友蜂巢 · Alumni Honeycomb</title>
 <meta name="description" content="校友蜂巢：每个学生每一季都是自己热爱之事的 CEO，同时有 2–3 位校友顾问、2–3 位核心队员、2–3 位学徒。每所学校独立运营，共守一部宪章。Alumni Honeycomb: every student, every season, is the CEO of something they love, with 2-3 alumni advisors, 2-3 core teammates and 2-3 apprentices. Each school runs its own hive under one shared charter.">
@@ -17,6 +18,7 @@
 :root{--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--muted:#5e5d59;--line:#e3e0d6;--accent:#d97757;--blue:#6a9bcc;--green:#788c5d;--honey:#e9b949}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1b;--card:#2a2925;--soft:#33312c;--ink:#f0eee6;--muted:#b0aea5;--line:#45433d}}
 :root[data-theme="dark"]{--bg:#1f1e1b;--card:#2a2925;--soft:#33312c;--ink:#f0eee6;--muted:#b0aea5;--line:#45433d}
+:root{--hint-bg:var(--ink);--hint-fg:var(--bg)}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
 main{max-width:780px;margin:0 auto;padding:0 16px 48px}
@@ -57,37 +59,45 @@ a{color:var(--accent)}
 .eco a:hover{border-color:var(--accent)}.eco b{display:block;color:var(--accent)}.eco span{font-size:13px;color:var(--muted)}
 .meet-times{display:grid;gap:4px;margin:8px 0}.meet-times b{display:inline-block;min-width:5.5em}
 form.signup{display:grid;gap:8px;margin-top:10px}form.signup input,form.signup select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}form.signup label.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}form.signup label.check input{width:auto;margin-top:4px}
+.levels{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.levels button[data-on="1"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ic{cursor:help}
 code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
 @media print{details{display:block}}
 </style>
 </head>
 <body>
 <header>
-  <img src="icon.svg" alt="">
+  <img src="icon.svg" alt="" data-hint-key="logo">
   <b data-t="brand"></b>
   <button id="install" style="display:none" data-t="install"></button>
   <button id="lang">EN</button>
 </header>
 <main>
+<!-- Three levels (web/hint-kit.js): 1 Glance = what this is + sign up · 2 Explain = how it works · 3 Everything.
+     Unmarked = level 1; data-level-min="2"/"3" = shown from that level on. Nothing is deleted, only classified. -->
+<div data-levels>
+  <div class="levels">
+    <button data-level-tab="1" data-t="lv1" data-hint-key="lv1"></button><button data-level-tab="2" data-t="lv2" data-hint-key="lv2"></button><button data-level-tab="3" data-t="lv3" data-hint-key="lv3"></button>
+  </div>
   <!-- Level 1 · Concept: always open -->
   <section id="concept">
     <h1 data-t="h1"></h1>
     <p class="sub" data-t="sub"></p>
-    <svg class="comb" viewBox="0 0 440 330" role="img" aria-labelledby="combTitle">
+    <svg class="comb" viewBox="0 0 440 330" role="img" aria-labelledby="combTitle" data-hint-key="comb">
       <title id="combTitle"></title>
       <g id="hexes"></g>
       <polygon class="you" points="" id="you"/>
     </svg>
-    <p style="text-align:center" class="muted" data-t="combCaption"></p>
+    <p style="text-align:center" class="muted" id="combCaption"></p>
     <div class="chips" id="starters"></div>
-    <p><button class="primary" id="goCompass" data-t="takeCompass"></button></p>
+    <p data-level-min="2"><button class="primary" id="goCompass" data-t="takeCompass"></button></p>
     <div class="card" id="meet"></div>
     <p class="card"><a href="gather.html" id="toGather"><b data-t="gatherLink"></b></a><br><span class="muted" data-t="gatherSub"></span></p>
-    <div id="eco"></div>
+    <div id="eco" data-level-min="3"></div>
   </section>
 
   <!-- Level 2 · Architecture -->
-  <details id="architecture">
+  <details id="architecture" data-level-min="2">
     <summary data-t="l2"></summary>
     <div data-t="archIntro" data-html></div>
     <div class="grid" id="layers"></div>
@@ -104,7 +114,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
   </details>
 
   <!-- Level 3 · Implementer details -->
-  <details id="details">
+  <details id="details" data-level-min="3">
     <summary data-t="l3"></summary>
     <h3 data-t="charterTitle"></h3>
     <p id="northstar"></p>
@@ -121,12 +131,13 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
   </details>
 
   <!-- The compass: a personal first step -->
-  <section id="compass">
+  <section id="compass" data-level-min="2">
     <h2 data-t="compassTitle"></h2>
     <p class="sub" data-t="compassSub"></p>
     <div id="questions"></div>
     <div id="result"></div>
   </section>
+</div>
 </main>
 <footer>
   <span data-t="footer"></span>
@@ -134,12 +145,13 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
   · <a href="https://github.com/wjlgatech/alumni-honeycomb">GitHub</a> · MIT
 </footer>
 <script src="compass.js"></script>
+<script id="hints" type="application/json">{"logo": {"en": "The Alumni Honeycomb logo, the same icon this page gets when you install it on a phone.", "zh": "校友蜂巢的标志；把这一页安装到手机上，看到的就是这个图标。"}, "comb": {"en": "One cell drawn as a honeycomb: the CEO in the middle, two advisors above, two teammates beside, two apprentices below.", "zh": "画成蜂巢的一个蜂房：中间是 CEO，上面两位顾问，左右两位核心队员，下面两位学徒。"}, "ceo": {"en": "The CEO: the student or alumnus with the vision, who recruits the team and owns the result.", "zh": "CEO：有异象、有信念的那个人，招募队员，对这一季的结果负责。"}, "advisor": {"en": "An advisor: an alumnus who has walked this road and meets the CEO at least once a month.", "zh": "顾问：走过这条路的校友，每月至少和 CEO 碰头一次。"}, "core": {"en": "A core teammate: one of 2-3 peers who make the thing happen together with the CEO.", "zh": "核心队员：和 CEO 一起把事情做成的 2–3 位同伴之一。"}, "apprentice": {"en": "An apprentice: a newcomer who learns by doing alongside, and may be a CEO next season.", "zh": "学徒：跟着做、跟着学的后来者，下一季可能就是 CEO。"}, "meet": {"en": "Jumps to the sign-up form for the online meeting, with its time shown in your own time zone.", "zh": "跳到线上见面的报名表，会议时间已经换算成你所在的时区。"}, "cell": {"en": "A cell is the smallest unit: one thing, one CEO, one season of three months.", "zh": "蜂房是最小的单位：一件事、一位 CEO、一个季度（3 个月）。"}, "hive": {"en": "A hive is one school running its own people, seasons and cells under the shared charter.", "zh": "蜂巢是一所学校：自己的成员、季度和蜂房自己做主，共守一部宪章。"}, "fed": {"en": "The federation is the charter every hive signs; changing it needs two thirds of the hives.", "zh": "联盟就是所有蜂巢共同签署的宪章；修改它需要三分之二的蜂巢同意。"}, "sync": {"en": "Synchronize: every hive runs on the same calendar quarter and publishes its numbers once a season.", "zh": "同步：所有蜂巢用同一个日历季度，每一季公开一次不写名字的数字。"}, "harmonize": {"en": "Harmonize: every hive uses one data format and signs the same charter fingerprint.", "zh": "协调：所有蜂巢用同一种数据格式，签同一部宪章的指纹。"}, "compound": {"en": "Compound: each finished cell leaves a learning card with no names, and other schools build on it.", "zh": "复利：每个结束的蜂房留下一张不写名字的学习卡片，别的学校接着用。"}, "spirit": {"en": "Spirit, the dimension of identity and calling: who am I, and why am I here?", "zh": "灵，关于身份与呼召：我是谁，我为什么在这里？"}, "mind": {"en": "Mind, the dimension of skills and AI fluency: what can I do, and how far can AI multiply it?", "zh": "智，关于能力与 AI 素养：我会什么，AI 能把它放大多少倍？"}, "heart": {"en": "Heart, the dimension of emotions, relationships and body: am I okay, and who is beside me?", "zh": "情，关于情绪、关系与身体：我还好吗，谁在我身边？"}, "strategy": {"en": "Strategy, the dimension of path and next step: which door is next, and what is the next step?", "zh": "策，关于路径与下一步：下一扇门是哪扇，下一步是什么？"}, "lv1": {"en": "Glance: what this is, plus the two ways to start, signing up for the meeting or hosting a table.", "zh": "一眼看懂：这是什么，以及两种开始方式：报名见面，或者自己办一桌。"}, "lv2": {"en": "Explain: adds how it works, with the four roles, the federation and the two-minute Calling Compass.", "zh": "讲清楚：加上它怎样运作，包括四个角色、联盟和 2 分钟的呼召指南针。"}, "lv3": {"en": "Everything: adds the charter, the data shape, the commands, the 10X targets and the partner communities.", "zh": "全部：再加上宪章、数据格式、命令、10X 目标和生态里的伙伴。"}}</script>
 <script>
 (function () {
   var REPO = "https://github.com/wjlgatech/alumni-honeycomb";
   var T = {
     zh: {
-      brand: "校友蜂巢", install: "安装到桌面", ecoTitle: "同一个生态里的伙伴：",
+      brand: "校友蜂巢", install: "安装到桌面", ecoTitle: "同一个生态里的伙伴：", lv1: "1 · 一眼看懂", lv2: "2 · 讲清楚", lv3: "3 · 全部",
       gatherLink: "自己开一场：一桌一桌聚起来（10、100、1000……人）→", gatherSub: "每桌最多 10 人，同一时刻开始，40 分钟，结尾写一份不写名字的记录，并说好下次谁来主持一桌。可下载、可离线。",
       meetKicker: "报名 · 线上见面", meetBeijing: "北京", meetPacific: "美西", meetEastern: "美东", meetYours: "你的时间", meetAgenda: "流程（75 分钟）",
       fName: "称呼", fRole: "我是", fSchool: "学校（选填）", fContact: "邮箱或微信号（用来提醒你）", fNote: "想说的话（选填）",
@@ -181,7 +193,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
       web3: [["web3 的想法", "我们怎么做", "为什么不用链"], ["协议而不是平台", "宪章是一个开源文件，谁都能 fork", "文件 + git 就够了"], ["可验证的成员身份", "蜂巢在 feed 里写宪章的 SHA-256；联盟自动核对", "哈希不需要矿工"], ["数据自己拥有", "名单留在各校自己手里；只公开汇总数字", "学生数据不该上任何公共账本"], ["共识治理", "改宪章 = 提案 + 2/3 蜂巢投票，一巢一票", "人数还少，PR 投票足够"], ["随时退出", "任何蜂巢可以带着数据 fork 离开", "—"], ["代币激励", "不发币（原则 P7）", "在中国大陆，代币发行和交易是违法的"]]
     },
     en: {
-      brand: "Alumni Honeycomb", install: "Install", ecoTitle: "Part of the same ecosystem:",
+      brand: "Alumni Honeycomb", install: "Install", ecoTitle: "Part of the same ecosystem:", lv1: "1 · Glance", lv2: "2 · Explain", lv3: "3 · Everything",
       gatherLink: "Host one yourself: gather by tables (10, 100, 1,000… people) →", gatherSub: "Tables of at most 10, one clock, 40 minutes, a record with no names, and who hosts a table next time. Downloadable; works offline.",
       meetKicker: "Sign up · online meeting", meetBeijing: "Beijing", meetPacific: "Pacific", meetEastern: "Eastern", meetYours: "Your time", meetAgenda: "Agenda (75 minutes)",
       fName: "Your name", fRole: "I am a", fSchool: "School (optional)", fContact: "Email or WeChat ID (for the reminder)", fNote: "Anything you'd like to say (optional)",
@@ -230,6 +242,16 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
   function L(o, k) { var key = (k ? k + "_" : "") + lang; return o[key] !== undefined ? o[key] : o[lang]; }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var a in attrs || {}) e.setAttribute(a, attrs[a]); if (html !== undefined) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // Hover hints (web/hint-kit.js shows them): one sentence per icon, English + 中文, from the #hints island.
+  var HINTS = JSON.parse(document.getElementById("hints").textContent);
+  function hint(k) { var h = HINTS[k]; return h ? " data-hint=\"" + esc(h.en) + "\" data-hint-zh=\"" + esc(h.zh) + "\"" : ""; }
+  function hintOn(node, k) { var h = HINTS[k]; if (h) { node.setAttribute("data-hint", h.en); node.setAttribute("data-hint-zh", h.zh); } }
+  var EMO = { "👑": "ceo", "🦉": "advisor", "🛡": "core", "🌱": "apprentice", "📅": "meet", "🔶": "cell", "🐝": "hive", "🌐": "fed",
+    "⏱": "sync", "🎼": "harmonize", "📈": "compound", "🕊": "spirit", "🧠": "mind", "❤": "heart", "🧭": "strategy" };
+  var EMO_RE = new RegExp("(" + Object.keys(EMO).join("|") + ")\uFE0F?", "gu");
+  // Wrap every known emoji in already-escaped html in a span that carries its hint.
+  function ic(html) { return String(html).replace(EMO_RE, function (m, e) { return "<span class=\"ic\"" + hint(EMO[e]) + ">" + m + "</span>"; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hint-key]"), function (n) { hintOn(n, n.getAttribute("data-hint-key")); });
   function hexPts(cx, cy, r) { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; p.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(" "); }
 
   function drawComb() {
@@ -241,38 +263,40 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
     var g = "";
     cells.forEach(function (c) {
       var x = cx + c[1] * w, y = cy + c[2] * R * 1.5;
-      g += "<polygon class='hex " + c[0] + "' points='" + hexPts(x, y, R - 3) + "'/><text x='" + x + "' y='" + (y - 4) + "' text-anchor='middle'>" + c[3] + "</text><text x='" + x + "' y='" + (y + 16) + "' text-anchor='middle'>" + esc(roles[c[0]]) + "</text>";
+      g += "<g" + hint(c[0]) + "><polygon class='hex " + c[0] + "' points='" + hexPts(x, y, R - 3) + "'/><text x='" + x + "' y='" + (y - 4) + "' text-anchor='middle'>" + c[3] + "</text><text x='" + x + "' y='" + (y + 16) + "' text-anchor='middle'>" + esc(roles[c[0]]) + "</text></g>";
     });
     document.getElementById("hexes").innerHTML = g;
     // the "you" frame starts on the CEO and hops to a core seat, then an advisor seat (see @keyframes hop)
     document.getElementById("you").setAttribute("points", hexPts(cx, cy, R + 2));
+    document.getElementById("combCaption").innerHTML = ic(esc(t("combCaption")));
   }
   function drawStarters() {
     var box = document.getElementById("starters"); box.innerHTML = "";
     [["s_meet", "meet"], ["s_student", "compass"], ["s_alum", "architecture"], ["s_parent", "architecture"], ["s_school", "details"]].forEach(function (p) {
       var b = el("button", { "class": "chip" }, esc(t(p[0])));
-      b.onclick = function () { var target = document.getElementById(p[1]); if (target.tagName === "DETAILS") target.open = true; target.scrollIntoView({ behavior: "smooth" }); };
+      if (p[0] === "s_meet") hintOn(b, "meet");
+      b.onclick = function () { var target = document.getElementById(p[1]); reveal(target); if (target.tagName === "DETAILS") target.open = true; target.scrollIntoView({ behavior: "smooth" }); };
       box.appendChild(b);
     });
   }
   function drawArchitecture() {
     var ly = t("layer");
     document.getElementById("layers").innerHTML = [["🔶", "cell"], ["🐝", "hive"], ["🌐", "fed"]].map(function (x) {
-      return "<div class='card'><b>" + x[0] + " " + esc(ly[x[1]][0]) + "</b><p class='muted'>" + esc(ly[x[1]][1]) + "</p></div>";
+      return "<div class='card'><b>" + ic(x[0]) + " " + esc(ly[x[1]][0]) + "</b><p class='muted'>" + esc(ly[x[1]][1]) + "</p></div>";
     }).join("");
     document.getElementById("roles").innerHTML = D.honeycomb.roles.map(function (r) {
-      return "<div class='card'><b>" + r.icon + " " + esc(L(r)) + "</b><p class='muted'>" + esc(L(r, "who")) + "</p></div>";
+      return "<div class='card'><b>" + ic(r.icon) + " " + esc(L(r)) + "</b><p class='muted'>" + esc(L(r, "who")) + "</p></div>";
     }).join("");
     document.getElementById("web3").innerHTML = t("web3").map(function (row, i) {
       var tag = i ? "td" : "th"; return "<tr>" + row.map(function (c) { return "<" + tag + ">" + esc(c) + "</" + tag + ">"; }).join("") + "</tr>";
     }).join("");
     document.getElementById("dims").innerHTML = D.dimensions.dimensions.map(function (d) {
-      return "<div class='card'><b>" + d.icon + " " + esc(L(d)) + "</b><p><i>" + esc(L(d, "question")) + "</i></p><p class='muted'>" + esc(L(d, "companion")) + "</p></div>";
+      return "<div class='card'><b>" + ic(d.icon) + " " + esc(L(d)) + "</b><p><i>" + esc(L(d, "question")) + "</i></p><p class='muted'>" + esc(L(d, "companion")) + "</p></div>";
     }).join("");
   }
   function drawSync() {
     var f = D.federation_index || {}, html = "<div class='grid'>" + t("sync").map(function (c) {
-      return "<div class='card'><b>" + esc(c[0]) + "</b><p class='muted'>" + esc(c[1]) + "</p></div>";
+      return "<div class='card'><b>" + ic(esc(c[0])) + "</b><p class='muted'>" + esc(c[1]) + "</p></div>";
     }).join("") + "</div>";
     if (f.hives) html += "<p class='muted'><b>" + esc(t("syncNow")) + "</b> " + (f.simulated ? esc(t("syncSim")) + " " : "") + "<code>" + esc(f.season_now) + "</code> · " +
       f.hives.length + " " + esc(t("syncHives")) + " · " + f.learning_cards + " " + esc(t("syncCards")) + " · " + f.cross_hive_builds_on + " " + esc(t("syncCross")) +
@@ -390,9 +414,9 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
     for (var i = 0; i < D.compass.questions.length; i++) { if (answers[i] === undefined) { box.innerHTML = "<p class='card'>" + esc(t("needAll")) + "</p>"; return; } full.push(answers[i]); }
     var r = Compass.score(full, D.compass), html = "<div class='card'>";
     Compass.DIM_ORDER.forEach(function (d) {
-      html += "<p style='margin:8px 0 2px'>" + dim(d).icon + " " + esc(L(dim(d))) + " — <b>" + esc(L(level(r.levels[d]))) + "</b></p><div class='bar'><i style='width:" + (r.totals[d] / 6 * 100) + "%'></i></div>";
+      html += "<p style='margin:8px 0 2px'>" + ic(dim(d).icon) + " " + esc(L(dim(d))) + " — <b>" + esc(L(level(r.levels[d]))) + "</b></p><div class='bar'><i style='width:" + (r.totals[d] / 6 * 100) + "%'></i></div>";
     });
-    if (r.start) html += "<p><b>" + esc(t("startWith")) + dim(r.start).icon + " " + esc(L(dim(r.start))) + "</b><br>" + esc(L(level(r.levels[r.start]), "hint")) + "<br><span class='muted'>" + esc(L(dim(r.start), "companion")) + "</span></p>";
+    if (r.start) html += "<p><b>" + esc(t("startWith")) + ic(dim(r.start).icon) + " " + esc(L(dim(r.start))) + "</b><br>" + esc(L(level(r.levels[r.start]), "hint")) + "<br><span class='muted'>" + esc(L(dim(r.start), "companion")) + "</span></p>";
     else html += "<p><b>" + esc(t("noGap")) + "</b></p>";
     html += "</div><div class='card'><b>" + esc(t("ampTitle")) + "</b><p class='muted'>" + esc(t("ampPrompt")) + "</p><textarea id='mine'></textarea><div id='amp'></div><p><button id='copy'>" + esc(t("copy")) + "</button> <span id='copied' class='muted'></span></p></div>";
     box.innerHTML = html;
@@ -419,7 +443,20 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
     if (document.getElementById("result").innerHTML) showResult();
   }
   document.getElementById("lang").onclick = function () { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
-  var h = location.hash.slice(1); if (h === "architecture" || h === "details") document.getElementById(h).open = true;
+  // Levels: the kit owns the switch (and raises it for an #anchor inside a deeper level); a starter chip that jumps to
+  // hidden content raises the level first, and choosing level 2 or 3 opens the sections it adds.
+  var levelsRoot = document.querySelector("[data-levels]");
+  function reveal(target) {
+    var gate = target.closest("[data-level-min]"), need = gate ? gate.getAttribute("data-level-min") : "1";
+    if ((levelsRoot.getAttribute("data-level") || "1") < need) { var tab = levelsRoot.querySelector("[data-level-tab='" + need + "']"); if (tab) tab.click(); }
+  }
+  new MutationObserver(function () {
+    var n = levelsRoot.getAttribute("data-level") || "1";
+    if (n >= "2") document.getElementById("architecture").open = true;
+    if (n >= "3") document.getElementById("details").open = true;
+  }).observe(levelsRoot, { attributes: true, attributeFilter: ["data-level"] });
+  var h = location.hash.slice(1);
+  if (h === "architecture" || h === "details") { document.getElementById(h).open = true; addEventListener("load", function () { reveal(document.getElementById(h)); }); }
   ["architecture", "details"].forEach(function (id) { document.getElementById(id).addEventListener("toggle", function (e) { if (e.target.open) history.replaceState(null, "", "#" + id); }); });
   fetch("data.json").then(function (r) { return r.json(); }).then(function (d) { D = d; render(); });
 

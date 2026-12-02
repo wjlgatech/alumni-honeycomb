@@ -13,6 +13,7 @@
 :root{--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--muted:#5e5d59;--line:#e3e0d6;--accent:#d97757;--accent-ink:#fff;--good:#3f7d3a;--warn:#a5361f;--shadow:0 1px 2px rgba(20,20,19,.06),0 8px 24px rgba(20,20,19,.06)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#292825;--soft:#33312c;--ink:#f3f1ea;--muted:#b9b6ac;--line:#45433d;--good:#9fd497;--warn:#f4a58f;--shadow:none}}
 :root[data-theme="dark"]{--bg:#1c1b19;--card:#292825;--soft:#33312c;--ink:#f3f1ea;--muted:#b9b6ac;--line:#45433d;--good:#9fd497;--warn:#f4a58f;--shadow:none}
+:root{--hint-bg:var(--ink);--hint-fg:var(--bg)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 -apple-system,system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
@@ -100,20 +101,20 @@ footer a{color:var(--muted)}
   <button class="pill" id="back" hidden>‹ <span data-t="back"></span></button>
   <span class="grow"></span>
   <button class="pill" id="install" hidden data-t="install"></button>
-  <a class="pill" id="dlPage" href="gather.html" download="honeycomb-gather.html"><span aria-hidden="true">⤓</span><span data-t="savePhone"></span></a>
+  <a class="pill" id="dlPage" href="gather.html" download="honeycomb-gather.html" data-hint-key="save"><span aria-hidden="true">⤓</span><span data-t="savePhone"></span></a>
   <button class="pill" id="lang">EN</button>
 </header>
 <main>
   <!-- Home: the promise and three doors -->
   <section class="screen" id="home">
-    <div class="hero"><div class="big" aria-hidden="true">🍽️</div>
+    <div class="hero"><div class="big" role="img" data-hint-key="plate">🍽️</div>
       <h1 data-t="h1"></h1>
       <p class="lead" data-t="lead"></p>
       <p class="perks"><span data-t="perk1"></span><span data-t="perk2"></span><span data-t="perk3"></span></p>
     </div>
-    <button class="door" data-go="size"><span class="ic" aria-hidden="true">📅</span><span><b data-t="d1"></b><span data-t="d1s"></span></span></button>
-    <button class="door" data-go="run"><span class="ic" aria-hidden="true">⏱️</span><span><b data-t="d2"></b><span data-t="d2s"></span></span></button>
-    <button class="door" data-go="notes"><span class="ic" aria-hidden="true">📝</span><span><b data-t="d3"></b><span data-t="d3s"></span></span></button>
+    <button class="door" data-go="size" data-hint-key="d1"><span class="ic" aria-hidden="true">📅</span><span><b data-t="d1"></b><span data-t="d1s"></span></span></button>
+    <button class="door" data-go="run" data-hint-key="d2"><span class="ic" aria-hidden="true">⏱️</span><span><b data-t="d2"></b><span data-t="d2s"></span></span></button>
+    <button class="door" data-go="notes" data-hint-key="d3"><span class="ic" aria-hidden="true">📝</span><span><b data-t="d3"></b><span data-t="d3s"></span></span></button>
   </section>
 
   <!-- Plan 1/4: how many -->
@@ -152,7 +153,7 @@ footer a{color:var(--muted)}
   <section class="screen" id="invite" hidden>
     <h2 data-t="inviteH"></h2>
     <p class="lead" data-t="inviteL"></p>
-    <div class="invite" id="inviteText"></div>
+    <div class="invite" id="inviteText" data-hint-key="invite"></div>
     <button class="cta" id="copyInvite" data-t="copyInvite"></button>
     <button class="ghost" id="shareInvite" hidden data-t="share"></button>
     <p class="ok" id="copied" aria-live="polite"></p>
@@ -163,15 +164,15 @@ footer a{color:var(--muted)}
   <section class="screen" id="run" hidden>
     <h2 data-t="runH"></h2>
     <div class="ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52"/></svg>
-      <div class="mid"><div class="emo" id="runEmoji"></div><div class="left" id="runLeft"></div><div class="of" id="runTotal"></div></div>
+      <svg viewBox="0 0 120 120" role="img" data-hint-key="ring"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52"/></svg>
+      <div class="mid"><div class="emo" id="runEmoji" role="img" data-hint-key="step"></div><div class="left" id="runLeft"></div><div class="of" id="runTotal"></div></div>
     </div>
     <p class="stepnow" id="runStep"></p>
     <p class="stepnext" id="runNext"></p>
     <div class="dots" id="runDots"></div>
     <button class="cta" id="tStart"></button>
     <div class="row"><button class="ghost" id="tNext" data-t="skip"></button><button class="ghost" id="tReset" data-t="again"></button></div>
-    <div class="party" id="runDone" hidden><div class="big" aria-hidden="true">🎉</div><b data-t="doneH"></b><button class="cta" data-go="notes" data-t="toNotes"></button></div>
+    <div class="party" id="runDone" hidden><div class="big" role="img" data-hint-key="party">🎉</div><b data-t="doneH"></b><button class="cta" data-go="notes" data-t="toNotes"></button></div>
   </section>
 
   <!-- Save what we learned -->
@@ -197,15 +198,16 @@ footer a{color:var(--muted)}
     <button class="cta" id="saveNotes" data-t="save" disabled></button>
     <button class="ghost" id="copyNotes" data-t="copyText" disabled></button>
     <p class="ok" id="recCopied" aria-live="polite"></p>
-    <div class="party" id="celebrate" hidden><div class="big" aria-hidden="true">🌱</div><b id="celebrateH"></b><span data-t="sendIt"></span><button class="cta" id="hostToo" data-go="size" data-t="hostToo"></button></div>
+    <div class="party" id="celebrate" hidden><div class="big" role="img" data-hint-key="grow">🌱</div><b id="celebrateH"></b><span data-t="sendIt"></span><button class="cta" id="hostToo" data-go="size" data-t="hostToo"></button></div>
   </section>
 </main>
 <footer><span data-t="foot"></span> · <a href="./" data-t="home"></a></footer>
 <script id="D" type="application/json">{"gather": {"agenda": [{"emoji": "👋", "en": "Say hello. The host reads today's question", "id": "open", "min": 3, "zh": "打个招呼，主持人读出今天的问题"}, {"emoji": "🤔", "en": "Everyone thinks quietly and jots it down", "id": "one", "min": 2, "zh": "每人自己安静想一想，写下来"}, {"emoji": "👫", "en": "Pair up and share your ideas", "id": "two", "min": 4, "zh": "两人一组，聊聊各自的想法"}, {"emoji": "🙌", "en": "In fours, pick the best idea", "id": "four", "min": 6, "zh": "四人一组，选出最好的一个想法"}, {"emoji": "🗣️", "en": "The whole table shares and agrees on one thing to do", "id": "all", "min": 12, "zh": "全桌分享，一起定下一件要做的事"}, {"emoji": "📝", "en": "Write down what you learned together (no names)", "id": "record", "min": 8, "zh": "一起写下今天的收获（不写名字）"}, {"emoji": "🌱", "en": "Who would like to host their own table next time?", "id": "next", "min": 5, "zh": "下次谁愿意自己办一桌？"}], "atom": {"en": "A table of at most 10 people, each table in its own call on a tool everyone at it can reach, all starting at the same moment.", "max_people": 10, "min_people": 4, "minutes": 40, "zh": "一桌最多 10 人，各用自己能连上的会议工具，同一时刻开始。"}, "compounding": {"seeds": 5, "survive": 0.99, "target_p": 0.15, "tripwire_p": 0.1}, "plenary": [{"en": "No plenary: the one table is the whole event.", "from_n": 1, "id": "none", "zh": "不需要全体环节：这一桌就是整个活动。"}, {"en": "Open and close for 5 minutes each in one call of at most 100 people; the tables talk on their own in between.", "from_n": 2, "id": "one_call", "zh": "开头和结尾各 5 分钟在一个 ≤100 人的会议里，中间各桌分开。"}, {"en": "No shared call: every table starts at the same moment and plays the same 3-minute opening video. The close is the records the tables send back.", "from_n": 3, "id": "clock", "zh": "没有全体会议：所有桌在同一时刻开始，每桌先播放同一段 3 分钟开场视频。结尾就是各桌交回的记录。"}], "record": {"counts": ["people", "hosts_next"], "fields": ["date", "event", "via", "purpose", "decisions", "next_steps", "learned", "tags", "asks", "offers"], "never": ["names", "phone numbers", "emails", "WeChat ids", "health", "faith practice", "family", "money", "a minor's details"]}, "regions": {"cn": {"en": "Someone at the table is in mainland China", "zh": "有人在中国大陆"}, "world": {"en": "Everyone is outside mainland China", "zh": "都在中国大陆以外"}}, "span": 10}, "lint": {"email": "[\\w.+-]+@[\\w-]+\\.[\\w.-]+", "phone": "(?<![\\d-])(?:\\+?1[\\s.-]?)?\\(?\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}(?![\\d-])|(?<!\\d)1[3-9]\\d[\\s-]?\\d{4}[\\s-]?\\d{4}(?!\\d)", "sensitive": "\\b(hospital\\w*|mental health|depress\\w*|anxiety|therap\\w*|diagnos\\w*|medication|suicid\\w*|divorce|custody|lawsuit|salary|debt|pregnan\\w*)\\b|住院|抑郁|焦虑|离婚|自杀|诊断"}, "measured": "2026-11-30", "next_event": {"en": "Alumni Honeycomb: first online meeting (cameras on, face to face)", "id": "2026-12-05-kickoff", "start_utc": "2026-12-06 01:00:00+00:00", "zh": "校友蜂巢第一次线上见面（开摄像头，面对面）"}, "video": {"cn": [{"caveat": "The page loads from China; whether audio/video connects is untested. Starting a room asks the host to sign in (GitHub works in China; Google does not)", "china": "✅ 8/8", "hosting": "vendor", "id": "jitsi-meet", "name": "Jitsi Meet (meet.jit.si)", "open_source": true}, {"caveat": "No sign-in needed; volunteer-run, so keep a second option ready", "china": "✅ 8/8", "hosting": "community", "id": "jitsi-ffmuc", "name": "Jitsi Meet (meet.ffmuc.net, Freifunk München)", "open_source": true}, {"caveat": "The default mainland video tool; VooV is its international app. A cross-border call is not yet tested", "china": "✅ 8/8", "hosting": "vendor", "id": "tencent-meeting", "name": "Tencent Meeting · 腾讯会议 / VooV Meeting", "open_source": false}], "world": [{"caveat": "The page loads from China; whether audio/video connects is untested. Starting a room asks the host to sign in (GitHub works in China; Google does not)", "china": "✅ 8/8", "hosting": "vendor", "id": "jitsi-meet", "name": "Jitsi Meet (meet.jit.si)", "open_source": true}, {"caveat": "No sign-in needed; volunteer-run, so keep a second option ready", "china": "✅ 8/8", "hosting": "community", "id": "jitsi-ffmuc", "name": "Jitsi Meet (meet.ffmuc.net, Freifunk München)", "open_source": true}, {"caveat": "The default mainland video tool; VooV is its international app. A cross-border call is not yet tested", "china": "✅ 8/8", "hosting": "vendor", "id": "tencent-meeting", "name": "Tencent Meeting · 腾讯会议 / VooV Meeting", "open_source": false}, {"caveat": "Blocked in mainland China (0/8 while 200 from the US). Not for any meeting a mainland member must join", "china": "⛔ 0/8", "hosting": "vendor", "id": "google-meet", "name": "Google Meet", "open_source": false}, {"caveat": "Inconclusive from China; treat it as outside-China only until a probe or a real call says otherwise", "china": "❓ inconclusive", "hosting": "vendor", "id": "zoom", "name": "Zoom", "open_source": false}, {"caveat": "Built for classes (polls, breakout rooms) but heavy (about 16 GB RAM); use only if a school already hosts it", "china": "❓ inconclusive", "hosting": "hive", "id": "bigbluebutton", "name": "BigBlueButton", "open_source": true}]}}</script><!-- /D -->
+<script id="hints" type="application/json">{"plate": {"en": "A table of friends: this page helps you gather people, one table of up to ten at a time.","zh": "一桌朋友：这一页帮你把人聚起来，一桌最多 10 个人。"},"save": {"en": "Saves this whole page as one file, so it opens on your phone even without internet.","zh": "把整页存成一个文件，手机没有网络也能打开使用。"},"d1": {"en": "Pick how many people, a time and a question, then get an invitation ready to send.","zh": "选好人数、时间和要聊的问题，然后拿到一份可以直接发出去的邀请。"},"d2": {"en": "Opens a friendly 40-minute timer that tells the table what to do at each step.","zh": "打开一个 40 分钟的计时器，每一步都告诉大家现在该做什么。"},"d3": {"en": "Write down what your table decided and learned, with no names, and save it as a file.","zh": "写下这一桌决定了什么、学到了什么，不写名字，存成一个文件。"},"s1": {"en": "One table: up to 10 people talking together for 40 minutes.","zh": "一桌朋友：最多 10 个人，一起聊 40 分钟。"},"s2": {"en": "A big room: 100 people at 10 tables, all starting at the same moment.","zh": "一个大厅：100 人坐 10 桌，所有桌同一时刻开始。"},"s3": {"en": "A school: 1,000 people at 100 tables, with one organiser for every ten tables.","zh": "一所学校：1,000 人坐 100 桌，每 10 桌有一位组织者。"},"s4": {"en": "A city: 10,000 people at 1,000 tables, all starting at the same moment.","zh": "一座城市：10,000 人坐 1,000 桌，所有桌同一时刻开始。"},"s5": {"en": "A country: 100,000 people at 10,000 tables, organised ten tables at a time.","zh": "一个国家：100,000 人坐 10,000 桌，每 10 桌一组组织起来。"},"s6": {"en": "The whole world: a million people at 100,000 tables, and each table still has at most ten.","zh": "全世界：一百万人坐 100,000 桌，每一桌仍然最多 10 个人。"},"invite": {"en": "Your invitation text: copy it and paste it into a group chat or a message to a friend.","zh": "这是邀请的文字：复制下来，贴到微信群里或者直接发给朋友。"},"ring": {"en": "The ring gets shorter as the minutes for this step run out.","zh": "圆环会随着这一步剩下的时间慢慢变短。"},"step": {"en": "The picture for the step you are on now; it changes when the next step starts.","zh": "这是当前这一步的图标，进入下一步时它会跟着变。"},"party": {"en": "Every step is done: now write down what your table learned before everyone leaves.","zh": "所有步骤都完成了：大家离开之前，写下这一桌的收获。"},"grow": {"en": "Saved: every person who hosts a table next time can bring up to ten more people.","zh": "保存好了：下次每多一位主持人，就能多带来最多 10 个人。"}}</script>
 <script>
 (function () {
   "use strict";
-  var D = JSON.parse(document.getElementById("D").textContent), G = D.gather;
+  var D = JSON.parse(document.getElementById("D").textContent), G = D.gather, HINTS = JSON.parse(document.getElementById("hints").textContent);
   var lang = "zh";
   try { lang = localStorage.getItem("ah-lang") || (/^zh/i.test(navigator.language || "zh") ? "zh" : "en"); } catch (e) {}
   if (/[?&]lang=en/.test(location.search)) lang = "en";
@@ -312,7 +314,7 @@ footer a{color:var(--muted)}
     $("sizes").innerHTML = "";
     SIZES[lang].forEach(function (s, i) {
       var k = i + 1, b = document.createElement("button");
-      b.className = "tile"; b.dataset.n = k; b.setAttribute("aria-pressed", String(k === n));
+      b.className = "tile"; b.dataset.n = k; b.setAttribute("aria-pressed", String(k === n)); hintOn(b, "s" + k);
       b.innerHTML = "<span class='ic' aria-hidden='true'>" + s[0] + "</span><b>" + Math.pow(10, k).toLocaleString() + "</b><span>" + esc(s[1]) + "</span>";
       b.onclick = function () { n = k; renderSizes(); }; $("sizes").appendChild(b);
     });
@@ -446,8 +448,16 @@ footer a{color:var(--muted)}
   $("copyNotes").onclick = function () { copy(plainText(record()), "recCopied"); };
 
   /* Language, install, save-to-phone. */
+  /* Hover hints: one sentence per icon, both languages, from the #hints island (web/hint-kit.js shows them). */
+  function hintOn(el, key) {
+    var h = HINTS[key]; if (!h) return;
+    el.setAttribute("data-hint", h.en); el.setAttribute("data-hint-zh", h.zh);
+    if (el.getAttribute("role") === "img") el.setAttribute("aria-label", h[lang]);
+  }
+  function applyHints() { Array.prototype.forEach.call(document.querySelectorAll("[data-hint-key]"), function (el) { hintOn(el, el.dataset.hintKey); }); }
   function applyLang() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    applyHints();
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { var v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
     $("lang").textContent = lang === "zh" ? "EN" : "中文";
     renderSizes(); renderTimes(); renderStarters(); renderWhere(); renderInvite(); renderRun(); renderNotes();
@@ -475,5 +485,191 @@ footer a{color:var(--muted)}
   show(location.hash.slice(1) || "home");
 })();
 </script>
+<script id="hint-kit">/* hint-kit.js v1.2 — every icon says what it is; every page opens in three levels. Dependency-free, ~4 KB, one file.
+ * Source of truth: agentic-portfolio public/hint-kit.js (copied byte-for-byte into alumni-honeycomb, stanford-eden,
+ * strategic-collab and SAW; each repo's gate checks its copy's v-line). Rules: docs/HINTS_AND_LEVELS.md.
+ *
+ * HINTS — put data-hint="One sentence about what this is." on anything with an icon (data-hint-zh for a 中文 page that
+ *   switches language in the browser). A cursor resting 250 ms, a keyboard focus, or a long-press (phones have no hover)
+ *   shows ONE shared tooltip (role="tooltip", wired through aria-describedby). It stays while the pointer is on it,
+ *   closes on Escape, blur, scroll or a tap elsewhere (WCAG 2.2 SC 1.4.13: dismissible, hoverable, persistent).
+ *   A legacy title="" is moved into data-hint so the browser's slow native tooltip never doubles it.
+ * LEVELS — <div data-levels> with three <button data-level-tab="1|2|3"> and content marked data-level-min="2" or "3".
+ *   Level 1 shows only unmarked content; 2 adds the min-2 parts; 3 shows everything. One switch on one page, never
+ *   nested menus (NN/g: past two nested levels people get lost). Level persists in ?level= / #L2, else sessionStorage.
+ *   A link to an anchor inside a deeper level (#programs, #l3) raises the level so the target is visible.
+ *   data-levels="external" = the page drives its own levels (a React card); the kit only styles and counts it.
+ * SIGNAL — if futuremake.io's beacon is present (window.__fmPulseEvent), one "hint" event per icon per page view and one
+ *   "level" event per switch, so we learn which icons people actually ask about. Nothing else leaves the page. */
+(function () {
+  "use strict";
+  if (window.__hintKit) return; window.__hintKit = 1;
+  var d = document, tip, cur = null, showT = 0, hideT = 0, pressT = 0, suppressClick = false, seen = {};
+
+  var css = "[data-hint-tip]{position:fixed;z-index:2147483000;max-width:min(300px,calc(100vw - 24px));padding:7px 11px;border-radius:9px;" +
+    "background:var(--hint-bg,#141413);color:var(--hint-fg,#faf9f5);font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;" +
+    "box-shadow:0 6px 24px rgba(20,20,19,.22);pointer-events:auto;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s}" +
+    "[data-hint-tip][data-on]{opacity:1;transform:none}[data-hint-tip][hidden]{display:none}" +
+    "@media (prefers-reduced-motion:reduce){[data-hint-tip]{transition:none}}" +
+    "[data-hint]{cursor:help}a[data-hint],button[data-hint],[role=tab][data-hint],summary[data-hint],label[data-hint]{cursor:pointer}" +
+    "[data-levels][data-level='1'] [data-level-min='2'],[data-levels][data-level='1'] [data-level-min='3'],[data-levels][data-level='2'] [data-level-min='3']{display:none!important}" +
+    "@media print{[data-levels] [data-level-min]{display:revert!important}[data-hint-tip]{display:none}}";
+
+  function init() {
+    var s = d.createElement("style"); s.setAttribute("data-hint-kit", "1"); s.textContent = css; d.head.appendChild(s);
+    tip = d.createElement("div"); tip.id = "hint-kit-tip"; tip.setAttribute("role", "tooltip"); tip.setAttribute("data-hint-tip", "");
+    tip.hidden = true; d.body.appendChild(tip);
+    tip.addEventListener("pointerenter", function () { clearTimeout(hideT); });
+    tip.addEventListener("pointerleave", function () { hideSoon(); });
+    adopt(d);
+    // New content (a client-side page change in a Next.js app, a card opened later) is adopted too: its hints AND any
+    // level switch inside it (v1.2: before, a [data-levels] that appeared after load was never wired, so its tabs did nothing).
+    if ("MutationObserver" in window) new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+        var n = ms[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+        adopt(n);
+        if (n.matches && n.matches("[data-levels]")) wireLevels(n);
+        if (n.querySelectorAll) { var ls = n.querySelectorAll("[data-levels]"); for (var k = 0; k < ls.length; k++) wireLevels(ls[k]); }
+      }
+    }).observe(d.body, { childList: true, subtree: true });
+    levels();
+  }
+
+  var FOCUSABLE = /^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
+  function adopt(root) {
+    var list = root.querySelectorAll ? root.querySelectorAll("[title],[data-hint]") : [];
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.closest("svg") && el.tagName !== "svg") continue; // an SVG <title> child is not ours
+      if (el.hasAttribute("title") && !el.hasAttribute("data-hint-keep-title")) {
+        var t = el.getAttribute("title"); el.removeAttribute("title");
+        if (t && !el.getAttribute("data-hint")) el.setAttribute("data-hint", t);
+      }
+      // A plain icon becomes focusable so a keyboard reaches its hint, unless it is decorative (aria-hidden): a hidden
+      // element must never take focus. Those sit beside visible words that already say the same thing.
+      if (el.getAttribute("data-hint") && !FOCUSABLE.test(el.tagName) && !el.hasAttribute("tabindex") && !el.closest("a,button,[tabindex],[aria-hidden=true]")) el.setAttribute("tabindex", "0");
+    }
+  }
+
+  function textOf(el) {
+    var zh = /^zh/i.test(d.documentElement.getAttribute("lang") || "");
+    return (zh && el.getAttribute("data-hint-zh")) || el.getAttribute("data-hint") || "";
+  }
+  function hostOf(n) { return n && n.closest ? n.closest("[data-hint]") : null; }
+
+  function place(el) {
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = innerWidth, vh = innerHeight;
+    var top = r.top - h - 8; if (top < 8) top = Math.min(r.bottom + 8, vh - h - 8);
+    var left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
+    tip.style.top = top + "px"; tip.style.left = left + "px";
+  }
+  function show(el) {
+    var t = textOf(el); if (!t) return;
+    clearTimeout(hideT); clearTimeout(showT);
+    if (cur && cur !== el) unwire(cur);
+    cur = el; tip.textContent = t; tip.hidden = false; place(el);
+    requestAnimationFrame(function () { tip.setAttribute("data-on", ""); });
+    var ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (ids.indexOf(tip.id) < 0) { ids.push(tip.id); el.setAttribute("aria-describedby", ids.join(" ")); }
+    signal(el);
+  }
+  function unwire(el) {
+    var ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== tip.id; });
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" ")); else el.removeAttribute("aria-describedby");
+  }
+  function hide() { clearTimeout(showT); if (!cur) return; unwire(cur); cur = null; tip.removeAttribute("data-on"); tip.hidden = true; }
+  function hideSoon() { clearTimeout(hideT); hideT = setTimeout(hide, 140); }
+
+  function signal(el) {
+    var key = (el.getAttribute("data-hint-id") || el.getAttribute("aria-label") || el.textContent || "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "icon";
+    if (seen[key]) return; seen[key] = 1;
+    try { if (window.__fmPulseEvent) window.__fmPulseEvent("hint", key); } catch (e) { /* never break the page */ }
+  }
+
+  d.addEventListener("pointerover", function (e) {
+    if (e.pointerType === "touch") return;
+    var el = hostOf(e.target); if (!el || el === cur) { if (el) clearTimeout(hideT); return; }
+    clearTimeout(showT); showT = setTimeout(function () { show(el); }, 250);
+  });
+  d.addEventListener("pointerout", function (e) {
+    if (e.pointerType === "touch") return;
+    var el = hostOf(e.target); if (!el) return;
+    if (el.contains(e.relatedTarget)) return;
+    clearTimeout(showT); if (cur === el) hideSoon();
+  });
+  d.addEventListener("focusin", function (e) {
+    var el = hostOf(e.target); if (!el) return;
+    var fv = true; try { fv = e.target.matches(":focus-visible"); } catch (x) { /* old browser: show */ }
+    if (fv) show(el);
+  });
+  d.addEventListener("focusout", function (e) { if (cur && hostOf(e.target) === cur) hideSoon(); });
+  d.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) { hide(); } });
+  addEventListener("scroll", function () { if (cur) hide(); }, { passive: true });
+  addEventListener("resize", function () { if (cur) place(cur); });
+
+  // Phones: a long-press on a link or button shows its hint (and swallows the click it would have made);
+  // a tap on a plain icon toggles it; a tap anywhere else closes it.
+  d.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "touch") return;
+    var el = hostOf(e.target);
+    if (!el) { if (cur && !tip.contains(e.target)) hide(); return; }
+    var interactive = !!e.target.closest("a,button,[role=button],[role=tab],summary,label,input,select");
+    if (!interactive) { if (cur === el) hide(); else show(el); return; }
+    clearTimeout(pressT); pressT = setTimeout(function () { suppressClick = true; show(el); }, 450);
+  });
+  ["pointerup", "pointercancel", "pointermove"].forEach(function (t) {
+    d.addEventListener(t, function (e) { if (e.pointerType === "touch" && (t !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 6)) clearTimeout(pressT); });
+  });
+  d.addEventListener("click", function (e) { if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  d.addEventListener("contextmenu", function (e) { if (cur && hostOf(e.target) === cur) e.preventDefault(); });
+
+  // ── Levels ───────────────────────────────────────────────────────────────────────────────────────────────────
+  function levels() {
+    var roots = d.querySelectorAll("[data-levels]");
+    for (var i = 0; i < roots.length; i++) wireLevels(roots[i]);
+  }
+  function asked() {
+    var q = /[?&]level=([123])/.exec(location.search); if (q) return q[1];
+    var h = /^#L([123])$/.exec(location.hash); if (h) return h[1];
+    try { var s = sessionStorage.getItem("hint-kit-level:" + location.pathname); if (/^[123]$/.test(s || "")) return s; } catch (e) { /* blocked */ }
+    return "";
+  }
+  function wireLevels(root) {
+    if (root.__lv) return; root.__lv = 1;
+    var external = root.getAttribute("data-levels") === "external";
+    var tabs = root.querySelectorAll("[data-level-tab]");
+    var bar = tabs.length ? tabs[0].parentElement : null;
+    if (bar && !bar.getAttribute("role")) bar.setAttribute("role", "tablist");
+    if (external) return;
+    function set(n, user) {
+      root.setAttribute("data-level", n);
+      for (var j = 0; j < tabs.length; j++) {
+        var on = tabs[j].getAttribute("data-level-tab") === n;
+        tabs[j].setAttribute("role", "tab"); tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+        tabs[j].setAttribute("data-on", on ? "1" : "0");
+      }
+      if (!user) return;
+      try { sessionStorage.setItem("hint-kit-level:" + location.pathname, n); } catch (e) { /* blocked */ }
+      if (!location.hash || /^#L[123]$/.test(location.hash)) try { history.replaceState(null, "", location.pathname + location.search + "#L" + n); } catch (e) { /* sandbox */ }
+      try { if (window.__fmPulseEvent) window.__fmPulseEvent("level", n); } catch (e) { /* never break the page */ }
+    }
+    for (var j = 0; j < tabs.length; j++) tabs[j].addEventListener("click", function () { set(this.getAttribute("data-level-tab"), true); });
+    set(asked() || root.getAttribute("data-level") || "1", false);
+    // A link to an anchor that lives in a deeper level opens that level first, so the jump never lands on nothing.
+    function reveal() {
+      var id = location.hash.slice(1); if (!id || /^L[123]$/.test(id)) return;
+      var t = null; try { t = d.getElementById(decodeURIComponent(id)); } catch (e) { return; }
+      if (!t || !root.contains(t)) return;
+      var need = 1;
+      for (var e = t; e && e !== root; e = e.parentElement) { var m = +(e.getAttribute("data-level-min") || 0); if (m > need) need = m; }
+      if (need > +(root.getAttribute("data-level") || 1)) { set(String(need), false); requestAnimationFrame(function () { t.scrollIntoView(); }); }
+    }
+    reveal(); addEventListener("hashchange", reveal);
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script><!-- /hint-kit -->
 </body>
 </html>
