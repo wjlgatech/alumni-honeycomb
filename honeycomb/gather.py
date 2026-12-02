@@ -7,7 +7,8 @@
   observed(records)   p, R and a verdict (growing / at risk / dying) from the table records that came back
   check(cfg)          why the design breaks its own rules (agenda ≠ atom minutes, a tool off the menu, …)
   payload()           everything web/gather.html needs, inlined so the page works as ONE downloaded file
-  sync(check_only)    write payload() into web/gather.html between its markers, or report drift
+  sync(check_only)    write payload() into web/gather.html between its markers, or report drift; also inlines web/hint-kit.js
+                      (the pinned hover-hint kit) between its own markers, so the downloaded page keeps its hints offline
 
 The page never sends anything: the record leaves the table as a file or copied text the host gives to a steward,
 who runs `python -m honeycomb summary check` on it (names cannot be checked in the browser: it has no roster).
@@ -23,6 +24,8 @@ from .data import ROOT, load
 
 PAGE = ROOT / "web" / "gather.html"
 BEGIN, END = '<script id="D" type="application/json">', "</script><!-- /D -->"
+KIT = ROOT / "web" / "hint-kit.js"
+KIT_BEGIN, KIT_END = '<script id="hint-kit">', "</script><!-- /hint-kit -->"
 
 
 def plan(n: int, cfg: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -119,6 +122,12 @@ def sync(check_only: bool = False) -> bool:
     _, tail = rest.split(END, 1)
     data = json.dumps(payload(), ensure_ascii=False, sort_keys=True, default=str).replace("</", "<\\/")
     new = f"{head}{BEGIN}{data}{END}{tail}"
+    kit = KIT.read_text(encoding="utf-8")
+    if "</script" in kit:
+        raise ValueError("web/hint-kit.js contains </script and cannot be inlined verbatim")
+    khead, krest = new.split(KIT_BEGIN, 1)
+    _, ktail = krest.split(KIT_END, 1)
+    new = f"{khead}{KIT_BEGIN}{kit}{KIT_END}{ktail}"
     if new == html:
         return True
     if not check_only:

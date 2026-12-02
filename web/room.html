@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Honeycomb Room</title>
 <link rel="icon" href="favicon.png">
+<script src="hint-kit.js" defer></script>
 <style>
 /* The private pre-launch room. This file holds NO names (public repo): everything comes from the owner-only
    /api/honeycomb-room on futuremake.io, pushed by `python -m honeycomb discovery push`. Zoom: #z0 glance · #z1 · #z2. */
@@ -219,7 +220,7 @@ body[data-z="0"] .z1,body[data-z="0"] .z2,body[data-z="1"] .z2{display:none}
 
     $("targets").hidden = false;
     $("targets").innerHTML = '<h2>The 12X, so it can fail</h2><div class="tw"><table><tr><th>Target</th><th>Now</th><th>Goal</th></tr>' +
-      (R.targets || []).map(function (t) { return '<tr><td>' + esc(t.id) + ' ' + esc(t.measure) + '</td><td>' + esc(t.value) + '</td><td>' + (t.met ? '✅ ' : '') + esc(t.target) + '</td></tr>'; }).join('') + '</table></div>' +
+      (R.targets || []).map(function (t) { return '<tr><td>' + esc(t.id) + ' ' + esc(t.measure) + '</td><td>' + esc(t.value) + '</td><td>' + (t.met ? '<span data-hint="This target is met: the measured number has reached the goal set for it.">✅</span> ' : '') + esc(t.target) + '</td></tr>'; }).join('') + '</table></div>' +
       ((R.fired || []).length ? '<p><b>Rules firing now:</b></p><ul>' + R.fired.map(function (r) { return '<li>' + esc(r.id) + ': ' + esc(r.then_en) + '</li>'; }).join('') + '</ul>' : '<p class="muted small">No pre-committed rule fires yet.</p>');
 
     $("detail").hidden = false;
