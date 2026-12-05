@@ -11,7 +11,7 @@ events:
     en: "Alumni Honeycomb launch: true stories of turning disadvantage into leverage"
     # Public watch links (live broadcast). The meeting room link stays private (returned after sign-up).
     watch:
-      - {label: YouTube, url: "https://www.youtube.com/@godplaylab/live", zh: 海外直播, en: "Live outside mainland China"}
+      - {label: YouTube, url: "https://www.youtube.com/watch?v=O719ap2Wy_M", zh: 海外直播, en: "Live outside mainland China"}
     why_zh: 感恩节周末之后的第一个周末。北京是周日上午，美国是周六下午/晚上。
     why_en: The first weekend after Thanksgiving. Sunday morning in Beijing, Saturday afternoon/evening in the US.
     china_zh: 中国大陆的朋友请注意：Google Meet 需要能访问谷歌的网络。

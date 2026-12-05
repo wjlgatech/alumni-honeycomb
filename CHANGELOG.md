@@ -4,6 +4,9 @@ All notable changes to this project are recorded here (Keep a Changelog).
 
 ## [Unreleased]
 
+### Fixed
+- Watch link points to the launch broadcast itself (youtube.com/watch?v=O719ap2Wy_M): the channel's /live address resolved to an older video (checked 2026-12-05).
+
 ### Added
 - Launch kit for the Dec 5 launch: `web/launch.html` (one copy button per platform: speakers, WeChat, Superlinear, RedNote, LinkedIn event, X, Facebook/Instagram, TikTok/Reels/视频号) and posters/videos in `web/launch/` rendered by `scripts/launch_poster.mjs` (Playwright + ffmpeg; fails if any poster overflows; QR to futuremake.io/honeycomb). Hook chosen by a fresh judge from three candidates. _Why:_ Paul (2026-12-05): announce the launch on LinkedIn, RedNote, TikTok, Facebook, Instagram, Superlinear and WeChat.
 
