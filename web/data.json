@@ -513,14 +513,22 @@
     ],
     "china_en": "In mainland China: Google Meet needs a connection that can reach Google.",
     "china_zh": "中国大陆的朋友请注意：Google Meet 需要能访问谷歌的网络。",
-    "en": "Alumni Honeycomb: first online meeting (cameras on, face to face)",
+    "en": "Alumni Honeycomb launch: true stories of turning disadvantage into leverage",
     "id": "2026-12-05-kickoff",
     "minutes": 75,
     "platform": "Google Meet",
     "start_utc": "2026-12-06 01:00:00+00:00",
+    "watch": [
+     {
+      "en": "Live outside mainland China",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@godplaylab/live",
+      "zh": "海外直播"
+     }
+    ],
     "why_en": "The first weekend after Thanksgiving. Sunday morning in Beijing, Saturday afternoon/evening in the US.",
     "why_zh": "感恩节周末之后的第一个周末。北京是周日上午，美国是周六下午/晚上。",
-    "zh": "校友蜂巢第一次线上见面（开摄像头，面对面）"
+    "zh": "校友蜂巢正式启动：把劣势变成杠杆的真实故事"
    }
   ]
  },
