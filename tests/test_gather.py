@@ -114,3 +114,13 @@ def test_the_odds_table_in_the_doc_matches_the_code():
                 assert abs(got - float(cell.strip("≈%"))) < 1, (p, seeds, cell, got)
             else:
                 assert abs(got - float(cell.rstrip("%"))) < 0.6, (p, seeds, cell, got)
+
+
+def test_launch_kit_is_china_safe_and_its_media_exist():
+    """web/launch.html loads nothing from other domains, and every poster/video it offers is committed."""
+    html = (ROOT / "web" / "launch.html").read_text(encoding="utf-8")
+    for tag in re.findall(r"<(?:script|link|img|iframe)[^>]*>", html):
+        for url in re.findall(r"(?:src|href)=\"([^\"]+)\"", tag):
+            assert "//" not in url or url.startswith("https://futuremake.io/"), url
+    for media in set(re.findall(r"launch/[\w-]+\.(?:png|mp4)", html)):
+        assert (ROOT / "web" / media).stat().st_size > 10_000, media

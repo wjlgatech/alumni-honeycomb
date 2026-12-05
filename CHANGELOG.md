@@ -4,6 +4,9 @@ All notable changes to this project are recorded here (Keep a Changelog).
 
 ## [Unreleased]
 
+### Added
+- Launch kit for the Dec 5 launch: `web/launch.html` (one copy button per platform: speakers, WeChat, Superlinear, RedNote, LinkedIn event, X, Facebook/Instagram, TikTok/Reels/视频号) and posters/videos in `web/launch/` rendered by `scripts/launch_poster.mjs` (Playwright + ffmpeg; fails if any poster overflows; QR to futuremake.io/honeycomb). Hook chosen by a fresh judge from three candidates. _Why:_ Paul (2026-12-05): announce the launch on LinkedIn, RedNote, TikTok, Facebook, Instagram, Superlinear and WeChat.
+
 ### Changed
 - Dec 5 event is the public launch ("true stories of turning disadvantage into leverage") and the card shows public watch links (`watch:` in `data/events.yml`; YouTube @godplaylab/live). The meeting room link stays private. _Why:_ Paul (2026-12-05): launch tonight 5 PM PT, broadcast live.
 
