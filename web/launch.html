@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>发布包 · Launch Kit</title>
+<link rel="icon" href="favicon.png">
+<script src="hint-kit.js" defer></script>
+<script src="https://futuremake.io/engage/sister.js" data-site="honeycomb" defer></script>
+<style>
+:root{--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--muted:#5e5d59;--line:#e3e0d6;--accent:#d97757;--good:#3f7d3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#292825;--soft:#33312c;--ink:#f3f1ea;--muted:#b9b6ac;--line:#45433d;--good:#9fd497}}
+:root[data-theme="dark"]{--bg:#1c1b19;--card:#292825;--soft:#33312c;--ink:#f3f1ea;--muted:#b9b6ac;--line:#45433d;--good:#9fd497}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.when{background:var(--soft);border-radius:16px;padding:12px 16px;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:16px 0}
+section h2{font-size:22px;margin:0 0 4px}
+.why{color:var(--muted);font-size:15px;margin:0 0 10px}
+.open{display:inline-block;margin:4px 0 8px;color:var(--accent);font-weight:700;text-decoration:none}
+.field{margin:12px 0}.field b{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);border-radius:12px;padding:12px;margin:0;font:inherit;font-size:16px}
+button{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:14px;background:var(--accent);color:#fff;padding:12px 18px;margin-top:8px;cursor:pointer;min-height:48px;width:100%}
+button.done{background:var(--good)}
+.media{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.media a{display:block;width:calc(50% - 5px);text-decoration:none;color:var(--ink);font-size:14px;text-align:center}
+.media img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:4px}
+.media .vid{display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;background:var(--soft);border-radius:12px;font-size:40px;margin-bottom:4px}
+.flag{border-left:4px solid var(--accent);padding:8px 12px;background:var(--soft);border-radius:8px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>发布包 · Launch Kit</h1>
+  <p class="sub">每个平台：存图 → 打开 App → 粘贴文字 → 发布。按顺序做，越靠前越有用。<br>Each platform: save the image → open the app → paste → post. Top items matter most.</p>
+  <p class="when">🕔 美西 12/5 周六 5:00 PM · 美东 8:00 PM · 北京 12/6 周日 上午 9:00<br>🔗 唯一链接 One link: futuremake.io/honeycomb</p>
+  <p class="flag">只写已经确认的学校。哪位讲者还没答应，先告诉我，海报一分钟重出。<br>List only schools whose speaker said yes; tell me and the posters regenerate in a minute.</p>
+  <div id="kits"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var LINK = "futuremake.io/honeycomb";
+  var ZH_POST = "出身小城、英语不是母语、没人脉、没存款——我们大多数人，至少占了其中一样。\n\n北京时间 12月6日（周日）上午 9:00，清华、北大、佐治亚理工、耶鲁、中山大学等校友，讲自己最难熬的一段：事业卡住、心理压力、隔着大洋的家、被 AI 冲击的工作——以及把劣势变成杠杆的那一步。\n\n然后正式启动「校友蜂巢」：每个学生，每一季，都当一件热爱之事的 CEO，身边有 2–3 位校友顾问。\n\n👉 报名、进直播间都在这一个链接（大陆可直接打开）：" + LINK + "\n免费。带上一位最需要听到的人。";
+  var EN_POST = "Small town. Second language. No connections. No money. Most of us started with at least one.\n\nTonight, alumni of Tsinghua, Peking University, Georgia Tech, Yale, Sun Yat-sen University and more tell the true story of their hardest stretch (a stalled career, a mind under strain, a family split by an ocean, a job shaken by AI) and the one move that turned it into leverage.\n\nThen we launch Alumni Honeycomb: every student, every season, leads one thing they love, with 2–3 alumni advisors beside them.\n\n🕔 Sat Dec 5 · 5:00 PM PT · 8:00 PM ET · Sun Dec 6 · 9:00 AM Beijing\n👉 Sign up and watch live (opens in mainland China too): " + LINK + "\nFree. Bring one person who needs to hear this.";
+  var KITS = [
+    { h: "1 · 讲者 Speakers", why: "杠杆最高：每位讲者转发到自己的校友群，比任何广告都有效。Highest leverage: each speaker shares to their own alumni group.",
+      fields: [["发给每位讲者 Send to each speaker",
+        "谢谢你今晚来讲！三件小事：\n1）现在把海报转到你的校友群和朋友圈（海报：" + LINK + "/launch.html）\n2）下午 3 点前，用手机录一段 3 分钟的故事发我（万一网络出问题就播它）\n3）下午 4:30（北京时间早上 8:30）提前进会议室试音\n只讲你自己的经历；别人的名字、病情、家事不讲。谢谢！\n\nThank you for speaking tonight! Three small things:\n1) Share the poster to your alumni group now (" + LINK + "/launch.html)\n2) By 3 PM PT, send me a 3-minute phone video of your story (our backup if the network fails)\n3) Join the room at 4:30 PM PT for a sound check\nTell only your own story; no one else's name, health or family details. Thank you!"]] },
+    { h: "2 · 微信群 / 朋友圈 WeChat", why: "大陆朋友在这里。配图用中文海报。Mainland friends are here. Use the Chinese poster.",
+      media: ["launch/poster-zh-3x4.png"], fields: [["正文", ZH_POST]] },
+    { h: "3 · 超线性学院 Superlinear Academy", open: "https://www.superlinear.academy/feed", why: "发到「Share Your Projects」。这里的人看重讲清怎么做、哪里会坏。Post under Share Your Projects; this crowd values how it works and where it breaks.",
+      media: ["launch/poster-zh-3x4.png"], fields: [["标题", "我们用开源工具，把校友会做成一个会自己长大的系统（今晚直播启动）"],
+        ["正文", "我是 Paul，在湾区做 AI 研究、工程和创业。过去一个月，我们把一个老问题当工程问题来做：校友之间怎么真正连上，而且越连越多？\n\n做了三件事，全部开源（MIT）：\n1）一页就能办活动：10 人到 10 万人，都是 10 人一桌、同一时间开始、40 分钟；结尾问一句「下次谁来办一桌」。" + LINK + "/gather.html\n2）用分支过程算增长：如果每桌有 15% 的人愿意下次自己办一桌，并且同时从 5 桌起步，这条链继续增长的概率约 99%；低于 10%，多大的发布会都会熄灭。所以我们盯这个比例，不盯报名人数。\n3）隐私写成代码：纪要不写名字，电话和邮箱自动拦截，大家都同意才保存；只推荐大陆能打开的工具（实测）。\n\n今晚（北京时间明早 9 点）正式启动：清华、北大、佐治亚理工、耶鲁、中山大学等校友，讲怎么把劣势变成杠杆。欢迎来看，更欢迎拍砖：你觉得哪里会坏？\n\n报名 / 观看：" + LINK + "\n代码：github.com/wjlgatech/alumni-honeycomb"]] },
+    { h: "4 · 小红书 RedNote", why: "正文里的链接常被限流，所以靠海报上的二维码。Links in RedNote posts get throttled; the QR on the poster does the work.",
+      media: ["launch/poster-zh-3x4.png", "launch/story-zh-9x16.mp4"], fields: [["标题（≤20 字）", "小城出身没人脉，怎么翻盘？"],
+        ["正文", ZH_POST.replace("👉 报名、进直播间都在这一个链接（大陆可直接打开）：" + LINK, "👉 扫图中二维码报名、进直播间")],
+        ["话题", "#校友 #留学生 #职业发展 #心理健康 #AI #清华 #北大 #中山大学 #佐治亚理工 #耶鲁"]] },
+    { h: "5 · LinkedIn 活动 Event", open: "https://www.linkedin.com/events/create/", why: "Online · External event link · Pacific time.",
+      media: ["launch/poster-en-4x5.png"], fields: [["Event name", "Alumni Honeycomb Launch: Turning Disadvantage into Leverage"],
+        ["External event link", "https://futuremake.io/honeycomb"], ["Start · End", "Dec 5, 2026 · 5:00 PM → 6:15 PM (Pacific Time)"], ["Description", EN_POST]] },
+    { h: "6 · X", why: "≤280 characters.", fields: [["Post", "Small town. Second language. No connections. No money. Most of us started with at least one.\n\nTonight 5 PM PT: alumni of Tsinghua, PKU, Georgia Tech, Yale & SYSU on turning disadvantage into leverage. Then we launch Alumni Honeycomb. Free.\n\n" + LINK]] },
+    { h: "7 · Facebook · Instagram", why: "Instagram 正文链接点不开，所以写「扫图中二维码」。Instagram captions can't link, so point to the QR.",
+      media: ["launch/poster-en-4x5.png", "launch/story-en-9x16.mp4"], fields: [["Facebook", EN_POST], ["Instagram", EN_POST.replace("👉 Sign up and watch live (opens in mainland China too): " + LINK, "👉 Scan the QR in the image, or visit " + LINK) + "\n\n#alumni #career #mentalhealth #AI #firstgen #immigrant"]] },
+    { h: "8 · TikTok · Reels · 视频号", why: "竖版 12 秒视频。A 12-second vertical video.",
+      media: ["launch/story-en-9x16.mp4", "launch/story-zh-9x16.mp4"], fields: [["TikTok / Reels", "Small town. Second language. No connections. No money. Tonight 5 PM PT, alumni share how they turned it into leverage. Free live. Scan the QR. #alumni #career #mentalhealth #AI #firstgen"],
+        ["视频号", "出身小城、没人脉、没存款，怎么把劣势变成杠杆？清华、北大、佐治亚理工、耶鲁、中山大学校友，北京时间周日上午 9 点直播。扫码报名。"]] }
+  ];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function copy(text, btn) {
+    function ok() { btn.textContent = "✓ 已复制 Copied"; btn.classList.add("done"); }
+    function fb() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (e) {} ta.remove(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+  var root = document.getElementById("kits");
+  KITS.forEach(function (k, i) {
+    var s = document.createElement("section");
+    s.innerHTML = "<h2>" + esc(k.h) + "</h2><p class='why'>" + esc(k.why) + "</p>" +
+      (k.open ? "<a class='open' href='" + esc(k.open) + "' target='_blank' rel='noopener'>打开 Open → " + esc(k.open.replace("https://", "")) + "</a>" : "") +
+      (k.media ? "<div class='media'>" + k.media.map(function (m) {
+        var name = m.split("/").pop();
+        return /\.mp4$/.test(m) ? "<a href='" + m + "' download='" + name + "'><span class='vid'>▶︎</span>存视频 " + name + "</a>"
+                                : "<a href='" + m + "' download='" + name + "'><img src='" + m + "' alt=''>存图 " + name + "</a>";
+      }).join("") + "</div>" : "") +
+      k.fields.map(function (f, j) { return "<div class='field'><b>" + esc(f[0]) + "</b><pre id='f" + i + "_" + j + "'>" + esc(f[1]) + "</pre><button data-f='f" + i + "_" + j + "'>复制 Copy</button></div>"; }).join("");
+    root.appendChild(s);
+  });
+  root.addEventListener("click", function (e) { var b = e.target.closest("button[data-f]"); if (b) copy(document.getElementById(b.dataset.f).textContent, b); });
+})();
+</script>
+</body>
+</html>
