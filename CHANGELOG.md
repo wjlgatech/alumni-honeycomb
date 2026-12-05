@@ -5,6 +5,9 @@ All notable changes to this project are recorded here (Keep a Changelog).
 ## [Unreleased]
 
 ### Changed
+- Launch kit WeChat section carries Paul's final mass-message text (mainland line corrected to sign-up + replay; no LinkedIn links).
+
+### Changed
 - Launch night: no live mainland room (VooV free plan cuts at 40 min and could not be driven reliably); Chinese copy now says the live stream is on YouTube/Google Meet and the replay goes to WeChat Channels and RedNote tomorrow, so no one in China is promised a room that does not exist.
 
 ### Fixed
