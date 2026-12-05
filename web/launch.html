@@ -45,7 +45,7 @@ button.done{background:var(--good)}
 (function () {
   "use strict";
   var LINK = "futuremake.io/honeycomb";
-  var ZH_POST = "出身小城、英语不是母语、没人脉、没存款——我们大多数人，至少占了其中一样。\n\n北京时间 12月6日（周日）上午 9:00，清华、北大、佐治亚理工、耶鲁、中山大学等校友，讲自己最难熬的一段：事业卡住、心理压力、隔着大洋的家、被 AI 冲击的工作——以及把劣势变成杠杆的那一步。\n\n然后正式启动「校友蜂巢」：每个学生，每一季，都当一件热爱之事的 CEO，身边有 2–3 位校友顾问。\n\n👉 报名、进直播间都在这一个链接（大陆可直接打开）：" + LINK + "\n免费。带上一位最需要听到的人。";
+  var ZH_POST = "出身小城、英语不是母语、没人脉、没存款——我们大多数人，至少占了其中一样。\n\n北京时间 12月6日（周日）上午 9:00，清华、北大、佐治亚理工、耶鲁、中山大学等校友，讲自己最难熬的一段：事业卡住、心理压力、隔着大洋的家、被 AI 冲击的工作——以及把劣势变成杠杆的那一步。\n\n然后正式启动「校友蜂巢」：每个学生，每一季，都当一件热爱之事的 CEO，身边有 2–3 位校友顾问。\n\n👉 报名（大陆可直接打开）：" + LINK + "\n📺 直播在 YouTube；大陆朋友明天看回放（视频号 / 小红书）。\n免费。带上一位最需要听到的人。";
   var EN_POST = "Small town. Second language. No connections. No money. Most of us started with at least one.\n\nTonight, alumni of Tsinghua, Peking University, Georgia Tech, Yale, Sun Yat-sen University and more tell the true story of their hardest stretch (a stalled career, a mind under strain, a family split by an ocean, a job shaken by AI) and the one move that turned it into leverage.\n\nThen we launch Alumni Honeycomb: every student, every season, leads one thing they love, with 2–3 alumni advisors beside them.\n\n🕔 Sat Dec 5 · 5:00 PM PT · 8:00 PM ET · Sun Dec 6 · 9:00 AM Beijing\n👉 Sign up and watch live (opens in mainland China too): " + LINK + "\nFree. Bring one person who needs to hear this.";
   var KITS = [
     { h: "1 · 讲者 Speakers", why: "杠杆最高：每位讲者转发到自己的校友群，比任何广告都有效。Highest leverage: each speaker shares to their own alumni group.",
@@ -58,7 +58,7 @@ button.done{background:var(--good)}
         ["正文", "我是 Paul，在湾区做 AI 研究、工程和创业。过去一个月，我们把一个老问题当工程问题来做：校友之间怎么真正连上，而且越连越多？\n\n做了三件事，全部开源（MIT）：\n1）一页就能办活动：10 人到 10 万人，都是 10 人一桌、同一时间开始、40 分钟；结尾问一句「下次谁来办一桌」。" + LINK + "/gather.html\n2）用分支过程算增长：如果每桌有 15% 的人愿意下次自己办一桌，并且同时从 5 桌起步，这条链继续增长的概率约 99%；低于 10%，多大的发布会都会熄灭。所以我们盯这个比例，不盯报名人数。\n3）隐私写成代码：纪要不写名字，电话和邮箱自动拦截，大家都同意才保存；只推荐大陆能打开的工具（实测）。\n\n今晚（北京时间明早 9 点）正式启动：清华、北大、佐治亚理工、耶鲁、中山大学等校友，讲怎么把劣势变成杠杆。欢迎来看，更欢迎拍砖：你觉得哪里会坏？\n\n报名 / 观看：" + LINK + "\n代码：github.com/wjlgatech/alumni-honeycomb"]] },
     { h: "4 · 小红书 RedNote", why: "正文里的链接常被限流，所以靠海报上的二维码。Links in RedNote posts get throttled; the QR on the poster does the work.",
       media: ["launch/poster-zh-3x4.png", "launch/story-zh-9x16.mp4"], fields: [["标题（≤20 字）", "小城出身没人脉，怎么翻盘？"],
-        ["正文", ZH_POST.replace("👉 报名、进直播间都在这一个链接（大陆可直接打开）：" + LINK, "👉 扫图中二维码报名、进直播间")],
+        ["正文", ZH_POST.replace("👉 报名（大陆可直接打开）：" + LINK, "👉 扫图中二维码报名")],
         ["话题", "#校友 #留学生 #职业发展 #心理健康 #AI #清华 #北大 #中山大学 #佐治亚理工 #耶鲁"]] },
     { h: "5 · LinkedIn 活动 Event", open: "https://www.linkedin.com/events/create/", why: "Online · External event link · Pacific time.",
       media: ["launch/poster-en-4x5.png"], fields: [["Event name", "Alumni Honeycomb Launch: Turning Disadvantage into Leverage"],
