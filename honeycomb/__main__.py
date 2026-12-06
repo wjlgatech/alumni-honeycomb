@@ -17,6 +17,9 @@
   gather  plan <n> | check           an event of 10^n people from tables of <=10 (data/gather.yml, web/gather.html)
   gather  odds --p 0.15 --seeds 5     will the chain of tables keep growing? (Galton–Watson)
   gather  pulse <records.yml>...      p, R and growing / at risk / dying from returned table records
+  launch  runway --start "YYYY-MM-DD HH:MM" --drive MIN   Mama: when to leave, arrive and get nudged
+  launch  check [events.yml]         GO, or every reason the show is not ready (data/launch.yml rules)
+  launch  drill [--lang zh]          plans A/B/C and edge cases as sentences to rehearse aloud
   member  check|card <card.yml>      a member card: school proof levels, roles it supports, personal loop
   discovery push  [--dir D] [--base URL]   private files -> the owner-only room at futuremake.io/honeycomb/room.html
   discovery pull  [--dir D] [--base URL]   phone notes from the room -> D/interviews.yml (then push again)
@@ -28,7 +31,7 @@ import argparse
 import json
 import sys
 
-from . import build, check, compass, discovery, gather, member, summary, tools, federation, feed, learn, pulse, recruit
+from . import build, check, compass, discovery, gather, launch, member, summary, tools, federation, feed, learn, pulse, recruit
 from pathlib import Path
 
 import yaml
@@ -292,6 +295,26 @@ def _gather(a: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _launch(a: argparse.Namespace) -> int:
+    """launch runway | check | drill."""
+    if a.action == "runway":
+        print(json.dumps(launch.runway(a.start, a.drive), indent=1, ensure_ascii=False))
+        return 0
+    if a.action == "drill":
+        print("\n".join(launch.drill(lang=a.lang)))
+        return 0
+    problems = launch.rules_check()
+    events = (yaml.safe_load(Path(a.file).read_text(encoding="utf-8")) if a.file else load("launch")).get("events", [])
+    for ev in events:
+        reasons = launch.check(ev)
+        print(f"{'✗ NO-GO' if reasons else '✓ GO'} {ev['id']}")
+        for r in reasons:
+            print(f"   - {r}")
+    for p in problems:
+        print(f"✗ {p}")
+    return 1 if problems or (a.file and any(launch.check(ev) for ev in events)) else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse argv and run one command; return its exit code."""
     parser = argparse.ArgumentParser(prog="honeycomb", description=__doc__,
@@ -320,6 +343,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("gather"); p.add_argument("action", choices=["plan", "check", "odds", "pulse"]); p.add_argument("args", nargs="*")
     p.add_argument("--p", type=float, default=0.15); p.add_argument("--seeds", type=int, default=5)
     p.set_defaults(fn=_gather)
+    p = sub.add_parser("launch"); p.add_argument("action", choices=["runway", "check", "drill"]); p.add_argument("file", nargs="?")
+    p.add_argument("--start"); p.add_argument("--drive", type=float, default=40); p.add_argument("--lang", default="en")
+    p.set_defaults(fn=_launch)
     p = sub.add_parser("member"); p.add_argument("action", choices=["check", "card"]); p.add_argument("card")
     p.set_defaults(fn=_member)
     p = sub.add_parser("build"); p.add_argument("--check", action="store_true")

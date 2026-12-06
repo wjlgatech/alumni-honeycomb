@@ -4,6 +4,12 @@ All notable changes to this project are recorded here (Keep a Changelog).
 
 ## [Unreleased]
 
+### Added
+- **Launch readiness ("Mama")** (`data/launch.yml`, `honeycomb/launch.py`, `python -m honeycomb launch runway|check|drill`, `docs/LAUNCH.md`, `tests/test_launch.py`; `launch check` runs in `make check`): plans backwards from the start (arrive 30 min early, drive budget = planned × 1.5, nudges at T−24 h / T−3 h / T−30 min / leave), and says GO only when every link is tested: each speaker had a ≥ 60-min 1:1, plans A/B/C rehearsed aloud ≥ 3×, a dry run at the same place a day before, one control surface, a fixed station, a same-day path for mainland viewers, and a co-host who can open alone. The anonymised Dec 5 record prints NO-GO with 8 reasons (0 of 8 passed). _Why:_ Paul (2026-12-06), after the launch: "a companion agent Mama … to make sure I have enough runway", "one simple user interface which orchestrates", "game plan A, B and C", "prep-review, prep-review, prep-review".
+
+### Investigated / Rejected
+- Pressing YouTube's "Go live" from a background Chrome tab (CDP trusted click): measured Dec 5, three clicks (17:11, 17:17, 17:30 after a stream restart) left the broadcast on "Going live…" for 50+ min; it never went public. Replaced by Auto-start on every scheduled broadcast (stream data alone takes it live) plus plan C.
+
 ### Changed
 - Launch kit WeChat section carries Paul's final mass-message text (mainland line corrected to sign-up + replay; no LinkedIn links).
 
