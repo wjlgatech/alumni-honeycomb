@@ -5,6 +5,7 @@ All notable changes to this project are recorded here (Keep a Changelog).
 ## [Unreleased]
 
 ### Added
+- docs/LAUNCH.md: core-team 1:1s end with two seats (the cell you lead, one link you carry), private records in `hives-private/team/<id>.yml`; STATUS tracks the one-week round (Dec 9–13), because on Dec 5 a team of leaders left every link unowned.
 - **Launch readiness ("Mama")** (`data/launch.yml`, `honeycomb/launch.py`, `python -m honeycomb launch runway|check|drill`, `docs/LAUNCH.md`, `tests/test_launch.py`; `launch check` runs in `make check`): plans backwards from the start (arrive 30 min early, drive budget = planned × 1.5, nudges at T−24 h / T−3 h / T−30 min / leave), and says GO only when every link is tested: each speaker had a ≥ 60-min 1:1, plans A/B/C rehearsed aloud ≥ 3×, a dry run at the same place a day before, one control surface, a fixed station, a same-day path for mainland viewers, and a co-host who can open alone. The anonymised Dec 5 record prints NO-GO with 8 reasons (0 of 8 passed). _Why:_ Paul (2026-12-06), after the launch: "a companion agent Mama … to make sure I have enough runway", "one simple user interface which orchestrates", "game plan A, B and C", "prep-review, prep-review, prep-review".
 
 ### Investigated / Rejected
