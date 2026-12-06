@@ -92,6 +92,18 @@ new platform setting (Auto-start must be re-checked per broadcast).
 **Tripwire (a feedback rule written in advance):** if `launch check` is not GO at T−24 h, the host chooses there and
 then: fix the named links by T−3 h, or announce plan C. Never "we'll see on the day".
 
+## Core-team 1:1s: two seats per leader
+
+The Dec 5 team were all people able to lead something, and the links still had no owners. So the speaker 1:1 for a
+core-team member is a conversation between peers that ends with **two seats**: the cell or venture they would lead
+(the vision), and **one link of the next show they carry themselves** (said as "When ___ happens, I ___", then again from
+memory, which is the first of the `plan_rehearsals`). Shape: three short Q&A rounds by text or voice (why you said yes ·
+your disadvantage-into-leverage story · the slot), then 90 minutes in five blocks (give first 10 · story 25 · what you
+know 20 · two seats 20 · ready check 15). Each person's record lives in `hives-private/team/<id>.yml` (never in this
+repo); a `seat.link` of `speaker` becomes a `speakers[]` row with `interview_minutes`, and a co-host who said the seat
+back sets `co_host_has_producer_rights` once the studio role is granted. Mainland-China members talk by WeChat video,
+never a Google Meet link.
+
 ## What this gate cannot see
 
 Whether a story is good (only that the 1:1 happened), whether the network will hold (only that it was tested), and
