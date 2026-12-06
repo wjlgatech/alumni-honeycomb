@@ -28,6 +28,7 @@ check:        ## the finish line: drift + charter + federation + tests + quality
 	python3 -m honeycomb member check hives/example/members/lin.yml
 	python3 -m honeycomb tools check
 	python3 -m honeycomb gather check
+	python3 -m honeycomb launch check
 	python3 -m honeycomb tools table --check
 	$(MAKE) test score
 

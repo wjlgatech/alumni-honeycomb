@@ -1,0 +1,68 @@
+# Launch readiness ("Mama"): plan BACKWARDS from the second the show starts, and refuse to call it ready until every
+# link in the chain has been tested. Read by honeycomb/launch.py (`python -m honeycomb launch runway|check|drill`).
+# Story and first-principles derivation: docs/LAUNCH.md. Written after the 2026-12-05 launch, where the host left
+# 21 minutes before start time for a 57-minute drive, no speaker had a 1:1 rehearsal, four apps were glued together
+# by hand, and the YouTube broadcast never left "Going live…".
+#
+# Real events (speaker names, venues) live in hives-private/launch.yml, never here. This file holds the RULES and one
+# anonymised record of Dec 5 so the tests can prove the rules would have caught it.
+
+rules:
+  setup_minutes: 30          # arrive this long before start: plug in, wire in, test sound/picture/stream once
+  travel_p90_factor: 1.5     # the drive you plan x this = the drive you budget (planning fallacy; Bay Area Saturday traffic)
+  alarm_minutes_before_leave: [1440, 180, 30, 0]   # Mama's nudges: day before, 3 h, 30 min, "leave now"
+  speaker_interview_minutes: 60   # each speaker: one live 1:1 (voice or video), >= this long, before the show
+  speaker_rehearsal_days_before: 1   # each speaker's 1:1 happens at least this many days before
+  plan_rehearsals: 3         # each of plans A, B, C said aloud from memory at least this many times
+  dry_run_days_before: 1     # one full dry run: same place, same gear, same network, same accounts
+  max_operator_surfaces: 1   # during the show the host touches ONE control surface; more means a human is the glue
+  host_station: fixed        # the host streams from a fixed place with mains power and a wired or tested network
+  china_paths_ok: [live, same_day]   # a mainland viewer can watch live (e.g. WeChat Channels) or the same day
+  co_host_has_producer_rights: true  # plan B needs a co-host who can open the show without the host
+
+# Plan A is what we expect; B and C are pre-decided switches. Each has ONE observable trigger and ONE action, so
+# nobody decides under stress: the decision was made the day before.
+plans:
+  - id: A
+    name: {en: "Studio", zh: 主场}
+    trigger: {en: "Host at the fixed station 30 min early; stream health Excellent at T-15", zh: "主持人提前 30 分钟到固定机位；开播前 15 分钟推流健康为“极好”"}
+    action: {en: "One studio surface: speakers join by link, the studio streams to YouTube and WeChat Channels and records every voice", zh: "只用一个直播间界面：嘉宾点链接加入，同时推到 YouTube 和视频号，并分轨录制"}
+  - id: B
+    name: {en: "Co-host drives", zh: 副主持接手}
+    trigger: {en: "Host not at the station at T-15, or host's network drops twice in 5 min", zh: "开播前 15 分钟主持人未就位，或 5 分钟内断网两次"}
+    action: {en: "The named co-host, already in the studio with producer rights, opens on time from the same script; the host joins as a guest by phone", zh: "指定副主持（已有导播权限、已在直播间）按同一份稿准时开场；主持人用手机以嘉宾身份加入"}
+  - id: C
+    name: {en: "Record now, release tonight", zh: 先录后发}
+    trigger: {en: "Platform stuck (no 'LIVE' 5 min after Go live) or no stable network anywhere", zh: "点“开始直播”5 分钟后仍未上线，或任何地方都没有稳定网络"}
+    action: {en: "Keep talking in the meeting, record locally on every device, post the replay the same night with Chinese subtitles; tell viewers in one line where and when", zh: "会议照常进行，各端本地录制，当晚发布带中文字幕的回放；用一句话告诉观众去哪看、几点看"}
+
+# High-probability edge cases. Each points at the plan that answers it, and at what we watch so it is caught early.
+scenarios:
+  - {id: host_late, plan: B, watch: {en: "Mama's 'leave now' alarm unanswered", zh: "妈妈的“现在出发”提醒没有回应"}}
+  - {id: network_drop, plan: B, watch: {en: "Stream health falls below Good, or the encoder reconnects", zh: "推流健康低于“良好”，或推流端重连"}}
+  - {id: power_low, plan: B, watch: {en: "Any device below 50% at T-30 and not on mains", zh: "开播前 30 分钟任何设备电量低于 50% 且未插电"}}
+  - {id: speaker_no_show, plan: A, watch: {en: "Speaker not in the green room at T-10: the moderator runs that slot as an interview of the next speaker", zh: "开播前 10 分钟嘉宾未进后台：主持人把这一段改为对下一位嘉宾的访谈"}}
+  - {id: platform_stuck, plan: C, watch: {en: "Public page not live 5 min after Go live", zh: "点开播 5 分钟后公开页面仍未直播"}}
+  - {id: china_blocked, plan: A, watch: {en: "A mainland probe cannot open the watch link", zh: "大陆探测点打不开观看链接"}}
+  - {id: overrun, plan: A, watch: {en: "A speaker passes their minutes: the timekeeper shows the 1-minute card", zh: "嘉宾超时：计时员举“还剩 1 分钟”牌"}}
+
+# Dec 5, 2026 as it happened (anonymised: roles, not names). `launch check` on this record must say NO-GO, for the
+# reasons that actually hurt; tests/test_launch.py holds it to that.
+events:
+  - id: 2026-12-05-launch
+    start: "2026-12-05 17:00"
+    host_left: "2026-12-05 16:09"
+    drive_minutes_planned: 40
+    drive_minutes_actual: 57
+    host_station: car
+    speakers:
+      - {role: speaker-1, interview_minutes: 0}
+      - {role: speaker-2, interview_minutes: 0}
+      - {role: speaker-3, interview_minutes: 0}
+      - {role: speaker-4, interview_minutes: 0}
+      - {role: speaker-5, interview_minutes: 0}
+    plan_rehearsals: {A: 0, B: 0, C: 0}
+    dry_run_days_before: 0
+    operator_surfaces: [meeting, encoder, youtube_studio, recorder]
+    china_path: replay_next_day
+    co_host_has_producer_rights: false
