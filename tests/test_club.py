@@ -98,7 +98,7 @@ def test_twelve_week_plan_is_precise_and_results_need_evidence():
 
 
 def test_registration_cannot_claim_submitted_without_evidence():
-    assert "C12" in broken(lambda c: c["registration"][0].update(status="submitted"))
+    assert "C12" in broken(lambda c: (c["registration"][0].update(status="submitted"), c["registration"][0].pop("evidence", None)))
 
 
 def test_failure_modes_need_roots_mechanisms_and_real_evidence():
