@@ -1,0 +1,539 @@
+# A CLUB is a hive with a public face: who it serves, what it stands on, how it starts.
+# `python -m honeycomb club check data/clubs/yale-greater-china.yml` refuses this file when it breaks a rule;
+# `club render … --check` keeps docs/clubs/yale-greater-china.md generated from it.
+# Public text = every field except `root` (the founders' note on where a principle comes from).
+# Real members, names and contacts never go here: they live in hives-private/ (gitignored), like every hive.
+club:
+  id: yale-greater-china
+  status: proposed            # proposed | recognized. "recognized" needs recognized_by {by, date, evidence}
+  recognized_by: null
+  name_en: Yale Greater China Alumni (YGCA) · Bay Area (proposed)
+  name_zh: 耶鲁大中华校友 · 湾区（筹）
+  disclaimer_en: >-
+    A volunteer group being organized by Yale alumni. It is not yet recognized by, and does not speak for,
+    Yale University or the Yale Alumni Association.
+  disclaimer_zh: 由耶鲁校友自发筹建的志愿团体，尚未获得耶鲁大学或耶鲁校友总会认可，也不代表它们发言。
+  base_en: San Francisco Bay Area, with an online table for members in Asia
+  base_zh: 旧金山湾区为主场，另设一桌线上聚会，方便在亚洲的成员
+  serves_en: >-
+    Anyone in the Yale community (alumni, students, faculty, staff and their families) who feels a connection to
+    the Chinese-speaking world: mainland China, Hong Kong, Macau, Taiwan, Singapore and the diaspora. No language
+    test, no residency test, no fee.
+  serves_zh: >-
+    耶鲁大家庭的任何人（校友、学生、教职员工及家人），只要和华语世界有缘：中国大陆、香港、澳门、台湾、新加坡以及海外华人。
+    不考语言，不问住在哪里，不收会费。
+  one_line_en: "Yale people who love the Chinese-speaking world, working on AI, startups and a healthy ecosystem in three overlapping branches: investigation (research), invention (hi-tech) and investment, one season at a time."
+  one_line_zh: 热爱华语世界的耶鲁人，在 AI、创业和生态上，用三条交叠的线一起做事：探究（研究）、发明（高科技）、投资，一季一季往前走。
+  hive: yale-greater-china    # runs on Alumni Honeycomb: cells, seasons, member cards, open seats
+  charter_sha256: ea431e302186349970b7c978ccc4656b758a028a956f09442b22daf62fd70357
+
+naming:
+  # Yale Alumni Association rules for a shared interest group (SIG Guidelines, read 2026-12-16):
+  # the name includes "Alumni" and none of "Association, Foundation, Fund, Center, Club, Institute";
+  # >= 100 prospective and >= 50 active alumni; a 2-year plan (3 recommended); recognition after 2 years of activity.
+  source: "https://alumni.yale.edu/sites/default/files/2021-07/SIG%20Guidelines%20-%200729.21.pdf"
+  apply: "https://alumni.yale.edu/form/sig-application-form"
+  must_include: Alumni
+  forbidden: [Association, Foundation, Fund, Center, Club, Institute]
+  prospective_min: 100
+  active_min: 50
+  plan_years: 2
+  recognition_after_years: 2
+
+stance:
+  # Paul, 2026-12-16: "future focus, history aware, making impacts now". Each arrow has a mechanism the check reads.
+  - id: future
+    en: "Future-focused: every project says who it will help by 2030 and what will be different for them."
+    zh: 面向未来：每个项目都要说清，到 2030 年它会帮到谁、给他们带来什么不同。
+    mechanism: every season project carries future_en / future_zh (C10)
+  - id: history
+    en: "History-aware: we stand on more than 170 years of Yale people building bridges with the Chinese-speaking world, and each season opens with one lesson from it."
+    zh: 了解历史：我们站在 170 多年来耶鲁人与华语世界搭桥的历史上；每一季以其中一课开场。
+    mechanism: history cards with year, source and lesson (C10)
+  - id: now
+    en: "Making impact now: every season ships, within about 90 days, something a person outside the team uses."
+    zh: 当下见效：每一季约 90 天内，交出一个团队之外有人在用的成果。
+    mechanism: season length <= 92 days and every project has a numbered Good (C6, C10)
+
+history:
+  - year: 1854
+    en: Yung Wing graduates from Yale, the first person from China to earn a degree from an American university.
+    zh: 容闳从耶鲁毕业，成为第一位获得美国大学学位的中国人。
+    lesson_en: One person's education became a road for many others. We start person to person, and every season helps a newcomer.
+    lesson_zh: 一个人的求学，成了许多人的路。我们从一对一开始，每一季都帮一位新来者。
+    source: "https://world.yale.edu/yale-and-china"
+  - year: 1872
+    en: Yung Wing organizes the Chinese Educational Mission, which brings 120 students to schools in the United States, Yale among them.
+    zh: 容闳促成"留美幼童"计划，先后送 120 名学生到美国读书，其中有人进了耶鲁。
+    lesson_en: A bridge is a program with a plan, not a single trip. We write the plan and the success criterion before we act.
+    lesson_zh: 桥是一项有计划的工程，不是一次出行。我们先写计划和成功标准，再动手。
+    source: "https://macmillan.yale.edu/node/114151/yung-wing"
+  - year: 1901
+    en: Yale graduates and faculty found the organization known today as Yale-China, which has lasted more than 120 years.
+    zh: 耶鲁的毕业生和教师创办了今天的雅礼协会（Yale-China），至今已 120 多年。
+    lesson_en: What lasts is built to outlive its founders. Board seats rotate, and the founder is never the president.
+    lesson_zh: 能长久的东西，是为了比创始人活得更久而建的。理事轮换，发起人从不当会长。
+    source: "https://world.yale.edu/node/7071"
+
+request:
+  # §0: the requests reflected back, evaluated, and the 12X defined so it can fail.
+  asked:
+    - "Build a Yale Greater China Club (2026-12-16), founded and led from the Bay Area as founder and board member, not CEO."
+    - "Non-political, nonpartisan, built on biblical first principles without being religious."
+    - "Three overlapping branches: investigation, investment, invention (research, investment, hi-tech)."
+    - "Future focus, history aware, making impacts now."
+  weak:
+    - "The name: Yale's shared-interest-group rules require 'Alumni' and forbid 'Club', so a 'Club' could not be recognized. Renamed to Yale Greater China Alumni (YGCA)."
+    - "Scope: three branches times three subjects is nine programs for a group of zero. Season 1 runs three projects that cover all branches, not nine."
+    - "Investment carries legal risk: a group that pools money or recommends deals is acting like a fund. The money rules I1 to I3 keep it a meeting place."
+    - "Overlap: every Bay Area alum already belongs to the Yale Club of San Francisco, AAAYA has a Northern California chapter, and Yale has city clubs in Beijing, Shanghai, Hong Kong and Shenzhen, Y-AIM for AI and the new YTGA. Without a clear gap it competes for the same people; the gap is building (research, hi-tech, investment) with all of them, and the kill line folds it into an existing group if the gap is not real."
+    - "Registration: Yale's shared-interest-group interest form is a checklist of existing groups, not a way to register a new one. The real path is a conversation with the alumni association's staff first (R1)."
+    - "'Greater China' is read differently by different members. N1 and N3 keep the club on people and culture, and the naming choice is the founder's decision."
+  twelve_x_en: "By 2027-06-30: 50 active members with an offer and an ask (the Yale bar), 2 projects closed with evidence, and 1 project that builds on another group's lesson, read from the club's private hive. Below 5 founding board members by 2027-03-31 means the club does not launch."
+  twelve_x_zh: 到 2027-06-30：50 位写了"能给 / 想要"的活跃成员（耶鲁的门槛），2 个带证据收尾的项目，1 个借鉴别的团体经验的项目，数据来自俱乐部的私有蜂巢。到 2027-03-31 创始理事不足 5 位，就不启动。
+  decisions:
+    - "The name: Yale Greater China Alumni (recommended), or another name with 'Alumni' and without 'Club'."
+    - "The first two founding board members to ask, from two different places of origin."
+    - "Whether to talk with YTGA's founder first about being sister groups, so neither competes for the same members."
+    - "Approve and send the outreach letters (drafts in Gmail), and join YTGA, Y-AIM and the Yale Club of San Francisco as a member yourself."
+
+governance:
+  founder: Paul Jialiang Wu (Yale National BioMed Fellow)
+  founder_role_en: Founder and board member. Not the president; the founder holds no day-to-day title.
+  founder_role_zh: 发起人、理事。不当会长；发起人不担任日常管理职务。
+  lead: open                  # the club president / day-to-day lead; rule G2: never the founder
+  board:
+    seats_target: 5
+    origins_min: 3            # the founding board comes from at least 3 different places of origin (N4)
+    term_seasons: 4           # one year, then seats rotate; nobody is on the board forever (P8)
+
+neutrality:
+  - id: N1-affinity
+    en: The club is built on affinity for people and culture, not on territory. It takes no position on any government, border or status.
+    zh: 俱乐部因人与文化的缘分而聚，不因地域划界。对任何政府、边界和地位问题，不持立场。
+  - id: N2-no-campaigns
+    en: No endorsements, petitions, campaigns or fundraising for causes on any side, at events or on club channels. Rules that affect members' work, such as export rules, are discussed as facts to comply with, never as sides to take.
+    zh: 活动和俱乐部渠道上，不为任何一方背书、联署、动员或募款。影响成员工作的规定（比如出口管制），只作为需要遵守的事实来讨论，不选边站。
+  - id: N3-everyday-names
+    en: Every place is called by its everyday name, and no member is asked to explain where they stand.
+    zh: 每个地方都用日常的叫法；不要求任何成员表态。
+  - id: N4-many-hands
+    en: No single side owns the club. The founding board comes from at least three places of origin, and sister groups from every place are invited on equal terms.
+    zh: 俱乐部不属于任何一方。创始理事会至少来自三个不同的出生地，各地的兄弟团体一律平等邀请。
+
+principles:
+  # plain = the public sentence (no religious words); practice = what it changes on a Tuesday; handle = what enforces it.
+  - id: P1-serve-first
+    plain_en: The one who leads is the one who serves.
+    plain_zh: 带头的人，就是服务的人。
+    practice_en: Board members and leads are judged by whether their members succeed. The founder holds no day-to-day title.
+    practice_zh: 理事和带头人的成绩，看成员有没有做成事。发起人不担任日常职务。
+    handle: club.check G2 (founder is not the lead) · pulse.ceo_share
+    root: Mark 10:43-45
+  - id: P2-give-first
+    plain_en: Give before you ask.
+    plain_zh: 先给予，再开口。
+    practice_en: Every member card names one offer before one ask, and every first meeting records what we gave first.
+    practice_zh: 每张成员卡先写一个"我能给"，再写一个"我想要"；每次初次见面都记下我们先给了什么。
+    handle: data/membership.yml offer/ask · discovery interviews `gave`
+    root: Acts 20:35
+  - id: P3-grow-and-report
+    plain_en: Grow what you were given, then report what happened.
+    plain_zh: 把手里的东西做大，然后如实交账。
+    practice_en: Every project writes what success looks like before it starts, and ends the season with what was observed, not hoped.
+    practice_zh: 每个项目开工前写下"怎样算成功"，一季结束时写"看到了什么"，不写"希望什么"。
+    handle: charter P2-criteria-first · P3-evidence
+    root: Matthew 25:14-30
+  - id: P4-yes-means-yes
+    plain_en: Let your yes mean yes.
+    plain_zh: 说"是"，就是"是"。
+    practice_en: Every meeting ends with commitments that carry one owner and a date, read aloud.
+    practice_zh: 每次碰头都以承诺收尾：一个负责人、一个日期，当场念出来。
+    handle: charter P4-next-step
+    root: Matthew 5:37
+  - id: P5-build-bridges
+    plain_en: Build bridges; disagree about ideas, never about anyone's dignity.
+    plain_zh: 搭桥，不筑墙；可以争论想法，不贬低任何人。
+    practice_en: The neutrality rules N1 to N4 hold at every event, in every channel, for every speaker.
+    practice_zh: 中立四条（N1–N4）适用于每一场活动、每一个渠道、每一位讲者。
+    handle: club.check C3 (neutrality) · C2 (public-text lint)
+    root: Matthew 5:9
+  - id: P6-neighbor-across-the-line
+    plain_en: Help the neighbor on the other side of the line.
+    plain_zh: 帮一帮界线另一边的邻舍。
+    practice_en: Open seats are offered across schools, places and generations, and a project that builds on another group's lesson says so.
+    practice_zh: 空位向别的学校、别的地方、别的年龄段开放；借鉴了别人经验的项目，要写明出处。
+    handle: federation open_seats · cross_hive_builds_on
+    root: Luke 10:25-37
+  - id: P7-iron-sharpens-iron
+    plain_en: Iron sharpens iron.
+    plain_zh: 铁磨铁，磨出刃来。
+    practice_en: Everyone both coaches and is coached each season, in different projects.
+    practice_zh: 每一季，每个人都在一个项目里带人，在另一个项目里被带。
+    handle: pulse.role_switchers
+    root: Proverbs 27:17
+  - id: P8-seasons-end
+    plain_en: Everything has its season, and rest is part of the work.
+    plain_zh: 凡事有定时；休息也是工作的一部分。
+    practice_en: Projects run one season of about three months and then close; board seats rotate after a year; nobody is on call forever.
+    practice_zh: 项目一季（约三个月）为期，到期收尾；理事一年一轮；没有人永远待命。
+    handle: data/honeycomb.yml season clock · governance.board.term_seasons
+    root: Ecclesiastes 3:1 · Exodus 20:8-10
+  - id: P9-dry-ground-blooms
+    plain_en: Start where little grows, and count what comes alive.
+    plain_zh: 从贫瘠处开始，数一数长出了什么。
+    practice_en: Each season the club picks at least one project for people with the fewest connections, such as a newcomer, a first-generation founder or a student far from home.
+    practice_zh: 每一季至少有一个项目，专门为人脉最少的人而做：初来乍到的、家里第一代创业的、远离家乡的学生。
+    handle: club.check C6 (each season plans a newcomer project)
+    root: Isaiah 35:1
+
+focus:
+  # The subjects. The branches below are the verbs that work on them.
+  - {id: ai, en: AI, zh: 人工智能}
+  - {id: startups-x-enterprise, en: Startups with large companies, zh: 创业公司 × 大企业}
+  - {id: ecosystem, en: A healthy ecosystem, zh: 健康的生态}
+
+branches:
+  # Three overlapping branches (Paul, 2026-12-16): investigation = research, invention = hi-tech, investment. A project names 1 to 3; the overlaps are where the most value is.
+  - id: investigation
+    aka_en: research
+    aka_zh: 研究
+    en: "Investigation (research): find out what is true. Read the frontier together, test claims, and write down what was observed."
+    zh: 探究（研究）：弄清什么是真的。一起读前沿，检验说法，把观察到的写下来。
+    makes_en: a short evidence note other members can build on
+    makes_zh: 一份别人能接着用的证据笔记
+  - id: invention
+    aka_en: hi-tech
+    aka_zh: 高科技
+    en: "Invention (hi-tech): build technology people use. Small teams turn an idea into a working product in one season."
+    zh: 发明（高科技）：做出有人用的技术。小团队一季把一个想法做成能用的产品。
+    makes_en: a working thing and the people using it
+    makes_zh: 一个能用的东西，和真正在用的人
+  - id: investment
+    aka_en: investment
+    aka_zh: 投资
+    en: "Investment: back what works. Founders meet capital and large-company partners, with the question written before the first meeting."
+    zh: 投资：支持真正行得通的。创始人对接资本和大企业伙伴；第一次见面前先把问题写下来。
+    makes_en: a written decision, with its reasons, by a person who did not bring the deal
+    makes_zh: 一份写明理由的决定，由不是引荐人的人作出
+
+overlaps:
+  - {branches: [investigation, invention], en: From lab to product, zh: 从实验室到产品, example_en: "A research idea becomes a prototype with real users.", example_zh: 一个研究想法变成有真实用户的原型。}
+  - {branches: [invention, investment], en: Startups with large companies, zh: 创业 × 大企业, example_en: "A member's startup runs a paid pilot with a large-company partner.", example_zh: 成员的创业公司和一家大企业伙伴做付费试点。}
+  - {branches: [investigation, investment], en: Diligence with evidence, zh: 有证据的尽调, example_en: "Members test an AI company's technical claims before anyone decides to back it.", example_zh: 在任何人决定支持之前，成员先检验一家 AI 公司的技术说法。}
+  - {branches: [investigation, invention, investment], en: The full loop, zh: 完整闭环, example_en: "Find what is true, build on it, then back it, and let the record change the next round.", example_zh: 先弄清真相，再在上面造东西，然后支持它；让记录改变下一轮。}
+
+money:
+  # Investment guard (I1-I3). The club is a meeting place, never a fund.
+  - id: I1-no-pool
+    en: The club never collects, pools or manages money, and never recommends an investment. Members decide and invest on their own, with their own advisers.
+    zh: 俱乐部从不收钱、凑钱或管钱，也从不推荐任何投资。成员自己决定、自己投，自己找顾问。
+  - id: I2-disclose
+    en: Anyone who presents a company says, before they start, whether they hold a stake in it or are paid by it.
+    zh: 介绍一家公司的人，开口前先说明自己是否持股或从中拿报酬。
+  - id: I3-checker
+    en: The person who brings a deal never writes its decision note; someone who did not bring it does.
+    zh: 带来项目的人不写它的结论；由没有带它来的人写。
+
+season1_projects:
+  # The first season's plan: every branch is covered, at least one project spans 2+ branches (an overlap),
+  # and at least one is for newcomers (P9).
+  - id: s1-ai-lab
+    branches: [investigation, invention]
+    focus: ai
+    en: An AI project from a research idea to something 10 people outside the team use.
+    zh: 一个 AI 项目，从研究想法做到团队之外有 10 个人在用。
+    good_en: "Good: 10 people outside the team use it for 4 weeks, and the evidence note says what they did."
+    good_zh: 成功标准：团队之外 10 人连续用了 4 周，证据笔记写明他们做了什么。
+    future_en: "A student or researcher in 2030 builds on this project instead of starting from zero."
+    future_zh: 2030 年，有学生或研究者在这个项目的基础上接着做，而不是从零开始。
+  - id: s1-pilot
+    branches: [invention, investment]
+    focus: startups-x-enterprise
+    en: One member's startup and one large-company partner hold two working sessions on one written question.
+    zh: 一位成员的创业公司和一家大企业伙伴，围绕一个写好的问题开两次工作会。
+    good_en: "Good: 2 sessions held, and a decision note written within 5 working days of the second by someone who did not bring the deal."
+    good_zh: 成功标准：开了 2 次会；第二次之后 5 个工作日内，由不是引荐人的人写出结论。
+    future_en: "By 2030 the pilot has become a lasting partnership, or a written lesson the next founder uses."
+    future_zh: 到 2030 年，这次试点变成长期合作，或者成为下一位创始人用得上的书面经验。
+  - id: s1-landing-pad
+    branches: [investigation]
+    focus: ecosystem
+    newcomer: true
+    en: A landing pad for people arriving in the Bay Area or heading to Asia, with a first week of introductions.
+    zh: 给刚到湾区或要去亚洲的人一个落脚点：第一周有人引荐。
+    good_en: "Good: 3 newcomers each get 3 warm introductions in their first 2 weeks, and 2 of the 3 say it saved them a month."
+    good_zh: 成功标准：3 位新来者在头两周各得到 3 个熟人引荐，其中 2 位说省了一个月。
+    future_en: "By 2030 the newcomers it helped are the ones who welcome the next newcomers."
+    future_zh: 到 2030 年，曾被帮助的新来者，成了迎接下一批新来者的人。
+
+season1:
+  id: 2027-S1
+  start: 2027-01-01
+  end: 2027-03-31
+  rhythm_en: One in-person dinner or demo night in the Bay Area each month, and one online table timed for members in Asia.
+  rhythm_zh: 每月在湾区一场线下晚餐或演示夜，再加一桌照顾亚洲时区的线上聚会。
+
+amplify:
+  # Paul, 2026-12-16: "be amplifiers and accelerators to other Yale groups, not competitors." Checked by C11.
+  - id: A1-give-first
+    en: Every sister group gets an offer before any ask, and the offer is something they can use within a month.
+    zh: 对每个兄弟团体，先给出一个一个月内用得上的帮助，再开口请求。
+  - id: A2-never-against
+    en: We never schedule against a sister's event; we promote their events in our channels and co-host by default.
+    zh: 不和兄弟团体的活动撞期；在我们的渠道里宣传他们的活动，能合办就合办。
+  - id: A3-hand-off
+    en: A member who fits a sister group better is introduced there, and a shared win names the sister first.
+    zh: 更适合兄弟团体的成员，我们主动引荐过去；共同的成果，先写兄弟团体的名字。
+
+sisters:
+  - name: Yale Club of San Francisco
+    source: "https://yalesf.org"
+    channel: "website contact (yalesf.org)"
+    contacted: false
+    offer_en: Bring their members research, hi-tech and investment projects to join, and list every event of ours on their calendar first so nothing clashes.
+    offer_zh: 为他们的成员带来可以加入的研究、高科技和投资项目；我们的每场活动先放进他们的日历，避免撞期。
+    ask_en: Advice on whether this works best as a program inside the club, and a listing on their alumni-groups page if it helps their members.
+    ask_zh: 请教这件事是否最好作为俱乐部内部的一个项目来做；如果对他们的成员有帮助，在他们的校友团体页上列出我们。
+  - name: Association of Asian American Yale Alumni (AAAYA), Northern California chapter
+    source: "https://alumni.yale.edu/groups/interest-groups/association-asian-american-yale-alumni-northern-california-chapter"
+    channel: "chapter page on alumni.yale.edu"
+    contacted: false
+    offer_en: Co-host one table each season and open our project seats to their members first.
+    offer_zh: 每季合办一桌，项目空位先向他们的成员开放。
+    ask_en: Advice from an established shared interest group on what keeps chapters active.
+    ask_zh: 请一个成熟的兴趣团体分享：分会靠什么保持活跃。
+  # Groups to invite on equal terms (N4) and amplify (A1-A3). `contacted: false` until a real conversation is logged in
+  # hives-private/. offer = what we give first; ask = the one thing we ask for.
+  - name: Yale Club of Beijing
+    source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-beijing"
+    channel: "website: centerbeijing.yale.edu (no group email shown)"
+    contacted: false
+    offer_en: Promote their events to Bay Area members travelling to Beijing, and host their members when they visit Silicon Valley.
+    offer_zh: 向要去北京的湾区成员宣传他们的活动；他们的成员来硅谷时，我们来接待。
+    ask_en: Advice from a club that runs about 30 events a year on what keeps volunteers going.
+    ask_zh: 请一个一年办约 30 场活动的俱乐部，讲讲志愿者靠什么坚持下来。
+  - name: Yale Club of Shanghai
+    source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-shanghai"
+    channel: "info@yaleshanghai.org"
+    contacted: false
+    offer_en: A Bay Area landing pad (introductions in the first week) for their members moving to California.
+    offer_zh: 他们的成员搬到加州时，第一周有人引荐的湾区落脚点。
+    ask_en: One speaker for the online table in season 1.
+    ask_zh: 为第一季的线上聚会推荐一位讲者。
+  - name: Yale Club of Hong Kong
+    source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-hong-kong"
+    channel: "president@yaleclubhk.org"
+    contacted: false
+    offer_en: Open seats in our AI and startup projects for their members, with credit to the club.
+    offer_zh: 我们的 AI 和创业项目向他们的成员开放空位，成果署上俱乐部的名字。
+    ask_en: Advice on running a group across time zones.
+    ask_zh: 请教如何跨时区运营一个团体。
+  - name: Yale Club of Shenzhen
+    source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-shenzhen"
+    channel: "yaleclub_shenzhen@qq.com"
+    contacted: false
+    offer_en: Hardware and hi-tech founders in Shenzhen get warm introductions to Bay Area investors and large-company partners.
+    offer_zh: 深圳的硬件和高科技创始人，可以经我们熟人引荐给湾区的投资人和大企业伙伴。
+    ask_en: Co-host one online table on hi-tech in season 1.
+    ask_zh: 第一季合办一桌讲高科技的线上聚会。
+  - name: Yale Taiwan Global Alumni (YTGA)
+    source: "https://forms.gle/fZgnttbFx2gntQRB8"
+    channel: "sign-up form (the founder joins as a member first)"
+    contacted: false
+    offer_en: Promote YTGA's sign-up to every member who loves Taiwan, and co-host rather than duplicate any event.
+    offer_zh: 向每一位热爱台湾的成员推荐 YTGA 的报名；任何活动都合办，不重复办。
+    ask_en: Advice from a group that launched weeks ago on what worked in its first month.
+    ask_zh: 请刚成立几周的 YTGA 分享第一个月里什么管用。
+  - name: Yale SOM Greater China Club (students)
+    source: "https://groups.som.yale.edu/china"
+    channel: "club-greaterchina@som.yale.edu"
+    contacted: false
+    offer_en: Apprentice seats and Bay Area mentors for students who want research, hi-tech or investment experience.
+    offer_zh: 给想要研究、高科技或投资经验的学生提供学徒席位和湾区导师。
+    ask_en: Share our open seats once a season with students heading to the Bay Area.
+    ask_zh: 每季一次，把我们的空位转给要来湾区的同学。
+  - name: "Y-AIM: Yale AI and Impact Makers (SOM alumni)"
+    source: "https://som.yale.edu/story/2025/introducing-yale-som-professional-alumni-groups-artificial-intelligence-entrepreneurship"
+    channel: "SOM Connect group (join link on the source page)"
+    contacted: false
+    offer_en: A Bay Area in-person table and builders for their monthly virtual meetings.
+    offer_zh: 给他们每月的线上会议，提供湾区线下的一桌人和能动手做的成员。
+    ask_en: Cross-post one AI project each season to their members.
+    ask_zh: 每季向他们的成员转发一个 AI 项目。
+
+registration:
+  # Official places to register, in order. Submitting any form is a commitment in the founder's name: the founder approves
+  # the exact text first (it lives here), then it is submitted once and the confirmation is saved in hives-private/.
+  - id: R1
+    where: "Yale Alumni Association staff liaison for the Greater China clubs (listed on each club's official page)"
+    url: "https://alumni.yale.edu/groups/regional-clubs/yale-club-shanghai"
+    channel: "robert.bonds@yale.edu"
+    when: week 1
+    status: drafted
+    text_en: >-
+      I am organizing Yale Greater China Alumni (proposed) in the San Francisco Bay Area: Yale people who love the
+      Chinese-speaking world, working on research, hi-tech and investment. It is non-political, free, and designed to amplify
+      the Yale Club of San Francisco, AAAYA and the Yale Clubs of Beijing, Shanghai, Hong Kong and Shenzhen, not compete
+      with them. Could you connect me with the shared-interest-group staff, or tell me whether this should start as a
+      program inside an existing group?
+    text_zh: 我正在旧金山湾区筹建"耶鲁大中华校友（筹）"：热爱华语世界的耶鲁人，在研究、高科技、投资上一起做事。不涉政治、不收费，目的是为旧金山耶鲁俱乐部、AAAYA，以及北京、上海、香港、深圳的耶鲁俱乐部助力，而不是竞争。能否帮我联系负责兴趣团体的同事，或者告诉我它是否应该先作为某个现有团体内部的项目来做？
+  - id: R2
+    where: "Yale Club of San Francisco: alumni-groups listing"
+    url: "https://yalesf.org/alumni-groups"
+    when: weeks 2-4, after their advice
+    status: not_yet
+    text_en: Listed only if the club agrees it helps their members; otherwise the tracks run as a program of the club.
+    text_zh: 只有在俱乐部认为对成员有帮助时才列出；否则这三条线就作为俱乐部的一个项目来做。
+  - id: R3
+    where: "Yale Alumni Association: shared interest group application"
+    url: "https://alumni.yale.edu/form/sig-application-form"
+    when: after 100 prospective and 50 active members, with the two-year plan
+    status: not_yet
+    text_en: Filed only after the interest-form conversation and the membership bar are met.
+    text_zh: 只有在兴趣表沟通完成、并达到人数门槛之后才提交。
+
+plan_12w:
+  # 12 weeks, high-precision: each week names WHO exactly (segment + count), the channel, the action, the metric and a
+  # numeric bar. `result` stays null until it carries evidence (C12). Weeks run Monday to Sunday.
+  start: 2026-12-21
+  segments:
+    - {id: S1, en: "Yale alumni in the Bay Area with ties to the Chinese-speaking world, working in AI or hi-tech", zh: 湾区与华语世界有缘、做 AI 或高科技的耶鲁校友}
+    - {id: S2, en: "Yale alumni investors and founders (angels, funds, startup founders)", zh: 耶鲁校友中的投资人和创始人（天使、基金、创业者）}
+    - {id: S3, en: "Yale students and new graduates from the Chinese-speaking world heading to the Bay Area", zh: 来自华语世界、要来湾区的耶鲁学生和应届毕业生}
+    - {id: S4, en: "Leaders of sister Yale groups (city clubs, YTGA, Y-AIM, SOM Greater China Club)", zh: 兄弟耶鲁团体的负责人（城市俱乐部、YTGA、Y-AIM、SOM 大中华俱乐部）}
+    - {id: S5, en: "Yale researchers, postdocs and fellows now in Bay Area biotech and AI labs", zh: 现在湾区生物科技和 AI 实验室工作的耶鲁研究者、博士后和学者}
+  weeks:
+    - {n: 1, goal_en: "Foundation", goal_zh: 打地基, segment: S4, channel: "official forms and email", action_en: "Page live at futuremake.io/yale; YAA interest form submitted; 7 sister letters drafted, each with an offer first", action_zh: "futuremake.io/yale 上线；提交耶鲁校友总会兴趣表；起草 7 封给兄弟团体的信，每封先给出帮助", metric: letters_approved, bar: 7, result: null}
+    - {n: 2, goal_en: "Give first", goal_zh: 先给予, segment: S4, channel: email, action_en: "Send the 7 letters; promote each sister's next event to our list", action_zh: "寄出 7 封信；向我们的名单宣传每个兄弟团体的下一场活动", metric: sister_replies, bar: 3, result: null}
+    - {n: 3, goal_en: "Listen", goal_zh: 倾听, segment: S1, channel: "1:1 (in person or video)", action_en: "10 first conversations with hubs, logged within 15 minutes (honeycomb discovery)", action_zh: "和 10 位关键人物做第一次 1:1，每次 15 分钟内记录（honeycomb discovery）", metric: interviews_logged, bar: 10, result: null}
+    - {n: 4, goal_en: "First seats", goal_zh: 第一批席位, segment: S1, channel: 1:1, action_en: "Ask 4 people for founding-board seats, from at least 2 places of origin", action_zh: "向 4 位邀请创始理事席位，至少来自 2 个出生地", metric: board_seats, bar: 2, result: null}
+    - {n: 5, goal_en: "First table", goal_zh: 第一桌, segment: S1, channel: "dinner invitation by name", action_en: "Dinner for 12: 4 research, 4 hi-tech, 4 investment; everyone writes an offer and an ask before coming", action_zh: "12 人晚餐：研究、高科技、投资各 4 位；每人来之前写好一个“能给”和一个“想要”", metric: member_cards, bar: 12, result: null}
+    - {n: 6, goal_en: "Cells", goal_zh: 组队, segment: S1, channel: "member cards", action_en: "3 projects form, one led by someone other than the founder each; 9 open seats posted to sisters", action_zh: "成立 3 个项目，每个由发起人以外的人带；向兄弟团体发布 9 个空位", metric: cells_formed, bar: 3, result: null}
+    - {n: 7, goal_en: "Amplify", goal_zh: 助力, segment: S4, channel: "co-hosted event", action_en: "Lunar New Year gathering co-hosted with at least one sister group; promote 2 sister events", action_zh: "与至少一个兄弟团体合办春节聚会；宣传 2 场兄弟团体的活动", metric: new_member_cards, bar: 10, result: null}
+    - {n: 8, goal_en: "Show the work", goal_zh: 亮出成果, segment: S2, channel: "LinkedIn, WeChat, email", action_en: "Publish 1 evidence note (research) and 1 founder spotlight; each names what is real and what is planned", action_zh: "发布 1 篇证据笔记（研究）和 1 篇创始人故事；每篇写明哪些是真的、哪些是计划", metric: replies, bar: 5, result: null}
+    - {n: 9, goal_en: "Everyone contributes", goal_zh: 人人出力, segment: S3, channel: "member cards", action_en: "Every member is asked for one 30-minute contribution that matches their offer; students join as apprentices", action_zh: "请每位成员按自己的“能给”出 30 分钟力；学生以学徒身份加入", metric: contributor_share_pct, bar: 50, result: null}
+    - {n: 10, goal_en: "Board complete", goal_zh: 理事会到齐, segment: S5, channel: 1:1, action_en: "5 board seats from 3 places of origin; first talk with YAA shared-interest-group staff", action_zh: "5 位理事来自 3 个出生地；第一次和耶鲁校友总会兴趣团体同事交流", metric: board_seats, bar: 5, result: null}
+    - {n: 11, goal_en: "Demo night", goal_zh: 演示夜, segment: S2, channel: "in-person demo night", action_en: "Each cell shows what people outside the team used; sister-group leaders are the judges", action_zh: "每个项目展示团队外的人用了什么；请兄弟团体负责人当评委", metric: cells_with_outside_users, bar: 2, result: null}
+    - {n: 12, goal_en: "Close and give back", goal_zh: 收尾与回馈, segment: S4, channel: "public feed and email", action_en: "Publish results against every bar, send each sister a thank-you with what we did for them, draft the two-year plan", action_zh: "公布每一周对照门槛的结果；给每个兄弟团体寄感谢信，写明我们为他们做了什么；起草两年计划", metric: active_members, bar: 30, result: null}
+
+evidence:
+  # Real data behind the failure modes. Each row: the number, the year, the source that was read.
+  - {id: E1, year: 2006, en: "Participation inequality: in online communities about 90% read, 9% contribute sometimes, 1% contribute most (Nielsen); a 2014 study of four health networks found the 1% pattern held, while other measurements find fewer lurkers.", zh: "参与不均：线上社区里约 90% 只看、9% 偶尔出力、1% 贡献大部分（Nielsen）；2014 年对四个健康社区的研究印证了 1% 规律，也有测量发现潜水的人没那么多。", source: "https://www.nngroup.com/articles/participation-inequality/"}
+  - {id: E2, year: 2007, en: "About one in three US volunteers stop: of 65.4 million who volunteered in 2005, 20.9 million did not volunteer in 2006 (CNCS data).", zh: "美国约三分之一的志愿者第二年就不来了：2005 年 6540 万志愿者中，2090 万人 2006 年没有再做（CNCS 数据）。", source: "https://www.philanthropy.com/news/volunteers-fail-to-return-to-many-charities-a-new-study-finds/"}
+  - {id: E3, year: 2007, en: "Volunteers return more often when the organization itself asked them and when they committed more hours; they leave when the work feels like make-work unconnected to the mission.", zh: "被组织本身邀请、投入时间更多的志愿者，更可能回来；觉得是“凑数的活”、看不出与使命有什么关系的，就会离开。", source: "https://webarchive.library.unt.edu/eot2008/20080916011939/http://cns.gov/pdf/07_0307_boomer_report.pdf"}
+  - {id: E4, year: 2023, en: "28.3% of Americans volunteered formally in 2023, 1.7 points below pre-pandemic levels.", zh: "2023 年美国正式参与志愿服务的比例是 28.3%，比疫情前低 1.7 个百分点。", source: "https://www.census.gov/library/stories/2024/11/civic-engagement-and-volunteerism.html"}
+  - {id: E5, year: 1966, en: "A small first yes makes a big yes likely: 17% agreed to a large sign when asked cold, 76% after first agreeing to a small one (Freedman and Fraser).", zh: "先答应一件小事，大事就容易答应：直接请求放大标牌，17% 同意；先同意放小标牌的人，76% 同意（Freedman 与 Fraser）。", source: "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Influence_Compliance/Freedman_Fraser_Foot-in-the-door.pdf"}
+  - {id: E6, year: 2012, en: "People value what they helped build (the IKEA effect), but only when the work is completed; unfinished work loses the effect (Norton, Mochon and Ariely).", zh: "人会更珍惜自己参与做出来的东西（宜家效应），但前提是做完了；没做完，这种效应就消失（Norton、Mochon、Ariely）。", source: "https://dash.harvard.edu/handle/1/12136084"}
+  - {id: E7, year: 1990, en: "Commons that last share design principles: clear boundaries, rules that fit, the people affected make the rules, monitoring, graduated sanctions, cheap conflict resolution, recognized right to organize, nested layers (Ostrom).", zh: "长久的公共事务有共同的设计原则：边界清楚、规则合用、受影响的人参与定规则、有监督、处罚分级、解决冲突成本低、组织权受承认、层层嵌套（Ostrom）。", source: "https://ostromworkshop.indiana.edu/courses-teaching/teaching-tools/ostrom-design/index.html"}
+  - {id: E8, year: 2026, en: "The Yale Club of Beijing averages about 30 events a year and won the alumni board's award for five straight years: steady rhythm is what a working club looks like.", zh: "北京耶鲁俱乐部一年平均约 30 场活动，连续五年获得校友理事会的奖项：稳定的节奏，就是一个运转良好的俱乐部的样子。", source: "https://som.yale.edu/story/2026/beijing-network-clubs-powers-alumni-community"}
+  - {id: E9, year: 2026, en: "The Yale Alumni Association counts about 9,900 alumni in its San Francisco region and about 5,700 in Silicon Valley (club demographics; tables of different dates, so approximate).", zh: "耶鲁校友总会统计：旧金山地区约 9,900 位校友，硅谷约 5,700 位（俱乐部人口表；各表日期不同，数字为约数）。", source: "https://alumni.yale.edu/sites/default/files/2026-08/Club_Demographics.pdf"}
+
+failure_modes:
+  # Why groups fail, the first-principle root, and the mechanism that answers it. Checked by C13.
+  - id: F1-silence
+    symptom_en: The group goes quiet; months pass with no event and no message.
+    symptom_zh: 团体安静下来，几个月没有活动、没有消息。
+    root_en: Nothing is scheduled by default and no one owns the next meeting, so silence is the resting state.
+    root_zh: 默认没有排期，下一次聚会没有人负责，所以安静是自然状态。
+    evidence: [E2, E8]
+    mechanism_en: A fixed rhythm (one in-person and one online table a month), a named host for every next meeting chosen at the last one, and a quiet alarm after 21 days without a logged activity.
+    mechanism_zh: 固定节奏（每月一场线下、一桌线上）；每次聚会结束时定下下一次的主持人；21 天没有记录活动就报警。
+    metric: weeks_with_logged_activity
+    bar: 10
+    handle: honeycomb pulse checkins · plan_12w results
+  - id: F2-lurkers
+    symptom_en: Most members only watch; the same few people do everything.
+    symptom_zh: 大部分成员只看不动，总是那几个人在干活。
+    root_en: The default role is audience and nobody is asked personally, so 90% stay readers.
+    root_zh: 默认角色是观众，也没有人被单独邀请，所以 90% 的人一直只是读者。
+    evidence: [E1, E3, E5]
+    mechanism_en: Joining means writing one offer and one ask; every member gets a personal first ask of 30 minutes that matches their offer, then a role, then a project to lead (the ladder).
+    mechanism_zh: 加入就要写一个“能给”和一个“想要”；每位成员都会收到一个与“能给”相符、30 分钟的个人邀请，然后是一个角色，再然后是带一个项目（阶梯）。
+    metric: contributor_share_pct
+    bar: 50
+    handle: data/membership.yml offer/ask · pulse.role_switchers
+  - id: F3-founder-bottleneck
+    symptom_en: Everything waits for the founder; the founder burns out and the group stops.
+    symptom_zh: 什么事都等发起人；发起人累垮，团体就停了。
+    root_en: Decisions and relationships run through one person, so the group's capacity is one person's calendar.
+    root_zh: 决定和关系都经过一个人，团体的能力就等于一个人的日程。
+    evidence: [E7]
+    mechanism_en: The founder is never the president, each project has its own lead, board seats rotate after a year, and the members change the rules by vote on the club file.
+    mechanism_zh: 发起人不当会长；每个项目有自己的带头人；理事一年轮换；成员通过对俱乐部文件投票来改规则。
+    metric: share_led_by_non_founder_pct
+    bar: 67
+    handle: club.check C4 · governance.board.term_seasons
+  - id: F4-event-only
+    symptom_en: Nice dinners, nothing built; people stop coming when the novelty fades.
+    symptom_zh: 晚餐很愉快，却什么也没做成；新鲜感一过，人就不来了。
+    root_en: Watching builds no ownership; people value what they finish building together.
+    root_zh: 旁观不会带来归属感；人珍惜的是一起做完的东西。
+    evidence: [E6]
+    mechanism_en: Every season ships projects with a success line written first and a demo night where outside users are counted; tasks are small enough to finish.
+    mechanism_zh: 每一季都要交付项目：先写成功标准，演示夜清点团队外的用户；任务切得小，确保能做完。
+    metric: cells_closed_with_evidence
+    bar: 2
+    handle: charter P2 · P3 · plan_12w week 11
+  - id: F5-make-work
+    symptom_en: Volunteers get chores that seem unconnected to anything that matters.
+    symptom_zh: 志愿者拿到的都是杂活，看不出和要紧的事有什么关系。
+    root_en: A task without a visible purpose feels like a waste of a scarce evening.
+    root_zh: 看不出目的的任务，像是浪费了一个宝贵的晚上。
+    evidence: [E3]
+    mechanism_en: Every task points to one project's success line, and members pick tasks from their own offer instead of being assigned chores.
+    mechanism_zh: 每个任务都对应某个项目的成功标准；成员按自己的“能给”挑任务，而不是被派杂活。
+    metric: tasks_linked_to_cell_pct
+    bar: 80
+    handle: honeycomb cells · member cards
+  - id: F6-compete
+    symptom_en: A new group pulls members and dates away from existing Yale groups, and goodwill turns into rivalry.
+    symptom_zh: 新团体从现有的耶鲁团体那里抢人、抢档期，善意变成了竞争。
+    root_en: The same people have the same evenings; overlap without coordination becomes a zero-sum fight.
+    root_zh: 同一批人只有同样几个晚上；没有协调的重叠，就变成零和竞争。
+    evidence: [E9]
+    mechanism_en: Give first to every sister group, never schedule against them, co-host by default, introduce members to the group that fits them best, and fold into an existing group if the kill line is hit.
+    mechanism_zh: 对每个兄弟团体先给予；不撞期；能合办就合办；把成员引荐给最适合他们的团体；触到止损线就并入现有团体。
+    metric: co_hosted_events
+    bar: 1
+    handle: club.check C11 · target.kill_en
+  - id: F7-split
+    symptom_en: A divisive topic splits the members into camps and people quietly leave.
+    symptom_zh: 一个敏感话题把成员分成几派，人们默默离开。
+    root_en: A group that takes sides on identity questions loses everyone on the other side.
+    root_zh: 在身份问题上选边站的团体，会失去另一边的所有人。
+    evidence: [E7]
+    mechanism_en: Neutrality rules N1 to N4, a board from at least three places of origin, and a public-text check that blocks political words.
+    mechanism_zh: 中立四条 N1–N4；理事会至少来自三个出生地；公开文字检查会拦下政治用语。
+    metric: exits_citing_politics
+    bar: 0
+    handle: club.check C2 · C3 · C4
+  - id: F8-no-feedback
+    symptom_en: Nobody knows whether anything is working, so the same mistakes repeat.
+    symptom_zh: 没有人知道做得好不好，同样的错一再重犯。
+    root_en: Without measurement there is nothing to correct against; monitoring is one of the principles of commons that last.
+    root_zh: 没有测量，就没有纠正的依据；监督是长久公共事务的原则之一。
+    evidence: [E7]
+    mechanism_en: Every week has a numeric bar, results are recorded only with evidence, and the anonymous feed is published at season end.
+    mechanism_zh: 每周都有数字门槛；结果只凭证据记录；每季结束发布匿名数据。
+    metric: weeks_with_recorded_result
+    bar: 12
+    handle: club.check C12 · honeycomb publish
+
+path:
+  # The founding steps, in order. Each has a done signal a person can check.
+  - {id: F1, en: "10 first conversations with Yale people who would use it (honeycomb discovery plan / tally)", zh: "和 10 位会用它的耶鲁人做第一次 1:1（honeycomb discovery plan / tally）", done: "10 interviews logged; at least 3 at rung 3 (a role)"}
+  - {id: F2, en: "Seat a founding board of 5 from at least 3 places of origin, and a president who is not the founder", zh: "组成 5 人创始理事会（至少来自 3 个出生地），会长不是发起人", done: "5 board seats and 1 president recorded in hives-private/"}
+  - {id: F3, en: "Talk to the Yale Alumni Association's shared-interest-group staff, then file the SIG application with a two-year plan once 100 prospective and 50 active members are in the hive", zh: "先和耶鲁校友总会负责兴趣团体的同事谈，等到有 100 位潜在成员、50 位活跃成员时，带着两年计划提交申请", done: "the application and the reply are saved; recognition comes after two years of activity, and status flips only with that evidence"}
+  - {id: F4, en: "Run season 2027-S1: every branch covered, one overlap, one newcomer project, success written first", zh: "跑第一季 2027-S1：三条线都有项目，至少一个交叠，一个为新来者，先写成功标准", done: "3 cells in the hive file, each with vision and good"}
+  - {id: F5, en: "Close the season with evidence and publish the anonymous feed", zh: "带着证据收尾，发布匿名的公开数据", done: "python -m honeycomb publish shows closed_with_evidence >= 2"}
+
+target:
+  # The 10X, defined so it can fail. Read from the club's private hive by `python -m honeycomb pulse`.
+  by: 2027-06-30
+  closed_with_evidence_min: 2
+  members_with_offer_and_ask_min: 50   # the YAA bar for a shared interest group: 50 active of 100 prospective
+  cross_hive_builds_on_min: 1
+  kill_by: 2027-03-31
+  kill_en: If fewer than 5 founding board members have committed by 2027-03-31, do not launch a separate group; run the three branches as a program inside an existing Yale group (for example the Yale Club of San Francisco or AAAYA Northern California) instead.
+  kill_zh: 如果到 2027-03-31 创始理事还凑不齐 5 位，就不另起炉灶；把三条线作为项目，放进一个现有的耶鲁团体（比如旧金山耶鲁俱乐部或 AAAYA 北加州分会）里做。

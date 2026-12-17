@@ -27,6 +27,8 @@ check:        ## the finish line: drift + charter + federation + tests + quality
 	python3 -m honeycomb discovery card --check
 	python3 -m honeycomb member check hives/example/members/lin.yml
 	python3 -m honeycomb tools check
+	python3 -m honeycomb club check data/clubs/yale-greater-china.yml
+	python3 -m honeycomb club render data/clubs/yale-greater-china.yml --check
 	python3 -m honeycomb gather check
 	python3 -m honeycomb launch check
 	python3 -m honeycomb tools table --check

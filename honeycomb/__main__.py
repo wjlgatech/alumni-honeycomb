@@ -13,6 +13,8 @@
   discovery card  [--check]          data/discovery.yml -> docs/DISCOVERY-CARD.md (the question card)
   summary check  <hive.yml>                 each meeting summary: may it be released? (Release Agreement)
   summary digest <hive.yml> --tags a,b      what a member following those tags sees (hive tier, newest first)
+  club    check | render [--check] <club.yml>   a club: rules C1-C13 (non-political, non-religious public text,
+                                     three branches, Yale naming) and its generated page docs/clubs/<id>.md
   tools   check | menu --job J [--region cn|world] | table [--check]   the connection menu (data/tools.yml)
   gather  plan <n> | check           an event of 10^n people from tables of <=10 (data/gather.yml, web/gather.html)
   gather  odds --p 0.15 --seeds 5     will the chain of tables keep growing? (Galton–Watson)
@@ -31,7 +33,7 @@ import argparse
 import json
 import sys
 
-from . import build, check, compass, discovery, gather, launch, member, summary, tools, federation, feed, learn, pulse, recruit
+from . import build, check, club, compass, discovery, gather, launch, member, summary, tools, federation, feed, learn, pulse, recruit
 from pathlib import Path
 
 import yaml
@@ -257,6 +259,23 @@ def _member(a: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _club(a: argparse.Namespace) -> int:
+    """club check | render: a hive with a public face, kept honest as data."""
+    cfg = club.load(a.file)
+    problems = club.check(cfg)
+    for p in problems:
+        print(f"✗ {p}")
+    if a.action == "check":
+        print("✓ club keeps C1–C13" if not problems else f"{len(problems)} problem(s)")
+        return 1 if problems else 0
+    out = Path("docs/clubs") / f"{cfg['club']['id']}.md"
+    drift = club.sync_doc(cfg, ROOT / out, check_only=a.check)
+    for d in drift:
+        print(f"✗ {d}")
+    print(f"✓ {out} is current" if a.check and not drift else ("" if drift else f"wrote {out}"))
+    return 1 if problems or drift else 0
+
+
 def _tools(a: argparse.Namespace) -> int:
     """tools check | menu | table: many tools run by others, one record kept by us."""
     if a.action == "table":
@@ -337,6 +356,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true"); p.add_argument("--json", action="store_true"); p.set_defaults(fn=_discovery)
     p = sub.add_parser("summary"); p.add_argument("action", choices=["check", "digest"]); p.add_argument("hive")
     p.add_argument("--tags", default=""); p.add_argument("--limit", type=int, default=5); p.set_defaults(fn=_summary)
+    p = sub.add_parser("club"); p.add_argument("action", choices=["check", "render"])
+    p.add_argument("file", nargs="?", default="data/clubs/yale-greater-china.yml"); p.add_argument("--check", action="store_true")
+    p.set_defaults(fn=_club)
     p = sub.add_parser("tools"); p.add_argument("action", choices=["check", "menu", "table"])
     p.add_argument("--job", default="video"); p.add_argument("--region", choices=tools.REGIONS, default="cn")
     p.add_argument("--check", action="store_true"); p.set_defaults(fn=_tools)
