@@ -223,6 +223,30 @@ No passwords: a member signs in with a one-time code to one confirmed contact. E
 Fork → write `hives-private/<school>.yml` → `check` until green → put `federation hash` in your file → PR one row into
 `data/federation.yml`. Full steps: [docs/GOVERNANCE.md](docs/GOVERNANCE.md#how-a-hive-joins).
 
+### A club: a hive with a public face (first one: Yale Greater China Alumni, proposed)
+
+Think of a hive as a kitchen and a **club** as the restaurant's front window: who it serves, what it stands on, how it
+starts, written down where anyone can check it. One file per club, `data/clubs/<id>.yml`, is the single source of truth;
+`python -m honeycomb club check <file>` refuses it when it breaks a rule, and `club render` writes its page
+`docs/clubs/<id>.md` (drift-gated in `make check`). futuremake.io/yale renders a read-only mirror of the same file.
+
+| Rule | What it keeps true | Code |
+|---|---|---|
+| C1 honest status | a club Yale has not recognized says "(proposed)" / "（筹）" and carries the disclaimer | `club._c1` |
+| C2 plain public text | no religious and no political words in anything a reader sees (EN + 中文); each principle's source sits in `root` | `club.lint` |
+| C3 neutral | N1–N4: affinity not territory, no campaigns, everyday names, no single side owns it | `club._c3` |
+| C4 serve first | the founder is never the president; the founding board spans ≥ 3 places of origin | `club._c4` |
+| C5–C6 principles, branches | every principle has plain words, a practice and a handle; season 1 covers research, hi-tech and investment, with an overlap and a newcomer project | `club._c5`, `club._c6` |
+| C7 money | the club never pools money or recommends a deal (I1–I3) | `club._c7` |
+| C8–C9 can fail, can be recognized | dated target + kill line; the name follows Yale's shared-interest-group rules ("Alumni", never "Club") | `club._c8`, `club._c9` |
+| C10 stance | future (who it helps by 2030), history (sourced cards), now (seasons ≤ 92 days) | `club._c10` |
+| C11 amplify | every sister group gets an offer before one ask (A1–A3) | `club._c11` |
+| C12 the 12-week plan | each week: segment, channel, action, metric, numeric bar; a result only with evidence; registration text approved before it is sent | `club._c12` |
+| C13 learn from failure | each failure mode (silence, lurkers, founder bottleneck, event-only, make-work, competing, splitting, no feedback) has a first-principle root, a mechanism, a metric with a bar, and cites sourced evidence (participation inequality, volunteer non-return, foot-in-the-door, the IKEA effect, Ostrom's principles) | `club._c13` |
+
+Run: `python -m honeycomb club check data/clubs/yale-greater-china.yml` · `python -m honeycomb club render [--check]`.
+Tests: `tests/test_club.py` plants each violation and expects the check to name it.
+
 ### Every icon explains itself; the main page opens in three levels
 
 **The idea.** A picture with no words makes a reader guess. So every icon on every page tells you what it is when you
@@ -257,8 +281,8 @@ deeper level raises the level for you.
 
 | Path | What |
 |---|---|
-| `data/` | the single source of truth: charter, honeycomb model, federation, strategy, compass, arc, dimensions, boundaries, site |
-| `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `tools` (the connection menu), `gather` (10ⁿ events), `build`, CLI (`__main__`) |
+| `data/` | the single source of truth (clubs in `data/clubs/`): charter, honeycomb model, federation, strategy, compass, arc, dimensions, boundaries, site |
+| `honeycomb/` | the engine: `check`, `pulse`, `recruit`, `federation`, `compass`, `discovery` (pre-launch 1:1s), `member` (member cards), `sign` (signed feeds), `summary` (Release Agreement, digests), `tools` (the connection menu), `club` (clubs C1–C12), `gather` (10ⁿ events), `build`, CLI (`__main__`) |
 | `hives/example/`, `hives/example-b/` | two simulated hives (and their public `feed.json`); real hives live in `hives-private/` (gitignored) |
 | `federation/index.json` | every feed merged: sync status, learning cards, open seats, ripe drafts (generated, drift-gated) |
 | `web/` | the static site; `data.json` is generated from `data/` and drift-gated; `hint-kit.js` is the pinned hover-hint + levels kit |
