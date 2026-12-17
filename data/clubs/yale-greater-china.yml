@@ -73,7 +73,7 @@ history:
     zh: 耶鲁的毕业生和教师创办了今天的雅礼协会（Yale-China），至今已 120 多年。
     lesson_en: What lasts is built to outlive its founders. Board seats rotate, and the founder is never the president.
     lesson_zh: 能长久的东西，是为了比创始人活得更久而建的。理事轮换，发起人从不当会长。
-    source: "https://world.yale.edu/node/7071"
+    source: "https://yalechina.org/about"
 
 request:
   # §0: the requests reflected back, evaluated, and the 12X defined so it can fail.
@@ -424,7 +424,7 @@ evidence:
   - {id: E3, year: 2007, en: "Volunteers return more often when the organization itself asked them and when they committed more hours; they leave when the work feels like make-work unconnected to the mission.", zh: "被组织本身邀请、投入时间更多的志愿者，更可能回来；觉得是“凑数的活”、看不出与使命有什么关系的，就会离开。", source: "https://webarchive.library.unt.edu/eot2008/20080916011939/http://cns.gov/pdf/07_0307_boomer_report.pdf"}
   - {id: E4, year: 2023, en: "28.3% of Americans volunteered formally in 2023, 1.7 points below pre-pandemic levels.", zh: "2023 年美国正式参与志愿服务的比例是 28.3%，比疫情前低 1.7 个百分点。", source: "https://www.census.gov/library/stories/2024/11/civic-engagement-and-volunteerism.html"}
   - {id: E5, year: 1966, en: "A small first yes makes a big yes likely: 17% agreed to a large sign when asked cold, 76% after first agreeing to a small one (Freedman and Fraser).", zh: "先答应一件小事，大事就容易答应：直接请求放大标牌，17% 同意；先同意放小标牌的人，76% 同意（Freedman 与 Fraser）。", source: "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Influence_Compliance/Freedman_Fraser_Foot-in-the-door.pdf"}
-  - {id: E6, year: 2012, en: "People value what they helped build (the IKEA effect), but only when the work is completed; unfinished work loses the effect (Norton, Mochon and Ariely).", zh: "人会更珍惜自己参与做出来的东西（宜家效应），但前提是做完了；没做完，这种效应就消失（Norton、Mochon、Ariely）。", source: "https://dash.harvard.edu/handle/1/12136084"}
+  - {id: E6, year: 2012, en: "People value what they helped build (the IKEA effect), but only when the work is completed; unfinished work loses the effect (Norton, Mochon and Ariely).", zh: "人会更珍惜自己参与做出来的东西（宜家效应），但前提是做完了；没做完，这种效应就消失（Norton、Mochon、Ariely）。", source: "https://doi.org/10.1016/j.jcps.2011.08.002"}
   - {id: E7, year: 1990, en: "Commons that last share design principles: clear boundaries, rules that fit, the people affected make the rules, monitoring, graduated sanctions, cheap conflict resolution, recognized right to organize, nested layers (Ostrom).", zh: "长久的公共事务有共同的设计原则：边界清楚、规则合用、受影响的人参与定规则、有监督、处罚分级、解决冲突成本低、组织权受承认、层层嵌套（Ostrom）。", source: "https://ostromworkshop.indiana.edu/courses-teaching/teaching-tools/ostrom-design/index.html"}
   - {id: E8, year: 2026, en: "The Yale Club of Beijing averages about 30 events a year and won the alumni board's award for five straight years: steady rhythm is what a working club looks like.", zh: "北京耶鲁俱乐部一年平均约 30 场活动，连续五年获得校友理事会的奖项：稳定的节奏，就是一个运转良好的俱乐部的样子。", source: "https://som.yale.edu/story/2026/beijing-network-clubs-powers-alumni-community"}
   - {id: E9, year: 2026, en: "The Yale Alumni Association counts about 9,900 alumni in its San Francisco region and about 5,700 in Silicon Valley (club demographics; tables of different dates, so approximate).", zh: "耶鲁校友总会统计：旧金山地区约 9,900 位校友，硅谷约 5,700 位（俱乐部人口表；各表日期不同，数字为约数）。", source: "https://alumni.yale.edu/sites/default/files/2026-08/Club_Demographics.pdf"}
