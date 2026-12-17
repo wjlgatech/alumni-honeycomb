@@ -251,8 +251,8 @@ Segments · 目标人群: **S1** Yale alumni in the Bay Area with ties to the Ch
 
 | Week · 周 | Goal · 目标 | Who · 谁 | Channel · 渠道 | Action · 动作 | Bar · 门槛 | Result · 结果 |
 |---|---|---|---|---|---|---|
-| 1 | Foundation · 打地基 | S4 | official forms and email | Page live at futuremake.io/yale; YAA interest form submitted; 7 sister letters drafted, each with an offer first futuremake.io/yale 上线；提交耶鲁校友总会兴趣表；起草 7 封给兄弟团体的信，每封先给出帮助 | letters_approved ≥ 7 | — |
-| 2 | Give first · 先给予 | S4 | email | Send the 7 letters; promote each sister's next event to our list 寄出 7 封信；向我们的名单宣传每个兄弟团体的下一场活动 | sister_replies ≥ 3 | — |
+| 1 | Foundation · 打地基 | S4 | official forms and email | Page live at futuremake.io/yale; the letter to the alumni association staff liaison (R1) and 7 sister letters (to the groups with an email) drafted, each with an offer first futuremake.io/yale 上线；起草给耶鲁校友总会联络人的信（R1）和 7 封给兄弟团体（有邮箱的）的信，每封先给出帮助 | letters_approved ≥ 8 | — |
+| 2 | Give first · 先给予 | S4 | email | Send the letters, join YTGA, Y-AIM and the Yale Club of San Francisco as a member, and promote each sister's next event to our list 寄出这些信；以成员身份加入 YTGA、Y-AIM 和旧金山耶鲁俱乐部；向我们的名单宣传每个兄弟团体的下一场活动 | sister_replies ≥ 3 | — |
 | 3 | Listen · 倾听 | S1 | 1:1 (in person or video) | 10 first conversations with hubs, logged within 15 minutes (honeycomb discovery) 和 10 位关键人物做第一次 1:1，每次 15 分钟内记录（honeycomb discovery） | interviews_logged ≥ 10 | — |
 | 4 | First seats · 第一批席位 | S1 | 61 | Ask 4 people for founding-board seats, from at least 2 places of origin 向 4 位邀请创始理事席位，至少来自 2 个出生地 | board_seats ≥ 2 | — |
 | 5 | First table · 第一桌 | S1 | dinner invitation by name | Dinner for 12: 4 research, 4 hi-tech, 4 investment; everyone writes an offer and an ask before coming 12 人晚餐：研究、高科技、投资各 4 位；每人来之前写好一个“能给”和一个“想要” | member_cards ≥ 12 | — |
