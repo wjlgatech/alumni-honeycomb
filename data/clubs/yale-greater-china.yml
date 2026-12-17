@@ -316,7 +316,9 @@ sisters:
   - name: Yale Club of Shanghai
     source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-shanghai"
     channel: "info@yaleshanghai.org"
-    contacted: false
+    contacted: true
+    contacted_on: 2026-12-17
+    contacted_evidence: "Gmail, sent 2026-12-17 from the founder's account: letter with a give-first offer, one ask, and the name vote (futuremake.io/yalepba)"
     offer_en: A Bay Area landing pad (introductions in the first week) for their members moving to California.
     offer_zh: 他们的成员搬到加州时，第一周有人引荐的湾区落脚点。
     ask_en: One speaker for the online table in season 1.
@@ -324,7 +326,9 @@ sisters:
   - name: Yale Club of Hong Kong
     source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-hong-kong"
     channel: "president@yaleclubhk.org"
-    contacted: false
+    contacted: true
+    contacted_on: 2026-12-17
+    contacted_evidence: "Gmail, sent 2026-12-17 from the founder's account: letter with a give-first offer, one ask, and the name vote (futuremake.io/yalepba)"
     offer_en: Open seats in our AI and startup projects for their members, with credit to the club.
     offer_zh: 我们的 AI 和创业项目向他们的成员开放空位，成果署上俱乐部的名字。
     ask_en: Advice on running a group across time zones.
@@ -332,7 +336,9 @@ sisters:
   - name: Yale Club of Shenzhen
     source: "https://alumni.yale.edu/groups/regional-clubs/yale-club-shenzhen"
     channel: "yaleclub_shenzhen@qq.com"
-    contacted: false
+    contacted: true
+    contacted_on: 2026-12-17
+    contacted_evidence: "Gmail, sent 2026-12-17 from the founder's account: letter with a give-first offer, one ask, and the name vote (futuremake.io/yalepba)"
     offer_en: Hardware and hi-tech founders in Shenzhen get warm introductions to Bay Area investors and large-company partners.
     offer_zh: 深圳的硬件和高科技创始人，可以经我们熟人引荐给湾区的投资人和大企业伙伴。
     ask_en: Co-host one online table on hi-tech in season 1.
@@ -348,7 +354,9 @@ sisters:
   - name: Yale SOM Greater China Club (students)
     source: "https://groups.som.yale.edu/china"
     channel: "club-greaterchina@som.yale.edu"
-    contacted: false
+    contacted: true
+    contacted_on: 2026-12-17
+    contacted_evidence: "Gmail, sent 2026-12-17 from the founder's account: letter with a give-first offer, one ask, and the name vote (futuremake.io/yalepba)"
     offer_en: Apprentice seats and Bay Area mentors for students who want research, hi-tech or investment experience.
     offer_zh: 给想要研究、高科技或投资经验的学生提供学徒席位和湾区导师。
     ask_en: Share our open seats once a season with students heading to the Bay Area.
@@ -370,7 +378,8 @@ registration:
     url: "https://alumni.yale.edu/groups/regional-clubs/yale-club-shanghai"
     channel: "robert.bonds@yale.edu"
     when: week 1
-    status: drafted
+    status: submitted
+    evidence: "Gmail, sent 2026-12-17 from the founder's account to the alumni association's staff liaison; also asks who grants consent for any name or domain containing Yale"
     text_en: >-
       I am organizing Yale Greater China Alumni (proposed) in the San Francisco Bay Area: Yale people who love the
       Chinese-speaking world, working on research, hi-tech and investment. It is non-political, free, and designed to amplify
