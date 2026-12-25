@@ -22,7 +22,7 @@ Public, MIT-licensed repo: never commit a real roster, name, contact detail or a
 10. **Every icon carries a one-sentence `data-hint`; the main page opens in three levels; `hint-kit.js` is a pinned copy from agentic-portfolio.**
    Hints: 4–30 English words / 8–60 Chinese characters, both languages on bilingual pages (`#hints` island + `data-hint-key`).
    Levels: one `<div data-levels>` in `web/index.html`, tabs 1/2/3, content marked `data-level-min`; starter chips and the
-   sign-up stay on level 1. `web/hint-kit.js` is byte-for-byte agentic-portfolio `public/hint-kit.js` (sha pinned in
+   sign-up stay on level 1. `web/hint-kit.js` is byte-for-byte agentic-portfolio `public/hint-kit.js` v1.3 (a level button outside the switch opens its level in place; `data-level-max` hides a used "Keep going" button) (sha pinned in
    `tests/test_hints.py`); never edit it here, re-copy and re-pin. `gather.html` inlines it via `make build`.
 
 ## Gates

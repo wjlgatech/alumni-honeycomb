@@ -258,7 +258,7 @@ deeper level raises the level for you.
 
 **The handles.**
 - `web/hint-kit.js` shows the hints and runs the levels. It is a **byte-for-byte pinned copy** of agentic-portfolio
-  `public/hint-kit.js` (v1.2); never edit it here. Pages load it with `<script src="hint-kit.js" defer></script>`;
+  `public/hint-kit.js` (v1.3: adds one-page click-through, a button outside the 1·2·3 switch opens its level in place); never edit it here. Pages load it with `<script src="hint-kit.js" defer></script>`;
   `web/gather.html` inlines it between `<script id="hint-kit">` and `</script><!-- /hint-kit -->` (`make build` writes it,
   `build --check` fails on drift) because that page must work as one downloaded file offline.
 - A hint is `data-hint="One sentence."` plus `data-hint-zh="一句话。"` on the element the cursor lands on (the link or
