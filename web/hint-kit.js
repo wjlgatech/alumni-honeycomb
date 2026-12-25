@@ -1,4 +1,4 @@
-/* hint-kit.js v1.2 — every icon says what it is; every page opens in three levels. Dependency-free, ~4 KB, one file.
+/* hint-kit.js v1.3 — every icon says what it is; every page opens in three levels. Dependency-free, ~4 KB, one file.
  * Source of truth: agentic-portfolio public/hint-kit.js (copied byte-for-byte into alumni-honeycomb, stanford-eden,
  * strategic-collab and SAW; each repo's gate checks its copy's v-line). Rules: docs/HINTS_AND_LEVELS.md.
  *
@@ -11,6 +11,9 @@
  *   Level 1 shows only unmarked content; 2 adds the min-2 parts; 3 shows everything. One switch on one page, never
  *   nested menus (NN/g: past two nested levels people get lost). Level persists in ?level= / #L2, else sessionStorage.
  *   A link to an anchor inside a deeper level (#programs, #l3) raises the level so the target is visible.
+ *   v1.3 ONE-PAGE CLICK-THROUGH: a data-level-tab button outside the switch (an inline ›, a "Keep going" button at the
+ *   end of a level) opens that level IN PLACE: the clicked spot stays where it was on screen, so the reader never climbs
+ *   back to the switch. data-level-max="N" hides an element above level N (a "Keep going" button that has done its job).
  *   data-levels="external" = the page drives its own levels (a React card); the kit only styles and counts it.
  * SIGNAL — if futuremake.io's beacon is present (window.__fmPulseEvent), one "hint" event per icon per page view and one
  *   "level" event per switch, so we learn which icons people actually ask about. Nothing else leaves the page. */
@@ -25,8 +28,9 @@
     "[data-hint-tip][data-on]{opacity:1;transform:none}[data-hint-tip][hidden]{display:none}" +
     "@media (prefers-reduced-motion:reduce){[data-hint-tip]{transition:none}}" +
     "[data-hint]{cursor:help}a[data-hint],button[data-hint],[role=tab][data-hint],summary[data-hint],label[data-hint]{cursor:pointer}" +
-    "[data-levels][data-level='1'] [data-level-min='2'],[data-levels][data-level='1'] [data-level-min='3'],[data-levels][data-level='2'] [data-level-min='3']{display:none!important}" +
-    "@media print{[data-levels] [data-level-min]{display:revert!important}[data-hint-tip]{display:none}}";
+    "[data-levels][data-level='1'] [data-level-min='2'],[data-levels][data-level='1'] [data-level-min='3'],[data-levels][data-level='2'] [data-level-min='3']," +
+    "[data-levels][data-level='2'] [data-level-max='1'],[data-levels][data-level='3'] [data-level-max='1'],[data-levels][data-level='3'] [data-level-max='2']{display:none!important}" +
+    "@media print{[data-levels] [data-level-min]{display:revert!important}[data-levels] [data-level-max]{display:none!important}[data-hint-tip]{display:none}}";
 
   function init() {
     var s = d.createElement("style"); s.setAttribute("data-hint-kit", "1"); s.textContent = css; d.head.appendChild(s);
@@ -167,7 +171,16 @@
       if (!location.hash || /^#L[123]$/.test(location.hash)) try { history.replaceState(null, "", location.pathname + location.search + "#L" + n); } catch (e) { /* sandbox */ }
       try { if (window.__fmPulseEvent) window.__fmPulseEvent("level", n); } catch (e) { /* never break the page */ }
     }
-    for (var j = 0; j < tabs.length; j++) tabs[j].addEventListener("click", function () { set(this.getAttribute("data-level-tab"), true); });
+    // v1.3: a tab outside the switch opens the level where the reader is. Measure the button (and what follows it, in case
+    // the button hides itself) before the switch, then scroll by however far the page grew above it.
+    for (var j = 0; j < tabs.length; j++) tabs[j].addEventListener("click", function () {
+      var el = this, inBar = bar && bar.contains(el), next = el.nextElementSibling;
+      var y0 = el.getBoundingClientRect().top;
+      set(el.getAttribute("data-level-tab"), true);
+      if (inBar) return;
+      if (el.getClientRects().length) window.scrollBy(0, el.getBoundingClientRect().top - y0);
+      else if (next && next.getClientRects().length) window.scrollBy(0, next.getBoundingClientRect().top - y0);
+    });
     set(asked() || root.getAttribute("data-level") || "1", false);
     // A link to an anchor that lives in a deeper level opens that level first, so the jump never lands on nothing.
     function reveal() {

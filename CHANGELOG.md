@@ -4,6 +4,9 @@ All notable changes to this project are recorded here (Keep a Changelog).
 
 ## [Unreleased]
 
+### Changed
+- hint-kit.js re-copied from agentic-portfolio v1.3 and re-pinned. **Why:** v1.3 adds one-page click-through: a level button outside the 1·2·3 switch (an inline ›, a "Keep going" button) opens its level in place, so readers never climb back to the switch. The kit's own rule says each upstream change is re-copied byte-for-byte.
+
 ### Added
 - **Clubs: a hive with a public face** (`data/clubs/<id>.yml`, `honeycomb/club.py`, `python -m honeycomb club check|render`, generated `docs/clubs/<id>.md`, `tests/test_club.py`; both run in `make check`). First club: **Yale Greater China Alumni (YGCA) · Bay Area, proposed**: three overlapping branches (investigation = research, invention = hi-tech, investment), nine principles in plain words with their roots kept apart, neutrality N1–N4, money guard I1–I3, amplify rules A1–A3 with a give-first offer for each of 7 sister Yale groups, history cards (1854, 1872, 1901), a 12-week plan with a numeric bar per week, outreach channels for 9 sister groups (the Yale Club of San Francisco and AAAYA Northern California included), eight failure modes of volunteer groups each answered by a mechanism and grounded in 9 sourced evidence rows, and the registration path (alumni-association staff first). Rules C1–C13 refuse a file that breaks them. _Why:_ Paul (2026-12-16): "Build Yale Greater China Club … non-political, non-partisan, biblical first principles without being religious … 3 overlapping branches … future focus, history aware, making impacts now … be amplifier and accelerators to other Yale groups, not competitors."
 

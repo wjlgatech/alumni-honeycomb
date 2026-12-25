@@ -2,7 +2,7 @@
 
 The rule: a cursor resting on (or a keyboard focus on, or a long-press on) any icon shows ONE plain sentence about it,
 and web/index.html opens in three levels (1 Glance · 2 Explain · 3 Everything). The behaviour lives in web/hint-kit.js,
-a byte-for-byte pinned copy of agentic-portfolio public/hint-kit.js v1.2; this file checks the parts a browser is not needed
+a byte-for-byte pinned copy of agentic-portfolio public/hint-kit.js v1.3; this file checks the parts a browser is not needed
 for. The real-browser count (icons vs described) is agentic-portfolio `scripts/icon-hint-audit.mjs`.
 """
 
@@ -16,8 +16,8 @@ from honeycomb.data import ROOT
 
 WEB = ROOT / "web"
 KIT = WEB / "hint-kit.js"
-# sha256 of agentic-portfolio public/hint-kit.js v1.2. Change it only by copying a new upstream version byte-for-byte.
-KIT_SHA256 = "bf8e5052eca3a03f5ee5493d91bf77147bdb5deced7f2a3e7dec0c1df5be1dde"
+# sha256 of agentic-portfolio public/hint-kit.js v1.3. Change it only by copying a new upstream version byte-for-byte.
+KIT_SHA256 = "3643326154b0775b17e6e0a3adf8ba0ea274515d32ca2384ac9d5d2da1776c3a"
 KIT_TAG = '<script src="hint-kit.js" defer></script>'
 KIT_INLINE = ('<script id="hint-kit">', "</script><!-- /hint-kit -->")  # gather.html: one offline file, kit inlined
 CJK = re.compile(r"[㐀-鿿豈-﫿]")
@@ -58,7 +58,7 @@ def sentence_problem(lang: str, text: str) -> str:
 def test_kit_is_the_pinned_upstream_copy():
     data = KIT.read_bytes()
     assert hashlib.sha256(data).hexdigest() == KIT_SHA256, (
-        "web/hint-kit.js is not the pinned v1.2 copy; never edit it here, copy agentic-portfolio public/hint-kit.js and re-pin")
+        "web/hint-kit.js is not the pinned v1.3 copy; never edit it here, copy agentic-portfolio public/hint-kit.js and re-pin")
     assert data.startswith(b"/* hint-kit.js v1")
 
 
